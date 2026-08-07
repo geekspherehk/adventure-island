@@ -311,6 +311,21 @@ main { max-width: 880px; margin: 0 auto; padding: 22px 16px 60px; }
 .site-footer a { font-size: 12px; color: var(--muted); text-decoration: none; opacity: .7; }
 .site-footer a:hover { opacity: 1; text-decoration: underline; }
 
+/* 战斗：连击 / 暴击 / 蓄力大招 */
+.hidden { display: none !important; }
+.battle-combo { text-align: center; font-weight: 900; font-size: 18px; color: #f59e0b; min-height: 22px; text-shadow: 0 1px 2px rgba(0,0,0,.15); }
+.charge-warn { text-align: center; font-weight: 800; font-size: 13px; color: #b45309; background: #fef3c7; border: 1px solid #fcd34d; border-radius: 10px; padding: 6px 10px; margin: 6px 0; animation: chargePulse 1s ease-in-out infinite; }
+@keyframes chargePulse { 0%,100% { box-shadow: 0 0 0 0 rgba(252,211,77,.6); } 50% { box-shadow: 0 0 0 6px rgba(252,211,77,0); } }
+#b-mon-emoji.charging { animation: chargeShake .5s ease-in-out infinite; filter: drop-shadow(0 0 6px #f59e0b); }
+@keyframes chargeShake { 0%,100% { transform: scale(1) rotate(0); } 25% { transform: scale(1.1) rotate(-4deg); } 75% { transform: scale(1.1) rotate(4deg); } }
+.dmg.crit { font-size: 32px; font-weight: 900; color: #b91c1c; text-shadow: 0 2px 0 #fff, 0 0 8px rgba(185,28,28,.6); }
+.battle.flash-red { animation: flashRed .42s ease; }
+@keyframes flashRed { 0% { background: rgba(239,68,68,0); } 30% { background: rgba(239,68,68,.28); } 100% { background: rgba(239,68,68,0); } }
+.shake-big { animation: shakeBig .52s ease; }
+@keyframes shakeBig { 0%,100% { transform: translate(0,0); } 10% { transform: translate(-9px,4px); } 25% { transform: translate(9px,-4px); } 40% { transform: translate(-8px,3px); } 55% { transform: translate(8px,-3px); } 70% { transform: translate(-5px,2px); } 85% { transform: translate(5px,-2px); } }
+.combo-pop { position: absolute; left: 50%; top: 32%; transform: translateX(-50%); font-weight: 900; font-size: 26px; color: #f59e0b; text-shadow: 0 2px 4px rgba(0,0,0,.25); pointer-events: none; animation: comboFloat 1s ease forwards; z-index: 5; }
+@keyframes comboFloat { 0% { opacity: 0; transform: translate(-50%,10px) scale(.6); } 20% { opacity: 1; transform: translate(-50%,-6px) scale(1.1); } 100% { opacity: 0; transform: translate(-50%,-46px) scale(1); } }
+
 /* ===== 串场剧情 ===== */
 .cutscene { text-align: center; padding: 28px 16px; animation: fadeUp .35s ease both; }
 .cutscene-icon { font-size: 56px; animation: float 3s ease-in-out infinite; }
@@ -323,7 +338,7 @@ main { max-width: 880px; margin: 0 auto; padding: 22px 16px 60px; }
 }
 
 /* ===== 守护兽血量战斗 ===== */
-.battle { animation: fadeUp .3s ease both; }
+.battle { position: relative; animation: fadeUp .3s ease both; }
 .battle-top { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 12px; flex-wrap: wrap; }
 .fighter {
   width: 156px; background: #fff; border-radius: 16px; padding: 12px;

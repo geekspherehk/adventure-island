@@ -108,7 +108,7 @@
     common_sense: ["惊雷", "疾风", "冰雹", "云雾"],
   };
   // 战斗参数：守护兽血量 / 玩家心数 / 最多回合数
-  const BATTLE = { GUARDIAN_HP: 4, PLAYER_HP: 3, MAX_ROUNDS: 6 };
+  const BATTLE = { GUARDIAN_HP: 5, PLAYER_HP: 4, MAX_ROUNDS: 7 };
   // index.json 王国 subject 与数据文件/守护兽 key 的兼容映射（math/common 为旧别名）
   const SUBJECT_ALIAS = { math: "math_volcano", common: "common_sense", english: "english", chinese: "chinese" };
   function gkey(subject) { return SUBJECT_ALIAS[subject] || subject; }
@@ -458,7 +458,7 @@
       const tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
     }
     const rounds = pool.slice(0, Math.min(BATTLE.MAX_ROUNDS, pool.length));
-    let gHP = BATTLE.GUARDIAN_HP, pHp = BATTLE.PLAYER_HP, idx = 0, hits = 0;
+    let gHP = BATTLE.GUARDIAN_HP, pHp = BATTLE.PLAYER_HP, idx = 0, hits = 0, combo = 0, monCharge = false;
 
     b.innerHTML =
       `<div class="battle">` +
@@ -477,6 +477,8 @@
         `</div>` +
       `</div>` +
       `<div class="battle-skill" id="b-skill"></div>` +
+      `<div class="battle-combo" id="b-combo"></div>` +
+      `<div class="charge-warn hidden" id="b-charge">⚡ 守护兽正在蓄力，下一击将造成重创！</div>` +
       `<div class="battle-round" id="b-round"></div>` +
       `<div id="b-q"></div>` +
       `<div class="battle-log" id="b-log"></div>` +
@@ -490,17 +492,36 @@
         h.innerHTML = s;
       }
     }
+    function paintCombo() {
+      const c = $("#b-combo"); if (c) c.textContent = combo >= 2 ? ("🔥 连击 x" + combo) : "";
+    }
+    function paintCharge() {
+      const c = $("#b-charge"); if (c) c.classList.toggle("hidden", !monCharge);
+    }
+    function comboPop(n) {
+      const host = b.querySelector(".battle"); if (!host) return;
+      const el = document.createElement("div");
+      el.className = "combo-pop"; el.textContent = "🔥 连击 x" + n + "!";
+      host.appendChild(el); setTimeout(() => el.remove(), 1000);
+    }
     function flashSkill(text) {
       const s = $("#b-skill"); if (!s) return;
       s.textContent = text; s.classList.remove("show"); void s.offsetWidth; s.classList.add("show");
     }
-    function dmg(target, txt) {
+    function dmg(target, txt, extraCls) {
       const host = target === "mon" ? $("#b-mon") : $("#b-pl");
       if (!host) return;
       const el = document.createElement("div");
-      el.className = "dmg " + target; el.textContent = txt;
+      el.className = "dmg " + target + (extraCls ? " " + extraCls : ""); el.textContent = txt;
       host.appendChild(el);
-      setTimeout(() => el.remove(), 900);
+      setTimeout(() => el.remove(), 1000);
+    }
+    function bigFlash() {
+      const host = b.querySelector(".battle"); if (!host) return;
+      host.classList.add("flash-red");
+      setTimeout(() => { if (host) host.classList.remove("flash-red"); }, 420);
+      b.classList.add("shake-big");
+      setTimeout(() => b.classList.remove("shake-big"), 520);
     }
     function endCheck() {
       if (gHP <= 0) return victory();
@@ -510,6 +531,16 @@
       loadRound();
     }
     function loadRound() {
+      // 守护兽蓄力大招：上一回合已蓄力则本回合释放（半血以下概率触发）
+      if (monCharge) {
+        monCharge = false; paintCharge();
+        pHp--; hits++;
+        flashSkill("⚡ " + gi.name + " 蓄力大招·" + (skills[0] || "重击") + "！！");
+        dmg("pl", "-1", "crit"); bigFlash(); playSfx("wrong");
+        paintHP();
+        const log = $("#b-log"); if (log) log.textContent = "⚡ 守护兽的蓄力大招命中了！稳住，反击！";
+        if (pHp <= 0) { defeat(); return; }
+      }
       $("#b-round").textContent = `第 ${idx + 1} / ${rounds.length} 回合`;
       paintHP();
       const q = rounds[idx];
@@ -527,16 +558,29 @@
       const onPick = (correct) => {
         qb.querySelectorAll(".opt").forEach((x) => (x.disabled = true));
         if (correct) {
-          gHP--; card.classList.add("bounce"); playSfx("right");
-          flashSkill("你的攻击命中！"); dmg("mon", "-1"); paintHP();
+          combo++;
+          const crit = combo >= 3;
+          const dmgN = crit ? 2 : 1;
+          gHP -= dmgN; card.classList.add("bounce"); playSfx(crit ? "win" : "right");
+          flashSkill(crit ? "暴击！致命一击！！" : "你的攻击命中！");
+          dmg("mon", "-" + dmgN, crit ? "crit" : "");
+          if (crit) bigFlash();
+          paintHP(); paintCombo();
+          if (combo >= 2) comboPop(combo);
           const res = document.createElement("div");
           res.className = "q-result"; res.style.color = "var(--green)";
-          res.textContent = "✅ 命中！守护兽 -1 ❤️";
+          res.textContent = crit ? ("💥 暴击！守护兽 -" + dmgN + " ❤️") : "✅ 命中！守护兽 -1 ❤️";
           card.appendChild(res);
         } else {
+          combo = 0; paintCombo();
           pHp--; hits++; card.classList.add("shake"); playSfx("wrong");
           const sk = skills[(Math.random() * skills.length) | 0];
           flashSkill(`${gi.name} 使出『${sk}』！`); dmg("pl", "-1"); paintHP();
+          // 守护兽半血以下，概率蓄力大招
+          if (gHP <= 2 && !monCharge && Math.random() < 0.45) {
+            monCharge = true; paintCharge();
+            const log = $("#b-log"); if (log) log.textContent = "⚡ 守护兽受到重创，开始积蓄力量……";
+          }
           addWrong(q);
           const res = document.createElement("div");
           res.className = "q-result"; res.style.color = "var(--red)";
@@ -603,7 +647,7 @@
       $("#b-retry").addEventListener("click", () => { playSfx("click"); renderGuardianBattle(b); });
       $("#b-give").addEventListener("click", () => showScreen("map"));
     }
-    paintHP();
+    paintHP(); paintCombo(); paintCharge();
     if (!rounds.length) { victory(); return; }
     loadRound();
   }
