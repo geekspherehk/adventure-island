@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>三年级冒险岛</title>
-  <link rel="stylesheet" href="style.css?v=20260807-donate" />
+  <link rel="stylesheet" href="style.css?v=20260807-pro" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏝️</text></svg>" />
 </head>
 <body>
@@ -31,7 +31,31 @@
       <button id="btn-start" class="btn-primary" disabled>开始冒险 →</button>
       <div class="pro-box">
         <span id="pro-status" class="pro-status">免费版 · 已校验题库</span>
-        <button id="btn-activate" class="btn-ghost">🔓 激活 Pro（AI 实时出题）</button>
+        <button id="btn-activate" class="btn-ghost btn-activate-pro">🔓 激活 Pro（AI 实时出题）</button>
+      </div>
+      <div class="pro-compare hidden" id="pro-compare">
+        <div class="pc-title">🆚 免费版 vs PRO 版</div>
+        <div class="pc-cols">
+          <div class="pc-col free">
+            <div class="pc-h">免费版 · 永久免费</div>
+            <ul>
+              <li>✅ 全部 48 关畅玩</li>
+              <li>✅ 人工校验题库（零错误风险）</li>
+              <li>✅ 守护兽战斗 · 错题洞穴</li>
+              <li>✅ 排行榜 · 称号收集</li>
+            </ul>
+          </div>
+          <div class="pc-col pro">
+            <div class="pc-h">PRO 版 <span class="pc-tag">推荐</span></div>
+            <ul>
+              <li>🌟 云端 AI 实时出新题</li>
+              <li>🌟 练习永不重复 · 难度自适应</li>
+              <li>🌟 同款正确性护栏保障</li>
+              <li>🌟 优先体验新功能</li>
+            </ul>
+          </div>
+        </div>
+        <button class="btn-primary btn-activate-pro" id="btn-activate2" type="button">🔓 激活 PRO，解锁无限新题</button>
       </div>
       <p class="hint">免费版使用已人工校验的题库（零风险）；激活 Pro 后解锁云端 AI 实时出题（带正确性护栏）。</p>
     </section>
@@ -93,6 +117,6 @@
 
   <footer class="site-footer"><a href="admin.html">🔧 管理后台</a></footer>
   <div id="toast" class="toast hidden"></div>
-  <script src="game.js?v=20260807-donate"></script>
+  <script src="game.js?v=20260807-pro"></script>
 </body>
 </html>

@@ -200,9 +200,44 @@
     const cleared = save.cleared[subject] || [];
     return (cleared.length ? Math.max.apply(null, cleared) : 0) + 1;
   }
+  function isAllCleared() {
+    let total = 0, done = 0;
+    apiData.kingdoms.forEach((kd) => {
+      (kd.levels || []).forEach((lv) => {
+        if (lv.locked) return;
+        total++;
+        if ((save.cleared[kd.subject] || []).indexOf(lv.level) !== -1) done++;
+      });
+    });
+    return total > 0 && done >= total;
+  }
+  function renderClearedBanner(list) {
+    const banner = document.createElement("div");
+    banner.className = "map-cleared-banner";
+    banner.innerHTML =
+      '<div class="mcb-emoji">👑</div>' +
+      '<div class="mcb-body">' +
+      '<div class="mcb-title">太厉害了！你已通关全部关卡，成为「全岛冒险大师」🎉</div>' +
+      '<div class="mcb-sub">还想继续挑战？激活 <b>PRO</b>，云端 AI 会实时生成 <b>无限新题</b>，练习永不重复、难度自适应，同样经过正确性护栏保障。</div>' +
+      '<div class="mcb-actions">' +
+      '<button type="button" class="btn-primary btn-activate-pro">🔓 激活 PRO</button>' +
+      '<button type="button" class="btn-ghost" id="mcb-donate">💛 友情支持</button>' +
+      '</div>' +
+      '</div>';
+    list.appendChild(banner);
+    const donateWrap = document.createElement("div");
+    donateWrap.className = "map-donate hidden";
+    donateWrap.innerHTML = donateCardHTML();
+    list.appendChild(donateWrap);
+    bindDonateCopy(donateWrap);
+    banner.querySelector("#mcb-donate").addEventListener("click", () => {
+      donateWrap.classList.toggle("hidden");
+    });
+  }
   function renderMap() {
     const list = $("#kingdom-list");
     list.innerHTML = "";
+    if (!isPaid && isAllCleared()) renderClearedBanner(list);
     apiData.kingdoms.forEach((kd) => {
       const cleared = save.cleared[kd.subject] || [];
       const unlockedTo = maxUnlocked(kd.subject);
@@ -715,6 +750,21 @@
     );
   }
 
+  function bindDonateCopy(scope) {
+    const cp = (scope || document).querySelector("#donate-copy");
+    if (!cp || cp._bound) return;
+    cp._bound = true;
+    cp.addEventListener("click", () => {
+      const link = window.location.origin + window.location.pathname;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(link).then(
+          () => toast("支持链接已复制，分享给更多朋友吧 💛"),
+          () => toast("复制失败，请手动复制地址栏链接")
+        );
+      } else { toast("当前环境不支持复制，请手动复制链接"); }
+    });
+  }
+
   function renderReward(b) {
     const r = current.data.reward || { coins: 20, title: "冒险者" };
     save.coins += r.coins;
@@ -746,18 +796,7 @@
       `<button class="btn-next" id="rew-map">返回地图 →</button>` +
       `</div>`;
     $("#rew-map").addEventListener("click", () => showScreen("map"));
-    if (!isPaid) {
-      const cp = $("#donate-copy");
-      if (cp) cp.addEventListener("click", () => {
-        const link = window.location.origin + window.location.pathname;
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(link).then(
-            () => toast("支持链接已复制，分享给更多朋友吧 💛"),
-            () => toast("复制失败，请手动复制地址栏链接")
-          );
-        } else { toast("当前环境不支持复制，请手动复制链接"); }
-      });
-    }
+    if (!isPaid) bindDonateCopy(b);
     toast("通关奖励已入账！");
   }
 
@@ -775,7 +814,9 @@
   function renderCave() {
     const list = $("#cave-list");
     if (!save.wrong.length) {
-      list.innerHTML = '<div class="empty-tip">洞穴空空如也，没有黑化怪物～保持战绩！</div>';
+      list.innerHTML = '<div class="empty-tip">洞穴空空如也，没有黑化怪物～保持战绩！' +
+        (isPaid ? '' : '<br><span class="cave-pro">想要更多挑战？激活 <b>PRO</b> 解锁 AI 实时新题 🌟</span>') +
+        '</div>';
       return;
     }
     list.innerHTML = "";
@@ -853,38 +894,44 @@
     const st = $("#pro-status");
     const btn = $("#btn-activate");
     const badge = $("#stat-pro");
+    const cmp = $("#pro-compare");
     if (isPaid) {
       if (st) { st.textContent = "PRO 已激活 · AI 实时出题"; st.classList.add("pro-on"); }
       if (btn) btn.classList.add("hidden");
       if (badge) badge.classList.remove("hidden");
+      if (cmp) cmp.classList.add("hidden");
     } else {
       if (st) { st.textContent = "免费版 · 已校验题库"; st.classList.remove("pro-on"); }
       if (btn) btn.classList.remove("hidden");
       if (badge) badge.classList.add("hidden");
+      if (cmp) cmp.classList.remove("hidden");
+    }
+  }
+
+  async function tryActivate() {
+    const code = prompt("请输入 Pro 激活码：");
+    if (!code) return;
+    try {
+      const r = await fetch("/api/activate", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code }),
+      });
+      const d = await r.json();
+      if (d && d.ok) {
+        isPaid = true; updateProUI();
+        toast("🎉 PRO 已激活，畅享 AI 实时出题！");
+        if (!$("#screen-map").classList.contains("hidden")) renderMap();
+      } else {
+        toast("激活码无效，请检查后重试");
+      }
+    } catch (e) {
+      toast("激活失败，请确认后端可用");
     }
   }
 
   function bindActivate() {
-    const btn = $("#btn-activate");
-    if (!btn) return;
-    btn.addEventListener("click", async () => {
-      const code = prompt("请输入 Pro 激活码：");
-      if (!code) return;
-      try {
-        const r = await fetch("/api/activate", {
-          method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ code }),
-        });
-        const d = await r.json();
-        if (d && d.ok) {
-          isPaid = true; updateProUI();
-          toast("🎉 PRO 已激活，畅享 AI 实时出题！");
-        } else {
-          toast("激活码无效，请检查后重试");
-        }
-      } catch (e) {
-        toast("激活失败，请确认后端可用");
-      }
+    document.querySelectorAll(".btn-activate-pro").forEach((btn) => {
+      btn.addEventListener("click", tryActivate);
     });
   }
 
