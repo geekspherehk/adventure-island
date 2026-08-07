@@ -8,11 +8,14 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏝️</text></svg>" />
 </head>
 <body>
+  <div id="bg-deco"></div>
+  <div id="confetti-layer"></div>
   <header id="topbar" class="hidden">
     <div class="brand">🏝️ 三年级冒险岛</div>
     <div class="stats">
       <span id="stat-char">🧑</span>
       <span class="coin">🪙 <b id="stat-coins">0</b></span>
+      <span id="stat-level" class="badge lvl-badge">Lv.1</span>
       <span id="stat-title" class="badge">新手</span>
       <span id="stat-pro" class="badge pro-badge hidden">PRO</span>
     </div>
@@ -82,6 +85,7 @@
           <div class="rank-label">已通关卡</div>
         </div>
       </div>
+      <div id="ach-row" class="ach-row"></div>
       <div id="title-wall" class="title-wall"></div>
       <button class="btn-ghost" data-go="map">← 返回地图</button>
     </section>

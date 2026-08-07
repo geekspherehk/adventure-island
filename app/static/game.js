@@ -7,7 +7,103 @@
   let apiData = { characters: [], kingdoms: [] };
   let isPaid = false;
   let save = loadSave();
-  let current = { subject: null, level: 1, data: null, gen: null, step: 0, trialTier: 0 };
+  let current = { subject: null, level: 1, data: null, gen: null, step: 0, trialTier: 0, trialCorrect: 0, trialTotal: 0 };
+
+  // ---------------- 音效（Web Audio 合成，无外部文件） ----------------
+  let __audio = null;
+  function ensureAudio() {
+    if (__audio) { if (__audio.state === "suspended") __audio.resume(); return; }
+    try { __audio = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { __audio = null; }
+  }
+  function tone(freq, start, dur, type, gain) {
+    if (!__audio) return;
+    const t0 = __audio.currentTime + start;
+    const osc = __audio.createOscillator();
+    const g = __audio.createGain();
+    osc.type = type || "sine";
+    osc.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(gain || 0.18, t0 + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    osc.connect(g); g.connect(__audio.destination);
+    osc.start(t0); osc.stop(t0 + dur + 0.02);
+  }
+  function playSfx(kind) {
+    ensureAudio();
+    if (!__audio) return;
+    if (kind === "right") { tone(660, 0, 0.12, "triangle", 0.2); tone(880, 0.1, 0.16, "triangle", 0.2); }
+    else if (kind === "wrong") { tone(200, 0, 0.18, "sawtooth", 0.14); tone(150, 0.12, 0.22, "sawtooth", 0.14); }
+    else if (kind === "win") { [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.1, 0.22, "triangle", 0.2)); }
+    else if (kind === "click") { tone(440, 0, 0.06, "sine", 0.1); }
+  }
+
+  // ---------------- 撒花 ----------------
+  const CONFETTI_COLORS = ["#ea580c", "#f59e0b", "#16a34a", "#0ea5e9", "#a855f7", "#ec4899", "#22c55e"];
+  function confetti(count) {
+    const layer = $("#confetti-layer");
+    if (!layer) return;
+    for (let i = 0; i < (count || 24); i++) {
+      const p = document.createElement("div");
+      p.className = "confetti-piece";
+      const c = CONFETTI_COLORS[(Math.random() * CONFETTI_COLORS.length) | 0];
+      p.style.background = c;
+      p.style.left = Math.random() * 100 + "vw";
+      const dur = 1.4 + Math.random() * 1.1;
+      p.style.animationDuration = dur + "s";
+      p.style.animationDelay = Math.random() * 0.3 + "s";
+      p.style.transform = "rotate(" + (Math.random() * 360) + "deg)";
+      if (Math.random() > 0.5) p.style.borderRadius = "50%";
+      layer.appendChild(p);
+      setTimeout(() => p.remove(), (dur + 0.4) * 1000);
+    }
+  }
+
+  // ---------------- 题目朗读（TTS） ----------------
+  function speak(text) {
+    try {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "zh-CN"; u.rate = 0.95; u.pitch = 1.05;
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+
+  // ---------------- 背景装饰 ----------------
+  function injectBgDeco() {
+    const layer = $("#bg-deco");
+    if (!layer || layer.childElementCount) return;
+    const clouds = 5, stars = 14;
+    for (let i = 0; i < clouds; i++) {
+      const c = document.createElement("div");
+      c.className = "bg-cloud";
+      const s = 50 + Math.random() * 60;
+      c.style.width = s + "px"; c.style.height = s * 0.6 + "px";
+      c.style.top = 6 + Math.random() * 70 + "vh";
+      c.style.animationDuration = 38 + Math.random() * 30 + "s";
+      c.style.animationDelay = -Math.random() * 40 + "s";
+      layer.appendChild(c);
+    }
+    for (let i = 0; i < stars; i++) {
+      const s = document.createElement("div");
+      s.className = "bg-star"; s.textContent = "✦";
+      s.style.left = Math.random() * 100 + "vw";
+      s.style.top = Math.random() * 100 + "vh";
+      s.style.animationDelay = -Math.random() * 3 + "s";
+      layer.appendChild(s);
+    }
+  }
+
+  const GUARDIANS = {
+    math_volcano: { emoji: "🔥", name: "炎魔 · 算无遗策" },
+    english: { emoji: "🌊", name: "海妖 · 词海之灵" },
+    chinese: { emoji: "🌿", name: "树灵 · 文心" },
+    common_sense: { emoji: "⛅", name: "云兽 · 万象" },
+  };
+  const ENCOURAGE = [
+    "别灰心，看解析就懂啦～", "错一次没关系，怪兽已经被记下了！",
+    "聪明的小脑瓜，下题一定行！", "复习一下，下次轻松拿下！",
+  ];
 
   async function fetchState() {
     try {
@@ -34,11 +130,14 @@
   }
 
   function loadSave() {
-    try { return JSON.parse(localStorage.getItem(SAVE_KEY)) || def(); }
+    try { return Object.assign(def(), JSON.parse(localStorage.getItem(SAVE_KEY)) || {}); }
     catch (e) { return def(); }
   }
   function def() {
-    return { character: null, coins: 0, titles: [], cleared: {}, wrong: [], streak: 0, lastDay: null, medals: 0 };
+    return {
+      character: null, coins: 0, titles: [], cleared: {}, wrong: [], streak: 0, lastDay: null,
+      medals: 0, xp: 0, level: 1, stars: {}, lastBonusDay: null,
+    };
   }
   function persist() { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); }
   function escapeHtml(s) {
@@ -53,7 +152,11 @@
     const t = $("#toast");
     t.textContent = msg; t.classList.remove("hidden");
     clearTimeout(toast._t);
-    toast._t = setTimeout(() => t.classList.add("hidden"), 1800);
+    toast._t = setTimeout(() => t.classList.add("hidden"), 2000);
+  }
+  function todayKey() {
+    const n = new Date();
+    return `${n.getFullYear()}-${n.getMonth() + 1}-${n.getDate()}`;
   }
 
   // ---------------- 开始 / 选角色 ----------------
@@ -68,6 +171,7 @@
         `<div class="char-name">${escapeHtml(c.name)}</div>` +
         `<div class="char-desc">${escapeHtml(c.desc)}</div>`;
       card.addEventListener("click", () => {
+        ensureAudio(); playSfx("click");
         save.character = c.id; persist();
         document.querySelectorAll(".char-card").forEach((x) => x.classList.remove("sel"));
         card.classList.add("sel");
@@ -76,7 +180,7 @@
       list.appendChild(card);
     });
     $("#btn-start").disabled = !save.character;
-    $("#btn-start").onclick = () => { updateTopbar(); showScreen("map"); };
+    $("#btn-start").onclick = () => { ensureAudio(); updateTopbar(); showScreen("map"); };
   }
 
   // ---------------- 王国地图 ----------------
@@ -94,16 +198,21 @@
       const openCount = allLevels.filter((l) => !l.locked).length;
       const card = document.createElement("div");
       card.className = "kingdom-card";
+      card.setAttribute("data-k", kd.subject);
       let grid = '<div class="lv-grid">';
       allLevels.forEach((lv) => {
         const i = lv.level;
         const isLocked = !!lv.locked;
         const isDone = cleared.includes(i);
         const isOpen = !isLocked && i <= unlockedTo;
-        let cls = "lv-tile", icon = "", label = "";
+        let cls = "lv-tile", icon = "", label = "", stars = "";
         if (isLocked) { cls += " locked"; icon = "🔒"; label = "即将开放"; }
-        else if (isDone) { cls += " done"; icon = "✅"; label = lv.title; }
-        else if (isOpen) { cls += " open"; icon = "▶"; label = lv.title; }
+        else if (isDone) {
+          cls += " done"; icon = "✅"; label = lv.title;
+          const st = (save.stars[kd.subject] || {})[i] || 0;
+          stars = st ? "★".repeat(st) : "";
+        }
+        else if (isOpen) { cls += " open"; if (i === unlockedTo) cls += " cur"; icon = "▶"; label = lv.title; }
         else { cls += " plock"; icon = "🔒"; label = "需通关前置"; }
         grid += '<button type="button" class="' + cls + '"' +
           ' data-subject="' + escapeHtml(kd.subject) + '"' +
@@ -113,6 +222,7 @@
           '<span class="lv-num">第' + i + '关</span>' +
           '<span class="lv-icon">' + icon + '</span>' +
           '<span class="lv-label">' + escapeHtml(label) + '</span>' +
+          '<span class="lv-stars">' + stars + '</span>' +
           '</button>';
       });
       grid += '</div>';
@@ -143,7 +253,7 @@
     const k = apiData.kingdoms.find((x) => x.subject === subject);
     const lvMeta = k && (k.levels || []).find((l) => l.level === level);
     if (lvMeta && lvMeta.locked) { toast("该关卡暂未开放，敬请期待 🔒"); return; }
-    current = { subject, level, data: null, gen: null, step: 0, trialTier: 0 };
+    current = { subject, level, data: null, gen: null, step: 0, trialTier: 0, trialCorrect: 0, trialTotal: 0 };
     let meta = { emoji: "", kingdom: "" }, lvObj = null, gen = null;
     try {
       const [r1, r2] = await Promise.all([
@@ -190,14 +300,17 @@
 
   function renderFragment(b) {
     const k = current.data.knowledge || {};
+    const plot = k.plot ? `<p class="fragment-plot">${escapeHtml(k.plot)}</p>` : "";
     b.innerHTML =
       `<div class="fragment-bubble">` +
       `<div class="fragment-emoji">${escapeHtml(k.emoji || "📖")}</div>` +
+      plot +
       `<p>${escapeHtml(k.fragment || "")}</p>` +
-      `<div class="points">${(k.points || []).map((p) => `<span class="point-chip">${escapeHtml(p)}</span>`).join("")}</div>` +
+      `<div class="points">${(k.points || []).map((p, i) =>
+        `<span class="point-chip" style="animation-delay:${i * 0.08}s">${escapeHtml(p)}</span>`).join("")}</div>` +
       `</div>` +
       `<button class="btn-next" id="frag-next">进入试炼之地 ⚔️</button>`;
-    $("#frag-next").addEventListener("click", () => { current.step = 1; renderStep(); });
+    $("#frag-next").addEventListener("click", () => { playSfx("click"); current.step = 1; renderStep(); });
   }
 
   function renderQuestionCard(q, onAnswered) {
@@ -205,28 +318,49 @@
     card.className = "q-card";
     const t = document.createElement("div"); t.className = "q-text"; t.textContent = q.q;
     card.appendChild(t);
+    if ("speechSynthesis" in window) {
+      const tts = document.createElement("button");
+      tts.className = "btn-tts"; tts.type = "button"; tts.textContent = "🔊 朗读";
+      tts.addEventListener("click", () => speak(q.q));
+      card.appendChild(tts);
+    }
     const opts = (q.options || []).map((o) => {
       const btn = document.createElement("button");
       btn.className = "opt"; btn.textContent = o;
       btn.addEventListener("click", () => {
         card.querySelectorAll(".opt").forEach((x) => (x.disabled = true));
         const correct = o === q.answer;
-        btn.classList.add(correct ? "right" : "wrong");
-        if (!correct) {
+        if (correct) {
+          btn.classList.add("right");
+          card.classList.add("bounce");
+          playSfx("right"); confetti(16);
+          const res = document.createElement("div");
+          res.className = "q-result"; res.style.color = "var(--green)";
+          res.textContent = "✅ 答对了！";
+          card.appendChild(res);
+        } else {
+          btn.classList.add("wrong");
           card.querySelectorAll(".opt").forEach((x) => {
             if (x.textContent === q.answer) x.classList.add("right");
           });
+          card.classList.add("shake");
+          playSfx("wrong");
           addWrong(q);
+          const res = document.createElement("div");
+          res.className = "q-result"; res.style.color = "var(--red)";
+          res.textContent = "❌ 答错了";
+          card.appendChild(res);
+          const enc = document.createElement("div");
+          enc.className = "encourage";
+          enc.textContent = ENCOURAGE[(Math.random() * ENCOURAGE.length) | 0];
+          card.appendChild(enc);
         }
         const ex = document.createElement("div");
         ex.className = "explain";
         ex.textContent = "解析：" + (q.explain || "");
         card.appendChild(ex);
-        const res = document.createElement("div");
-        res.className = "q-result";
-        res.style.color = correct ? "var(--green)" : "var(--red)";
-        res.textContent = correct ? "✅ 答对了！" : "❌ 答错了，已收入错题洞穴";
-        card.appendChild(res);
+        if (correct) current.trialCorrect++;
+        current.trialTotal++;
         onAnswered(correct);
       });
       return btn;
@@ -251,6 +385,7 @@
           const isLast = current.trialTier === 2;
           next.textContent = isLast ? "前往守护兽挑战 🐲" : "进入下一难度 →";
           next.addEventListener("click", () => {
+            playSfx("click");
             if (isLast) { current.step = 2; renderStep(); }
             else { current.trialTier++; renderTrial(b); }
           });
@@ -264,9 +399,12 @@
 
   function renderGuardian(b) {
     const g = (current.gen.guardian || {});
+    const gi = GUARDIANS[current.subject] || { emoji: "🐲", name: "守护兽" };
     b.innerHTML =
       `<div class="guardian-box">` +
-      `<h3>③ 守护兽挑战 🐲（${g.type === "oral" ? "口语表达" : "综合应用"}）</h3>` +
+      `<div class="guardian-hero">${gi.emoji}</div>` +
+      `<div class="guardian-name">${escapeHtml(gi.name)}</div>` +
+      `<h3 style="margin:6px 0">③ 守护兽挑战（${g.type === "oral" ? "口语表达" : "综合应用"}）</h3>` +
       `<p>${escapeHtml(g.prompt || "")}</p>` +
       `<textarea id="g-ans" placeholder="写下你的答案或口语要点..."></textarea>` +
       `<button class="btn-next" id="g-submit">提交挑战</button>` +
@@ -275,19 +413,24 @@
     $("#g-submit").addEventListener("click", () => {
       const box = $("#g-rubric");
       box.classList.remove("hidden");
+      const rate = current.trialTotal ? current.trialCorrect / current.trialTotal : 1;
+      const grade = rate >= 0.9 ? "S" : rate >= 0.7 ? "A" : "B";
+      const gradeText = { S: "完美！知识已牢牢掌握 🌟", A: "很棒！再练更熟练 💪", B: "过关！多复习会更稳 📚" }[grade];
       box.innerHTML =
+        `<div class="grade-badge grade-${grade}">评级 ${grade}</div>` +
+        `<p style="text-align:center;color:var(--muted);margin:4px 0 8px">${gradeText}</p>` +
         "<b>评分要点（对照自检）：</b><ul>" +
         (g.rubric || []).map((r) => `<li>${escapeHtml(r)}</li>`).join("") +
         "</ul><button class=\"btn-next\" id=\"g-reward\">领取通关奖励 🎁</button>";
-      $("#g-reward").addEventListener("click", () => { current.step = 3; renderStep(); });
+      playSfx("win");
+      $("#g-reward").addEventListener("click", () => { playSfx("click"); current.step = 3; renderStep(); });
     });
   }
 
   function updateStreak() {
-    const now = new Date();
-    const key = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
+    const key = todayKey();
     if (save.lastDay === key) return;
-    const y = new Date(now); y.setDate(y.getDate() - 1);
+    const y = new Date(); y.setDate(y.getDate() - 1);
     const yk = `${y.getFullYear()}-${y.getMonth() + 1}-${y.getDate()}`;
     save.streak = save.lastDay === yk ? save.streak + 1 : 1;
     save.lastDay = key;
@@ -300,15 +443,26 @@
     const key = current.subject;
     save.cleared[key] = save.cleared[key] || [];
     if (save.cleared[key].indexOf(current.level) === -1) save.cleared[key].push(current.level);
+    // 星级（基于试炼答对率）
+    const total = current.trialTotal, correct = current.trialCorrect;
+    const stars = total === 0 ? 3 : (correct === total ? 3 : (correct >= total * 0.7 ? 2 : 1));
+    save.stars[key] = save.stars[key] || {};
+    save.stars[key][current.level] = Math.max(save.stars[key][current.level] || 0, stars);
+    // 成长：经验与等级
+    save.xp += 10 + stars * 5;
+    save.level = Math.floor(save.xp / 50) + 1;
     updateStreak();
     save.medals = save.titles.length;
     persist(); updateTopbar();
+    confetti(46); playSfx("win");
     b.innerHTML =
       `<div class="reward-box">` +
       `<div class="reward-emoji">🎉</div>` +
       `<div>恭喜通关！</div>` +
+      `<div class="reward-stars">${"⭐".repeat(stars)}</div>` +
       `<div class="reward-coins">+${r.coins} 🪙</div>` +
       `<div class="reward-title">获得称号：${escapeHtml(r.title)}</div>` +
+      `<div style="font-size:12px;color:var(--muted);margin-top:6px">本次获得经验 +${10 + stars * 5} · 当前 Lv.${save.level}</div>` +
       `<button class="btn-next" id="rew-map">返回地图 →</button>` +
       `</div>`;
     $("#rew-map").addEventListener("click", () => showScreen("map"));
@@ -357,8 +511,9 @@
     const card = renderQuestionCard(w, (correct) => {
       if (correct) {
         save.wrong.splice(idx, 1); persist();
+        confetti(20); playSfx("right");
         toast("🧹 怪物净化成功！");
-        setTimeout(renderCave, 600);
+        setTimeout(renderCave, 700);
       }
     });
     list.appendChild(card);
@@ -371,10 +526,22 @@
     let cleared = 0;
     Object.keys(save.cleared).forEach((k) => (cleared += save.cleared[k].length));
     $("#rank-cleared").textContent = cleared;
+    let totalStars = 0;
+    Object.keys(save.stars).forEach((k) => Object.values(save.stars[k]).forEach((s) => (totalStars += s)));
     const wall = $("#title-wall");
     wall.innerHTML = save.titles.length
       ? save.titles.map((t) => `<span class="title-pill">🎖️ ${escapeHtml(t)}</span>`).join("")
       : '<span class="title-pill">暂无称号</span>';
+    const ach = $("#ach-row");
+    if (ach) {
+      const pills = [];
+      if (cleared >= 1) pills.push("🌟 初次通关");
+      if (cleared >= 12) pills.push("🗺️ 征服一王国");
+      if (cleared >= 48) pills.push("👑 全岛通关");
+      if (totalStars >= 48) pills.push("⭐ 全星大师");
+      if (save.streak >= 3) pills.push("🔥 三日连胜");
+      ach.innerHTML = pills.length ? pills.map((p) => `<span class="ach-pill">${p}</span>`).join("") : "";
+    }
   }
 
   // ---------------- 通用 ----------------
@@ -385,6 +552,8 @@
     $("#stat-coins").textContent = save.coins || 0;
     const lastTitle = save.titles[save.titles.length - 1];
     $("#stat-title").textContent = lastTitle || "新手";
+    const lvl = $("#stat-level");
+    if (lvl) lvl.textContent = "Lv." + (save.level || 1);
   }
 
   // ---------------- Pro 激活 / 模式状态 ----------------
@@ -427,6 +596,17 @@
     });
   }
 
+  // ---------------- 每日登录奖励 ----------------
+  function dailyBonus() {
+    const key = todayKey();
+    if (save.lastBonusDay === key) return;
+    const bonus = 15;
+    save.coins += bonus;
+    save.lastBonusDay = key;
+    persist(); updateTopbar();
+    setTimeout(() => toast(`🌟 每日登录奖励 +${bonus} 🪙，继续冒险吧！`), 600);
+  }
+
   function showScreen(name) {
     ["start", "map", "level", "cave", "rank"].forEach((s) =>
       $("#screen-" + s).classList.toggle("hidden", s !== name));
@@ -436,10 +616,13 @@
   }
 
   async function init() {
+    injectBgDeco();
+    document.addEventListener("pointerdown", ensureAudio, { once: true });
     apiData = await fetchState();
     isPaid = !!(apiData && apiData.paid);
     updateProUI();
     renderStart();
+    dailyBonus();
     document.querySelectorAll("[data-go]").forEach((b) => {
       b.addEventListener("click", () => {
         const t = b.dataset.go;
