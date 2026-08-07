@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>三年级冒险岛</title>
-  <link rel="stylesheet" href="style.css?v=20260807-p1" />
+  <link rel="stylesheet" href="style.css?v=20260807-heur" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏝️</text></svg>" />
 </head>
 <body>
@@ -128,20 +128,31 @@
   <div id="guide-modal" class="modal-mask hidden">
     <div class="modal guide-card">
       <h2>🏝️ 欢迎来到三年级冒险岛！</h2>
-      <ol class="guide-steps">
-        <li>🧝 先选好你的角色，点「开始冒险」</li>
-        <li>🗺️ 进入王国，挑选要挑战的关卡</li>
-        <li>📖 先看「知识碎片」学一学知识点</li>
-        <li>⚔️ 在「试炼之地」答题闯关（打错会提示，再想想）</li>
-        <li>🐲 挑战「守护兽」：答对就削它血，赢了拿奖励！</li>
-        <li>🕳️ 做错的题会进「错题洞穴」，记得回来讨伐巩固</li>
-      </ol>
+      <div class="guide-sec">
+        <h3>🧒 孩子怎么玩</h3>
+        <ol class="guide-steps">
+          <li>🧝 先选好你的角色，点「开始冒险」</li>
+          <li>🗺️ 进入王国，挑选要挑战的关卡</li>
+          <li>📖 先看「知识碎片」学一学知识点</li>
+          <li>⚔️ 在「试炼之地」答题闯关（打错会提示，再想想）</li>
+          <li>🐲 挑战「守护兽」：答对就削它血，赢了拿奖励！</li>
+          <li>🕳️ 做错的题会进「错题洞穴」，记得回来讨伐巩固</li>
+        </ol>
+      </div>
+      <div class="guide-sec guide-parent">
+        <h3>👨‍👩‍👧 家长必看</h3>
+        <ul class="guide-steps">
+          <li>📊 想看孩子学得怎样？地图页点「家长报告」（数据存本机，可下载/复制分享）</li>
+          <li>🌟 想要 AI 实时新题？首页点「激活 PRO」输入激活码</li>
+          <li>🔒 进度保存在本设备，换设备/清缓存会丢失，建议及时下载报告备份</li>
+        </ul>
+      </div>
       <button class="btn-primary" id="guide-start" type="button">开始冒险 🚀</button>
     </div>
   </div>
 
-  <footer class="site-footer"><a href="#" id="link-guide">❓ 怎么玩</a><a href="admin.html">🔧 管理后台</a></footer>
+  <footer class="site-footer"><a href="#" id="link-guide">❓ 怎么玩</a></footer>
   <div id="toast" class="toast hidden"></div>
-  <script src="game.js?v=20260807-p1"></script>
+  <script src="game.js?v=20260807-heur"></script>
 </body>
 </html>

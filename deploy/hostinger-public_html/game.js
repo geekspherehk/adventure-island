@@ -302,6 +302,9 @@
     const lvMeta = k && (k.levels || []).find((l) => l.level === level);
     if (lvMeta && lvMeta.locked) { toast("该关卡暂未开放，敬请期待 🔒"); return; }
     current = { subject, level, data: null, gen: null, step: 0, trialTier: 0, trialCorrect: 0, trialTotal: 0, opening: "" };
+    showScreen("level");
+    $("#level-title").textContent = `第${level}关 · 加载中…`;
+    $("#level-body").innerHTML = '<div class="loading-wrap"><div class="spinner"></div><div class="loading-text">正在加载关卡，马上就好 ⏳</div></div>';
     let meta = { emoji: "", kingdom: "" }, lvObj = null, gen = null, kb = null;
     const fileUrl = "/data/" + (k ? k.file : subject + ".json");
     try { kb = await (await fetch(fileUrl)).json(); } catch (e) { kb = null; }
@@ -319,7 +322,7 @@
       lvObj = resp.level;
       gen = await r2.json();
     } catch (e) {
-      if (!kb) { toast("关卡数据加载失败"); return; }
+      if (!kb) { toast("关卡数据加载失败，请返回重试"); showScreen("map"); return; }
       meta = { emoji: kb.emoji, kingdom: kb.kingdom };
       lvObj = kb.levels.find((l) => l.level === level);
       gen = demoVariant(lvObj);
@@ -329,7 +332,6 @@
     current.opening = (kb && kb.opening) || "";
     $("#level-title").textContent =
       `${meta.emoji} ${meta.kingdom} · 第${level}关：${lvObj.title}`;
-    showScreen("level");
     // 关卡串场剧情（intro）
     const st = (lvObj && lvObj.story) || {};
     let introText = st.intro || `${meta.kingdom} 第${level}关：${lvObj.title}。把学到的本领用上吧！`;
@@ -481,9 +483,10 @@
 
   function renderTrial(b) {
     const tiers = ["A", "B", "C"];
+    const tierNames = { A: "简单", B: "中等", C: "挑战" };
     const tier = tiers[current.trialTier];
     const questions = (current.gen.trial && current.gen.trial[tier]) || [];
-    b.innerHTML = `<div class="tier-h">② 试炼之地 · ${tier} 级（${questions.length} 题）</div>`;
+    b.innerHTML = `<div class="tier-h">② 试炼之地 · ${tierNames[tier]}（${questions.length} 题）</div>`;
     const container = document.createElement("div");
     let answered = 0;
     questions.forEach((q) => {
@@ -493,7 +496,7 @@
           const next = document.createElement("button");
           next.className = "btn-next";
           const isLast = current.trialTier === 2;
-          next.textContent = isLast ? "前往守护兽挑战 🐲" : "进入下一难度 →";
+          next.textContent = isLast ? "前往守护兽挑战 🐲" : "下一题 →";
           next.addEventListener("click", () => {
             playSfx("click");
             if (isLast) {
@@ -945,7 +948,7 @@
         toast("激活码无效，请检查后重试");
       }
     } catch (e) {
-      toast("激活失败，请确认后端可用");
+      toast("激活服务暂时连不上，请检查网络后重试");
     }
   }
 
