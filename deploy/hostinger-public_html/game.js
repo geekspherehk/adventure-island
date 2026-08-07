@@ -100,6 +100,18 @@
     chinese: { emoji: "🌿", name: "树灵 · 文心" },
     common_sense: { emoji: "⛅", name: "云兽 · 万象" },
   };
+  // 守护兽技能名（挨打时的攻击招式，增加战斗氛围）
+  const GUARDIAN_SKILLS = {
+    math_volcano: ["烈焰斩", "熔岩爆", "火球术", "炎爆冲"],
+    english: ["潮汐击", "漩涡缚", "声波刺", "浪涌"],
+    chinese: ["藤蔓缚", "落叶刀", "根须刺", "花语"],
+    common_sense: ["惊雷", "疾风", "冰雹", "云雾"],
+  };
+  // 战斗参数：守护兽血量 / 玩家心数 / 最多回合数
+  const BATTLE = { GUARDIAN_HP: 4, PLAYER_HP: 3, MAX_ROUNDS: 6 };
+  // index.json 王国 subject 与数据文件/守护兽 key 的兼容映射（math/common 为旧别名）
+  const SUBJECT_ALIAS = { math: "math_volcano", common: "common_sense", english: "english", chinese: "chinese" };
+  function gkey(subject) { return SUBJECT_ALIAS[subject] || subject; }
   const ENCOURAGE = [
     "别灰心，看解析就懂啦～", "错一次没关系，怪兽已经被记下了！",
     "聪明的小脑瓜，下题一定行！", "复习一下，下次轻松拿下！",
@@ -253,8 +265,10 @@
     const k = apiData.kingdoms.find((x) => x.subject === subject);
     const lvMeta = k && (k.levels || []).find((l) => l.level === level);
     if (lvMeta && lvMeta.locked) { toast("该关卡暂未开放，敬请期待 🔒"); return; }
-    current = { subject, level, data: null, gen: null, step: 0, trialTier: 0, trialCorrect: 0, trialTotal: 0 };
-    let meta = { emoji: "", kingdom: "" }, lvObj = null, gen = null;
+    current = { subject, level, data: null, gen: null, step: 0, trialTier: 0, trialCorrect: 0, trialTotal: 0, opening: "" };
+    let meta = { emoji: "", kingdom: "" }, lvObj = null, gen = null, kb = null;
+    const fileUrl = "/data/" + (k ? k.file : subject + ".json");
+    try { kb = await (await fetch(fileUrl)).json(); } catch (e) { kb = null; }
     try {
       const [r1, r2] = await Promise.all([
         fetch(`/api/level?subject=${encodeURIComponent(subject)}&level=${level}`),
@@ -269,18 +283,42 @@
       lvObj = resp.level;
       gen = await r2.json();
     } catch (e) {
-      const k = apiData.kingdoms.find((x) => x.subject === subject);
-      const kb = await (await fetch("/data/" + k.file)).json();
+      if (!kb) { toast("关卡数据加载失败"); return; }
       meta = { emoji: kb.emoji, kingdom: kb.kingdom };
       lvObj = kb.levels.find((l) => l.level === level);
       gen = demoVariant(lvObj);
     }
     current.data = lvObj;
     current.gen = gen;
+    current.opening = (kb && kb.opening) || "";
     $("#level-title").textContent =
       `${meta.emoji} ${meta.kingdom} · 第${level}关：${lvObj.title}`;
     showScreen("level");
-    renderStep();
+    // 关卡串场剧情（intro）
+    const st = (lvObj && lvObj.story) || {};
+    let introText = st.intro || `${meta.kingdom} 第${level}关：${lvObj.title}。把学到的本领用上吧！`;
+    if (level === 1 && current.opening) introText = current.opening + "\n\n" + introText;
+    renderCutscene($("#level-body"), {
+      icon: meta.emoji || "📜",
+      title: `${meta.kingdom} · 第${level}关`,
+      text: introText,
+      cta: "开始探索 →",
+      onCta: () => { current.step = 0; renderStep(); },
+    });
+  }
+
+  // ---------------- 串场剧情面板 ----------------
+  function renderCutscene(b, opts) {
+    const text = escapeHtml(opts.text || "").replace(/\n/g, "<br>");
+    b.innerHTML =
+      `<div class="cutscene">` +
+      `<div class="cutscene-icon">${opts.icon || "📜"}</div>` +
+      `<div class="cutscene-title">${escapeHtml(opts.title || "剧情")}</div>` +
+      `<div class="cutscene-text">${text}</div>` +
+      `<button class="btn-next cutscene-cta" id="cut-cta">${escapeHtml(opts.cta || "继续 →")}</button>` +
+      `</div>`;
+    const btn = $("#cut-cta");
+    if (btn) btn.addEventListener("click", () => { ensureAudio(); playSfx("click"); if (opts.onCta) opts.onCta(); });
   }
 
   function updateStepBar() {
@@ -294,7 +332,7 @@
     const b = $("#level-body");
     if (current.step === 0) renderFragment(b);
     else if (current.step === 1) { current.trialTier = 0; renderTrial(b); }
-    else if (current.step === 2) renderGuardian(b);
+    else if (current.step === 2) renderGuardianBattle(b);
     else if (current.step === 3) renderReward(b);
   }
 
@@ -386,8 +424,16 @@
           next.textContent = isLast ? "前往守护兽挑战 🐲" : "进入下一难度 →";
           next.addEventListener("click", () => {
             playSfx("click");
-            if (isLast) { current.step = 2; renderStep(); }
-            else { current.trialTier++; renderTrial(b); }
+            if (isLast) {
+              const gi = GUARDIANS[gkey(current.subject)] || { emoji: "🐲", name: "守护兽" };
+              const st = (current.data && current.data.story) || {};
+              const preText = st.guardian_pre || `${gi.emoji}『${gi.name}』挡住了去路，用你学到的本领击败它！`;
+              renderCutscene(b, {
+                icon: gi.emoji, title: "⚔️ 守护兽降临",
+                text: preText, cta: "应战！⚔️",
+                onCta: () => { current.step = 2; renderStep(); },
+              });
+            } else { current.trialTier++; renderTrial(b); }
           });
           b.appendChild(next);
         }
@@ -397,34 +443,169 @@
     b.appendChild(container);
   }
 
-  function renderGuardian(b) {
+  // ---------------- 守护兽战斗：血量 / 回合小游戏 ----------------
+  function renderGuardianBattle(b) {
     const g = (current.gen.guardian || {});
-    const gi = GUARDIANS[current.subject] || { emoji: "🐲", name: "守护兽" };
+    const gi = GUARDIANS[gkey(current.subject)] || { emoji: "🐲", name: "守护兽" };
+    const skills = GUARDIAN_SKILLS[gkey(current.subject)] || ["攻击", "重击", "突袭"];
+    const ch = apiData.characters.find((c) => c.id === save.character) || { emoji: "🧑" };
+
+    // 战斗弹药：本关已校验试炼题库，打乱后取若干回合
+    const pool = [];
+    ["A", "B", "C"].forEach((t) => (current.gen.trial && current.gen.trial[t] || []).forEach((q) => pool.push(q)));
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+    }
+    const rounds = pool.slice(0, Math.min(BATTLE.MAX_ROUNDS, pool.length));
+    let gHP = BATTLE.GUARDIAN_HP, pHp = BATTLE.PLAYER_HP, idx = 0, hits = 0;
+
     b.innerHTML =
-      `<div class="guardian-box">` +
-      `<div class="guardian-hero">${gi.emoji}</div>` +
-      `<div class="guardian-name">${escapeHtml(gi.name)}</div>` +
-      `<h3 style="margin:6px 0">③ 守护兽挑战（${g.type === "oral" ? "口语表达" : "综合应用"}）</h3>` +
-      `<p>${escapeHtml(g.prompt || "")}</p>` +
-      `<textarea id="g-ans" placeholder="写下你的答案或口语要点..."></textarea>` +
-      `<button class="btn-next" id="g-submit">提交挑战</button>` +
-      `<div id="g-rubric" class="rubric hidden"></div>` +
+      `<div class="battle">` +
+      `<div class="battle-top">` +
+        `<div class="fighter monster" id="b-mon">` +
+          `<div class="f-emoji" id="b-mon-emoji">${gi.emoji}</div>` +
+          `<div class="f-name">${escapeHtml(gi.name)}</div>` +
+          `<div class="hp-bar"><div class="hp-fill mon" id="b-mon-hp"></div></div>` +
+          `<div class="hp-num" id="b-mon-num"></div>` +
+        `</div>` +
+        `<div class="vs">VS</div>` +
+        `<div class="fighter player" id="b-pl">` +
+          `<div class="f-emoji">${ch.emoji}</div>` +
+          `<div class="f-name">你</div>` +
+          `<div class="hearts" id="b-hearts"></div>` +
+        `</div>` +
+      `</div>` +
+      `<div class="battle-skill" id="b-skill"></div>` +
+      `<div class="battle-round" id="b-round"></div>` +
+      `<div id="b-q"></div>` +
+      `<div class="battle-log" id="b-log"></div>` +
       `</div>`;
-    $("#g-submit").addEventListener("click", () => {
-      const box = $("#g-rubric");
-      box.classList.remove("hidden");
-      const rate = current.trialTotal ? current.trialCorrect / current.trialTotal : 1;
-      const grade = rate >= 0.9 ? "S" : rate >= 0.7 ? "A" : "B";
-      const gradeText = { S: "完美！知识已牢牢掌握 🌟", A: "很棒！再练更熟练 💪", B: "过关！多复习会更稳 📚" }[grade];
-      box.innerHTML =
+
+    function paintHP() {
+      const m = $("#b-mon-hp"); if (m) m.style.width = Math.max(0, gHP / BATTLE.GUARDIAN_HP * 100) + "%";
+      const mn = $("#b-mon-num"); if (mn) mn.textContent = (gHP > 0 ? "❤️ ".repeat(gHP) : "✖").trim();
+      const h = $("#b-hearts"); if (h) {
+        let s = ""; for (let i = 0; i < BATTLE.PLAYER_HP; i++) s += i < pHp ? "❤️" : "🤍";
+        h.innerHTML = s;
+      }
+    }
+    function flashSkill(text) {
+      const s = $("#b-skill"); if (!s) return;
+      s.textContent = text; s.classList.remove("show"); void s.offsetWidth; s.classList.add("show");
+    }
+    function dmg(target, txt) {
+      const host = target === "mon" ? $("#b-mon") : $("#b-pl");
+      if (!host) return;
+      const el = document.createElement("div");
+      el.className = "dmg " + target; el.textContent = txt;
+      host.appendChild(el);
+      setTimeout(() => el.remove(), 900);
+    }
+    function endCheck() {
+      if (gHP <= 0) return victory();
+      if (pHp <= 0) return defeat();
+      idx++;
+      if (idx >= rounds.length) return (gHP <= pHp) ? victory() : defeat();
+      loadRound();
+    }
+    function loadRound() {
+      $("#b-round").textContent = `第 ${idx + 1} / ${rounds.length} 回合`;
+      paintHP();
+      const q = rounds[idx];
+      const qb = $("#b-q");
+      qb.innerHTML = "";
+      const card = document.createElement("div"); card.className = "q-card";
+      const t = document.createElement("div"); t.className = "q-text"; t.textContent = q.q;
+      card.appendChild(t);
+      if ("speechSynthesis" in window) {
+        const tts = document.createElement("button");
+        tts.className = "btn-tts"; tts.type = "button"; tts.textContent = "🔊 朗读";
+        tts.addEventListener("click", () => speak(q.q));
+        card.appendChild(tts);
+      }
+      const onPick = (correct) => {
+        qb.querySelectorAll(".opt").forEach((x) => (x.disabled = true));
+        if (correct) {
+          gHP--; card.classList.add("bounce"); playSfx("right");
+          flashSkill("你的攻击命中！"); dmg("mon", "-1"); paintHP();
+          const res = document.createElement("div");
+          res.className = "q-result"; res.style.color = "var(--green)";
+          res.textContent = "✅ 命中！守护兽 -1 ❤️";
+          card.appendChild(res);
+        } else {
+          pHp--; hits++; card.classList.add("shake"); playSfx("wrong");
+          const sk = skills[(Math.random() * skills.length) | 0];
+          flashSkill(`${gi.name} 使出『${sk}』！`); dmg("pl", "-1"); paintHP();
+          addWrong(q);
+          const res = document.createElement("div");
+          res.className = "q-result"; res.style.color = "var(--red)";
+          res.textContent = "❌ 被「" + sk + "」击中！你 -1 ❤️";
+          card.appendChild(res);
+          const enc = document.createElement("div");
+          enc.className = "encourage"; enc.textContent = ENCOURAGE[(Math.random() * ENCOURAGE.length) | 0];
+          card.appendChild(enc);
+        }
+        const ex = document.createElement("div");
+        ex.className = "explain"; ex.textContent = "解析：" + (q.explain || "");
+        card.appendChild(ex);
+        setTimeout(endCheck, 1100);
+      };
+      (q.options || []).forEach((o) => {
+        const btn = document.createElement("button");
+        btn.className = "opt"; btn.textContent = o;
+        btn.addEventListener("click", () => onPick(o === q.answer));
+        card.appendChild(btn);
+      });
+      qb.appendChild(card);
+    }
+    function victory() {
+      paintHP();
+      const grade = hits === 0 ? "S" : hits <= 1 ? "A" : "B";
+      const gradeText = { S: "完美连击！守护兽毫无还手之力 🌟", A: "很棒！只挨了一下 💪", B: "过关！再多练会更稳 📚" }[grade];
+      const rubricHtml = (g.rubric || []).length
+        ? "<b>掌握要点（对照自检）：</b><ul>" + g.rubric.map((r) => `<li>${escapeHtml(r)}</li>`).join("") + "</ul>"
+        : "";
+      b.innerHTML =
+        `<div class="battle-win">` +
+        `<div class="win-emoji">🎉</div>` +
+        `<div class="win-title">${gi.emoji} ${escapeHtml(gi.name)} 被击败！</div>` +
         `<div class="grade-badge grade-${grade}">评级 ${grade}</div>` +
         `<p style="text-align:center;color:var(--muted);margin:4px 0 8px">${gradeText}</p>` +
-        "<b>评分要点（对照自检）：</b><ul>" +
-        (g.rubric || []).map((r) => `<li>${escapeHtml(r)}</li>`).join("") +
-        "</ul><button class=\"btn-next\" id=\"g-reward\">领取通关奖励 🎁</button>";
-      playSfx("win");
-      $("#g-reward").addEventListener("click", () => { playSfx("click"); current.step = 3; renderStep(); });
-    });
+        `<div class="rubric">${rubricHtml}</div>` +
+        `<button class="btn-next" id="b-reward">领取通关奖励 🎁</button>` +
+        `</div>`;
+      playSfx("win"); confetti(40);
+      $("#b-reward").addEventListener("click", () => {
+        playSfx("click");
+        const st = (current.data && current.data.story) || {};
+        const postText = st.guardian_post || `${gi.emoji}『${gi.name}』心服口服，把宝藏交给了你！`;
+        renderCutscene(b, {
+          icon: gi.emoji, title: "🏆 守护兽臣服",
+          text: postText, cta: "领取奖励 🎁",
+          onCta: () => { current.step = 3; renderStep(); },
+        });
+      });
+    }
+    function defeat() {
+      paintHP();
+      b.innerHTML =
+        `<div class="battle-lose">` +
+        `<div class="lose-emoji">💥</div>` +
+        `<div class="lose-title">你被 ${escapeHtml(gi.name)} 击倒了……</div>` +
+        `<p style="text-align:center;color:var(--muted)">别灰心！复习一下「${escapeHtml(current.data.title)}」再战，一定能赢。</p>` +
+        `<div class="btn-row">` +
+          `<button class="btn-next" id="b-retry">🔄 再战一次</button>` +
+          `<button class="btn-ghost" id="b-give">返回地图</button>` +
+        `</div>` +
+        `</div>`;
+      playSfx("wrong");
+      $("#b-retry").addEventListener("click", () => { playSfx("click"); renderGuardianBattle(b); });
+      $("#b-give").addEventListener("click", () => showScreen("map"));
+    }
+    paintHP();
+    if (!rounds.length) { victory(); return; }
+    loadRound();
   }
 
   function updateStreak() {
