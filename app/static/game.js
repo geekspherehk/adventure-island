@@ -362,48 +362,84 @@
       tts.addEventListener("click", () => speak(q.q));
       card.appendChild(tts);
     }
-    const opts = (q.options || []).map((o) => {
+
+    let attempts = 0, resEl = null;
+    function showRes(text, color) {
+      if (resEl) resEl.remove();
+      resEl = document.createElement("div");
+      resEl.className = "q-result"; resEl.style.color = color;
+      resEl.textContent = text;
+      card.appendChild(resEl);
+    }
+    function showExplain() {
+      const ex = document.createElement("div");
+      ex.className = "explain";
+      ex.textContent = "解析：" + (q.explain || "");
+      card.appendChild(ex);
+    }
+    function showEncourage() {
+      const enc = document.createElement("div");
+      enc.className = "encourage";
+      enc.textContent = ENCOURAGE[(Math.random() * ENCOURAGE.length) | 0];
+      card.appendChild(enc);
+    }
+    function pulseShake() {
+      card.classList.add("shake");
+      setTimeout(() => card.classList.remove("shake"), 420);
+    }
+
+    function handleChoice(o, btn) {
+      const correct = o === q.answer;
+      // 答对
+      if (correct) {
+        btn.classList.add("right");
+        card.querySelectorAll(".opt").forEach((x) => (x.disabled = true));
+        card.classList.remove("shake");
+        card.classList.add("bounce");
+        playSfx("right"); confetti(16);
+        showRes("✅ 答对了！", "var(--green)");
+        showExplain();
+        if (attempts === 0) current.trialCorrect++;
+        current.trialTotal++;
+        onAnswered(true);
+        return;
+      }
+      // 答错
+      attempts++;
+      btn.classList.add("wrong"); btn.disabled = true;
+      if (attempts === 1) {
+        // 第一次答错：不给答案，排除错误项 + 提示，允许重答
+        pulseShake();
+        const hb = document.createElement("div");
+        hb.className = "hint-bubble";
+        hb.innerHTML = "💡 提示：" + (q.hint
+          ? escapeHtml(q.hint)
+          : "别急，再读一遍题目，用排除法想想～已经帮你排除了一个错误选项，再试一次吧！");
+        card.appendChild(hb);
+        card.querySelectorAll(".opt").forEach((x) => { if (x.textContent !== o) x.disabled = false; });
+        showEncourage();
+      } else {
+        // 第二次答错：揭示答案 + 解析，记入错题洞穴
+        pulseShake();
+        card.querySelectorAll(".opt").forEach((x) => {
+          if (x.textContent === q.answer) x.classList.add("right");
+          x.disabled = true;
+        });
+        showRes("❌ 正确答案是 " + q.answer + "，下次加油！", "var(--red)");
+        showExplain();
+        showEncourage();
+        addWrong(q);
+        current.trialTotal++;
+        onAnswered(false);
+      }
+    }
+
+    (q.options || []).forEach((o) => {
       const btn = document.createElement("button");
       btn.className = "opt"; btn.textContent = o;
-      btn.addEventListener("click", () => {
-        card.querySelectorAll(".opt").forEach((x) => (x.disabled = true));
-        const correct = o === q.answer;
-        if (correct) {
-          btn.classList.add("right");
-          card.classList.add("bounce");
-          playSfx("right"); confetti(16);
-          const res = document.createElement("div");
-          res.className = "q-result"; res.style.color = "var(--green)";
-          res.textContent = "✅ 答对了！";
-          card.appendChild(res);
-        } else {
-          btn.classList.add("wrong");
-          card.querySelectorAll(".opt").forEach((x) => {
-            if (x.textContent === q.answer) x.classList.add("right");
-          });
-          card.classList.add("shake");
-          playSfx("wrong");
-          addWrong(q);
-          const res = document.createElement("div");
-          res.className = "q-result"; res.style.color = "var(--red)";
-          res.textContent = "❌ 答错了";
-          card.appendChild(res);
-          const enc = document.createElement("div");
-          enc.className = "encourage";
-          enc.textContent = ENCOURAGE[(Math.random() * ENCOURAGE.length) | 0];
-          card.appendChild(enc);
-        }
-        const ex = document.createElement("div");
-        ex.className = "explain";
-        ex.textContent = "解析：" + (q.explain || "");
-        card.appendChild(ex);
-        if (correct) current.trialCorrect++;
-        current.trialTotal++;
-        onAnswered(correct);
-      });
-      return btn;
+      btn.addEventListener("click", () => handleChoice(o, btn));
+      card.appendChild(btn);
     });
-    opts.forEach((o) => card.appendChild(o));
     return card;
   }
 
