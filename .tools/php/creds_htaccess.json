@@ -1,0 +1,12 @@
+{
+  "domain": "smhwb-gz-002.data-tencentsmh.com",
+  "path": "/smh2mf8nq7i9cemv/accac8d41ac4609e0000000000000000a70a5bfb2e9cd4a70006585cf756aa12.txt",
+  "headers": {
+    "Authorization": "q-ak=AKIDuDt2_namKPArYdKrdE3iWNSnostCR3czAJFGdm7zz-0TBoUPV7PUJCqqx9cSajLP&q-header-list=host;x-cos-acl;x-cos-storage-class&q-key-time=1786006170;1786013370&q-sign-algorithm=sha1&q-sign-time=1786006170;1786013370&q-signature=10d3d98d07b2cd9897a044a012bc2cc46b61cdb4&q-url-param-list=",
+    "Cache-Control": "max-age=31104000",
+    "Content-Type": "text/plain",
+    "x-cos-acl": "default",
+    "x-cos-security-token": "Xkbu6MJ9yP2SerySRyrKspChP0MjajMae4b94da1a2f56e9c91eb680346513608enr2Ve0rfPWpWkbvYsarneY_EXwXd8HkSwXetDNIA7oBuHW9onYZyAJWS9DyyN36k3arPqZp1KHFilMCXVXwVEW4EqlhblQr6EHrVZ8neUWZypxYCtvKfU4sEDDeFO0pR0Lx50_CqaM77QeoNf7XmbiHEhvxcsU0tzEl4GWAZn9pa1zm0N5ubHVwS4ashsiIVz4PVHic_i7THaEQHWg3NbGPpSs-pyO4V4frVbzKVlOOqbnd_VnYiLoAimoHZqnDkBIrgUGj211_rSqZS1UTx4AF9cjgZ7yYcxzcK8mR6zRuB9qsjKbLGdGCaiHyA4E3n_Rp7sQl0SwtCN6xNckUyyd8o_2PVBVJy2UYTHMDN1lXI2oUtlZ407-qb9gruTjq8imaZGM809CBoKq7YpFttE94yBI5-4Te88pEd3eluFHxOvYRU0FbM-IR9IYbggfzei5YHYhlweMvuf6op9iH0PhefIDD-zvRt-P4IyC6KHO3cT6MJncUDmc2qq3gTUy8nHSjbbvuPEynMAvvBtJyClSAIuaKg0xKnfXC_Q18zEcg_zFNVKdTdwpW8NDbueWrrbb13pMu320Pg8tQfy--Zmp6UaYR4kxevtzq4_49twvxyyRvPvdq2P_7tb_4sZRlq5UalJJUsPvJ_kZNNiJ2jLXYlsuxkdU53FsomQ2Nlu7bKT4zw3mqhErY8k7kJyzAX1Xs3fWFAM3PIhK9jQ0Rb9B9IorKv63r1XLGJfDLO0heY0Pod3wQkiY0MIPLWv1NWz553f68BG9QApxU846TapnEqXB1jm2nDYgok2TKxHJ0msYAo-nJpzUw_WgjcuZIeTX8yDnNSqbk5Fgzr093-KvYDvxvJmHmyYZpYxpOG_iHWDqSb3azC2Yp5FjhYQJrPa-oH_ARqddYeo6Ef_lOSrznY9Fv0o6Bb_mVC03Lp-3Y0Y4Aqx47E38cyilLIS9M4E",
+    "x-cos-storage-class": "INTELLIGENT_TIERING"
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "subject": "english",
+  "kingdom": "英文海洋",
+  "grade": "三年级",
+  "levels": [
+    {
+      "level": 1,
+      "title": "Fun at school",
+      "reviewed": false,
+      "knowledge": {
+        "emoji": "🏫",
+        "fragment": "欢迎来到英文海洋第一关！今天我们学习用「Can you play...?」来询问别人会不会某项活动。回答时用「Yes, I can.」（我会）或「No, I can't.」（我不会）。记住一个小规律：球类运动前一般不加 the，比如 play basketball；而乐器前通常要加 the，比如 play the violin。我们还可以用 and、but、or 把喜欢的活动连起来说：I like sports and music.（喜欢两样）I like sports but I don't like music.（喜欢前者，不喜欢后者）I don't like sports or music.（两样都不喜欢）。",
+        "metaphor": "「can」就像你口袋里的小钥匙：「Yes, I can.」表示钥匙能打开这扇门；「No, I can't.」表示这扇门暂时还打不开。and 是手拉手的朋友，but 是转弯的路口，or 是摆在面前的选择。",
+        "points": [
+          "句型：Can you play...? Yes, I can. / No, I can't.",
+          "活动词汇：badminton, basketball, football, table tennis, guitar, piano, recorder, violin, Chinese chess",
+          "play + 球类（不加 the）；play the + 乐器",
+          "连词 and / but / or 表达喜好"
+        ]
+      },
+      "trial": {
+        "A": [
+          {
+            "q": "「打篮球」用英语怎么说？",
+            "options": ["play basketball", "play football", "play the piano", "play Chinese chess"],
+            "answer": "play basketball",
+            "explain": "打篮球 = play basketball。球类运动前一般不加 the。"
+          },
+          {
+            "q": "— Can you play the violin? — ______________",
+            "options": ["Yes, I can.", "No, I don't.", "Yes, I do.", "I like it."],
+            "answer": "Yes, I can.",
+            "explain": "用 Can you...? 提问时，要用 Yes, I can. 或 No, I can't. 来回答。"
+          },
+          {
+            "q": "在采访中，Mr Walker 会踢足球，还会 __________。",
+            "options": ["play basketball", "play rugby", "play table tennis", "play badminton"],
+            "answer": "play rugby",
+            "explain": "文中 Mr Walker 说：「I can play football and rugby.」，所以除了足球，他还会打橄榄球。"
+          }
+        ],
+        "B": [
+          {
+            "q": "我想表达「我喜欢运动，但不喜欢音乐」，应该怎么说？",
+            "options": [
+              "I like sports and music.",
+              "I like sports but I don't like music.",
+              "I don't like sports or music.",
+              "I like sports, I like music."
+            ],
+            "answer": "I like sports but I don't like music.",
+            "explain": "but 表示「但是」，用来连接意思相反的两部分。"
+          },
+          {
+            "q": "Mr Walker 不会打乒乓球，__________ 羽毛球。他想学这两项。",
+            "options": ["and", "but", "or", "so"],
+            "answer": "or",
+            "explain": "否定句中连接并列项目用 or。文中是「I can't play table tennis or badminton.」。"
+          }
+        ],
+        "C": [
+          {
+            "q": "根据课文，橄榄球（rugby）是什么样的运动？",
+            "options": [
+              "球是圆的，用手拍",
+              "球是蛋形的，球员可以抱着或踢",
+              "球很小，用球拍打",
+              "球在桌上玩，像乒乓球"
+            ],
+            "answer": "球是蛋形的，球员可以抱着或踢",
+            "explain": "文中说：「The ball is egg-shaped. Players can carry or kick the ball.」"
+          }
+        ]
+      },
+      "guardian": {
+        "type": "oral",
+        "prompt": "你是班级小记者，请采访一位同学。用英语写一段至少三句话的对话：① 问对方会不会一项运动或乐器（Can you play...?）；② 对方回答 Yes, I can. 或 No, I can't.；③ 再谈谈你们喜欢或不喜欢什么活动，用上 and / but / or。",
+        "rubric": [
+          "正确使用「Can you play...?」提问",
+          "正确回答「Yes, I can.」或「No, I can't.」",
+          "使用 and / but / or 表达喜好",
+          "包含本单元的一项活动词汇（如 football, piano 等）"
+        ]
+      },
+      "reward": {
+        "coins": 30,
+        "title": "校园小记者"
+      }
+    }
+  ]
+}

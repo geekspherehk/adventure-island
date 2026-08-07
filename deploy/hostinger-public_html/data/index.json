@@ -1,0 +1,348 @@
+{
+  "characters": [
+    {
+      "id": "warrior",
+      "name": "小勇士",
+      "emoji": "⚔️",
+      "desc": "勇敢冲锋，擅长挑战"
+    },
+    {
+      "id": "scholar",
+      "name": "小学者",
+      "emoji": "📚",
+      "desc": "博闻强记，精通知识"
+    },
+    {
+      "id": "explorer",
+      "name": "小探险家",
+      "emoji": "🧭",
+      "desc": "机敏灵活，善于探索"
+    }
+  ],
+  "kingdoms": [
+    {
+      "subject": "chinese",
+      "kingdom": "语文森林",
+      "emoji": "🌲",
+      "desc": "穿越古老森林，探寻汉字与诗词的奥秘",
+      "file": "chinese.json",
+      "levels": [
+        {
+          "level": 1,
+          "title": "生字与偏旁",
+          "reviewed": true,
+          "locked": false
+        },
+        {
+          "level": 2,
+          "title": "近义词与反义词",
+          "reviewed": true,
+          "locked": false
+        },
+        {
+          "level": 3,
+          "title": "词语搭配",
+          "reviewed": true,
+          "locked": false
+        },
+        {
+          "level": 4,
+          "title": "标点符号",
+          "reviewed": true,
+          "locked": false
+        },
+        {
+          "level": 5,
+          "title": "比喻与拟人",
+          "reviewed": true,
+          "locked": false
+        },
+        {
+          "level": 6,
+          "title": "古诗积累",
+          "reviewed": true,
+          "locked": false
+        },
+        {
+          "level": 7,
+          "title": "找中心句",
+          "reviewed": true,
+          "locked": false
+        },
+        {
+          "level": 8,
+          "title": "把字句与被字句",
+          "reviewed": true,
+          "locked": false
+        },
+        {
+          "level": 9,
+          "title": "扩句与缩句",
+          "reviewed": true,
+          "locked": false
+        },
+        {
+          "level": 10,
+          "title": "名言与积累",
+          "reviewed": true,
+          "locked": false
+        },
+        {
+          "level": 11,
+          "title": "看图写话",
+          "reviewed": true,
+          "locked": false
+        },
+        {
+          "level": 12,
+          "title": "综合复习",
+          "reviewed": true,
+          "locked": false
+        }
+      ]
+    },
+    {
+      "subject": "math",
+      "kingdom": "数学火山",
+      "emoji": "🌋",
+      "desc": "攀登滚烫火山，破解数字与逻辑谜题",
+      "file": "math_volcano.json",
+      "levels": [
+        {
+          "level": 1,
+          "title": "火山脚下的数字巨人",
+          "reviewed": true,
+          "locked": false
+        },
+        {
+          "level": 2,
+          "title": "笔算加减大闯关",
+          "reviewed": true,
+          "locked": false
+        },
+        {
+          "level": 3,
+          "title": "测量小能手",
+          "reviewed": true,
+          "locked": false
+        },
+        {
+          "level": 4,
+          "title": "周长保卫战",
+          "reviewed": true,
+          "locked": false
+        },
+        {
+          "level": 5,
+          "title": "有余数的除法",
+          "reviewed": true,
+          "locked": false
+        },
+        {
+          "level": 6,
+          "title": "时、分、秒的奥秘",
+          "reviewed": true,
+          "locked": false
+        },
+        {
+          "level": 7,
+          "title": "多位数乘一位数",
+          "reviewed": true,
+          "locked": false
+        },
+        {
+          "level": 8,
+          "title": "分数的初步认识",
+          "reviewed": true,
+          "locked": false
+        },
+        {
+          "level": 9,
+          "title": "除数是一位数的除法",
+          "reviewed": true,
+          "locked": false
+        },
+        {
+          "level": 10,
+          "title": "两位数乘两位数",
+          "reviewed": true,
+          "locked": false
+        },
+        {
+          "level": 11,
+          "title": "面积大探索",
+          "reviewed": true,
+          "locked": false
+        },
+        {
+          "level": 12,
+          "title": "年、月、日与小数",
+          "reviewed": true,
+          "locked": false
+        }
+      ]
+    },
+    {
+      "subject": "english",
+      "kingdom": "英文海洋",
+      "emoji": "🌊",
+      "desc": "潜入蔚蓝深海，畅游英语听说读写",
+      "file": "english.json",
+      "levels": [
+        {
+          "level": 1,
+          "title": "Fun at school",
+          "reviewed": true,
+          "locked": false
+        },
+        {
+          "level": 2,
+          "title": "Colours around us",
+          "reviewed": true,
+          "locked": false
+        },
+        {
+          "level": 3,
+          "title": "Lovely animals",
+          "reviewed": true,
+          "locked": false
+        },
+        {
+          "level": 4,
+          "title": "Yummy food",
+          "reviewed": true,
+          "locked": false
+        },
+        {
+          "level": 5,
+          "title": "Numbers 1-10",
+          "reviewed": true,
+          "locked": false
+        },
+        {
+          "level": 6,
+          "title": "Hello, friends!",
+          "reviewed": true,
+          "locked": false
+        },
+        {
+          "level": 7,
+          "title": "My body",
+          "reviewed": true,
+          "locked": false
+        },
+        {
+          "level": 8,
+          "title": "Toys & school things",
+          "reviewed": true,
+          "locked": false
+        },
+        {
+          "level": 9,
+          "title": "My family",
+          "reviewed": true,
+          "locked": false
+        },
+        {
+          "level": 10,
+          "title": "My clothes",
+          "reviewed": true,
+          "locked": false
+        },
+        {
+          "level": 11,
+          "title": "I can do it!",
+          "reviewed": true,
+          "locked": false
+        },
+        {
+          "level": 12,
+          "title": "Daily life review",
+          "reviewed": true,
+          "locked": false
+        }
+      ]
+    },
+    {
+      "subject": "common",
+      "kingdom": "常识天空",
+      "emoji": "☁️",
+      "desc": "翱翔云端之上，俯瞰科学与大千世界",
+      "file": "common_sense.json",
+      "levels": [
+        {
+          "level": 1,
+          "title": "植物的一生",
+          "reviewed": true,
+          "locked": false
+        },
+        {
+          "level": 2,
+          "title": "动物的特征",
+          "reviewed": true,
+          "locked": false
+        },
+        {
+          "level": 3,
+          "title": "天气与季节",
+          "reviewed": true,
+          "locked": false
+        },
+        {
+          "level": 4,
+          "title": "我们的身体",
+          "reviewed": true,
+          "locked": false
+        },
+        {
+          "level": 5,
+          "title": "水与溶解",
+          "reviewed": true,
+          "locked": false
+        },
+        {
+          "level": 6,
+          "title": "力与运动",
+          "reviewed": true,
+          "locked": false
+        },
+        {
+          "level": 7,
+          "title": "太阳地球月亮",
+          "reviewed": true,
+          "locked": false
+        },
+        {
+          "level": 8,
+          "title": "垃圾分类与环保",
+          "reviewed": true,
+          "locked": false
+        },
+        {
+          "level": 9,
+          "title": "安全小卫士",
+          "reviewed": true,
+          "locked": false
+        },
+        {
+          "level": 10,
+          "title": "磁铁与指南针",
+          "reviewed": true,
+          "locked": false
+        },
+        {
+          "level": 11,
+          "title": "声音的产生",
+          "reviewed": true,
+          "locked": false
+        },
+        {
+          "level": 12,
+          "title": "科学综合",
+          "reviewed": true,
+          "locked": false
+        }
+      ]
+    }
+  ]
+}

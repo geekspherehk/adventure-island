@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>三年级冒险岛</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏝️</text></svg>" />
+</head>
+<body>
+  <header id="topbar" class="hidden">
+    <div class="brand">🏝️ 三年级冒险岛</div>
+    <div class="stats">
+      <span id="stat-char">🧑</span>
+      <span class="coin">🪙 <b id="stat-coins">0</b></span>
+      <span id="stat-title" class="badge">新手</span>
+      <span id="stat-pro" class="badge pro-badge hidden">PRO</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- 开始 / 选角色 -->
+    <section id="screen-start" class="screen">
+      <h1 class="game-title">三年级冒险岛</h1>
+      <p class="subtitle">知识库驱动的 AI 闯关学习之旅</p>
+      <h2 class="pick-h">选择你的角色</h2>
+      <div id="char-list" class="char-list"></div>
+      <button id="btn-start" class="btn-primary" disabled>开始冒险 →</button>
+      <div class="pro-box">
+        <span id="pro-status" class="pro-status">免费版 · 已校验题库</span>
+        <button id="btn-activate" class="btn-ghost">🔓 激活 Pro（AI 实时出题）</button>
+      </div>
+      <p class="hint">免费版使用已人工校验的题库（零风险）；激活 Pro 后解锁云端 AI 实时出题（带正确性护栏）。</p>
+    </section>
+
+    <!-- 王国地图 -->
+    <section id="screen-map" class="screen hidden">
+      <h2 class="map-h">选择王国</h2>
+      <div id="kingdom-list" class="kingdom-list"></div>
+      <div class="nav-row">
+        <button class="btn-ghost" data-go="cave">🕳️ 错题洞穴</button>
+        <button class="btn-ghost" data-go="rank">🏆 排行榜</button>
+        <button class="btn-ghost" data-go="home">🏠 首页</button>
+      </div>
+    </section>
+
+    <!-- 关卡 -->
+    <section id="screen-level" class="screen hidden">
+      <div class="level-head">
+        <button class="btn-ghost" id="btn-back-map">← 返回地图</button>
+        <div id="level-title" class="level-title"></div>
+        <div id="step-bar" class="step-bar"></div>
+      </div>
+      <div id="level-body" class="level-body"></div>
+    </section>
+
+    <!-- 错题洞穴 -->
+    <section id="screen-cave" class="screen hidden">
+      <h2>🕳️ 错题洞穴 · 黑化怪物</h2>
+      <p class="hint">把做错的题收进洞穴，定期讨伐重练，直到全部净化！</p>
+      <div id="cave-list" class="cave-list"></div>
+      <button class="btn-ghost" data-go="map">← 返回地图</button>
+    </section>
+
+    <!-- 排行榜 -->
+    <section id="screen-rank" class="screen hidden">
+      <h2>🏆 排行榜</h2>
+      <div class="rank-cards">
+        <div class="rank-card">
+          <div class="rank-ico">🔥</div>
+          <div class="rank-num" id="rank-streak">0</div>
+          <div class="rank-label">本周连胜（天）</div>
+        </div>
+        <div class="rank-card">
+          <div class="rank-ico">🎖️</div>
+          <div class="rank-num" id="rank-medals">0</div>
+          <div class="rank-label">本月勋章</div>
+        </div>
+        <div class="rank-card">
+          <div class="rank-ico">⭐</div>
+          <div class="rank-num" id="rank-cleared">0</div>
+          <div class="rank-label">已通关卡</div>
+        </div>
+      </div>
+      <div id="title-wall" class="title-wall"></div>
+      <button class="btn-ghost" data-go="map">← 返回地图</button>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a href="admin.html">🔧 管理后台</a></footer>
+  <div id="toast" class="toast hidden"></div>
+  <script src="game.js"></script>
+</body>
+</html>

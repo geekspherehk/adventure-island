@@ -1,0 +1,456 @@
+// 三年级冒险岛 · 前端控制器
+(function () {
+  "use strict";
+  const $ = (s) => document.querySelector(s);
+  const SAVE_KEY = "adventure_island_save_v1";
+
+  let apiData = { characters: [], kingdoms: [] };
+  let isPaid = false;
+  let save = loadSave();
+  let current = { subject: null, level: 1, data: null, gen: null, step: 0, trialTier: 0 };
+
+  async function fetchState() {
+    try {
+      const r = await fetch("/api/state");
+      if (r.ok) { const d = await r.json(); if (d && d.kingdoms) return d; }
+    } catch (e) {}
+    return await (await fetch("/data/index.json")).json();
+  }
+  function demoVariant(level) {
+    const t = level.trial || {};
+    const out = {};
+    ["A", "B", "C"].forEach((tier) => {
+      out[tier] = (t[tier] || []).map((q) => {
+        const opts = (q.options || []).slice();
+        for (let i = opts.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = opts[i]; opts[i] = opts[j]; opts[j] = tmp;
+        }
+        return { q: q.q, options: opts, answer: q.answer, explain: q.explain, demo: true };
+      });
+    });
+    const g = Object.assign({}, level.guardian || {}, { demo: true });
+    return { mode: "demo", trial: out, guardian: g };
+  }
+
+  function loadSave() {
+    try { return JSON.parse(localStorage.getItem(SAVE_KEY)) || def(); }
+    catch (e) { return def(); }
+  }
+  function def() {
+    return { character: null, coins: 0, titles: [], cleared: {}, wrong: [], streak: 0, lastDay: null, medals: 0 };
+  }
+  function persist() { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); }
+  function escapeHtml(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, (c) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+  function kingdomName(subject) {
+    const k = apiData.kingdoms.find((x) => x.subject === subject);
+    return k ? k.kingdom : subject;
+  }
+  function toast(msg) {
+    const t = $("#toast");
+    t.textContent = msg; t.classList.remove("hidden");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => t.classList.add("hidden"), 1800);
+  }
+
+  // ---------------- 开始 / 选角色 ----------------
+  function renderStart() {
+    const list = $("#char-list");
+    list.innerHTML = "";
+    apiData.characters.forEach((c) => {
+      const card = document.createElement("div");
+      card.className = "char-card" + (save.character === c.id ? " sel" : "");
+      card.innerHTML =
+        `<div class="char-emoji">${c.emoji}</div>` +
+        `<div class="char-name">${escapeHtml(c.name)}</div>` +
+        `<div class="char-desc">${escapeHtml(c.desc)}</div>`;
+      card.addEventListener("click", () => {
+        save.character = c.id; persist();
+        document.querySelectorAll(".char-card").forEach((x) => x.classList.remove("sel"));
+        card.classList.add("sel");
+        $("#btn-start").disabled = false;
+      });
+      list.appendChild(card);
+    });
+    $("#btn-start").disabled = !save.character;
+    $("#btn-start").onclick = () => { updateTopbar(); showScreen("map"); };
+  }
+
+  // ---------------- 王国地图 ----------------
+  function maxUnlocked(subject) {
+    const cleared = save.cleared[subject] || [];
+    return (cleared.length ? Math.max.apply(null, cleared) : 0) + 1;
+  }
+  function renderMap() {
+    const list = $("#kingdom-list");
+    list.innerHTML = "";
+    apiData.kingdoms.forEach((kd) => {
+      const cleared = save.cleared[kd.subject] || [];
+      const unlockedTo = maxUnlocked(kd.subject);
+      const allLevels = kd.levels || [];
+      const openCount = allLevels.filter((l) => !l.locked).length;
+      const card = document.createElement("div");
+      card.className = "kingdom-card";
+      let grid = '<div class="lv-grid">';
+      allLevels.forEach((lv) => {
+        const i = lv.level;
+        const isLocked = !!lv.locked;
+        const isDone = cleared.includes(i);
+        const isOpen = !isLocked && i <= unlockedTo;
+        let cls = "lv-tile", icon = "", label = "";
+        if (isLocked) { cls += " locked"; icon = "🔒"; label = "即将开放"; }
+        else if (isDone) { cls += " done"; icon = "✅"; label = lv.title; }
+        else if (isOpen) { cls += " open"; icon = "▶"; label = lv.title; }
+        else { cls += " plock"; icon = "🔒"; label = "需通关前置"; }
+        grid += '<button type="button" class="' + cls + '"' +
+          ' data-subject="' + escapeHtml(kd.subject) + '"' +
+          ' data-level="' + i + '"' +
+          ' data-locked="' + isLocked + '"' +
+          ' data-open="' + isOpen + '">' +
+          '<span class="lv-num">第' + i + '关</span>' +
+          '<span class="lv-icon">' + icon + '</span>' +
+          '<span class="lv-label">' + escapeHtml(label) + '</span>' +
+          '</button>';
+      });
+      grid += '</div>';
+      card.innerHTML =
+        '<div class="k-head">' +
+        '<div class="k-emoji">' + kd.emoji + '</div>' +
+        '<div class="k-info">' +
+        '<div class="k-name">' + escapeHtml(kd.kingdom) + '</div>' +
+        '<div class="k-desc">' + escapeHtml(kd.desc || "") + '</div>' +
+        '</div>' +
+        '<div class="k-progress">' + openCount + '/12 已开放</div>' +
+        '</div>' + grid;
+      list.appendChild(card);
+    });
+    list.querySelectorAll(".lv-tile").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const subject = btn.dataset.subject;
+        const level = parseInt(btn.dataset.level, 10);
+        if (btn.dataset.locked === "true") { toast("该关卡暂未开放，敬请期待 🔒"); return; }
+        if (btn.dataset.open !== "true") { toast("先通关前面的关卡哦～"); return; }
+        openLevel(subject, level);
+      });
+    });
+  }
+
+  // ---------------- 关卡 ----------------
+  async function openLevel(subject, level) {
+    const k = apiData.kingdoms.find((x) => x.subject === subject);
+    const lvMeta = k && (k.levels || []).find((l) => l.level === level);
+    if (lvMeta && lvMeta.locked) { toast("该关卡暂未开放，敬请期待 🔒"); return; }
+    current = { subject, level, data: null, gen: null, step: 0, trialTier: 0 };
+    let meta = { emoji: "", kingdom: "" }, lvObj = null, gen = null;
+    try {
+      const [r1, r2] = await Promise.all([
+        fetch(`/api/level?subject=${encodeURIComponent(subject)}&level=${level}`),
+        fetch("/api/generate", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ subject, level }),
+        }),
+      ]);
+      if (!r1.ok) throw new Error("no api");
+      const resp = await r1.json();
+      meta = { emoji: resp.emoji, kingdom: resp.kingdom };
+      lvObj = resp.level;
+      gen = await r2.json();
+    } catch (e) {
+      const k = apiData.kingdoms.find((x) => x.subject === subject);
+      const kb = await (await fetch("/data/" + k.file)).json();
+      meta = { emoji: kb.emoji, kingdom: kb.kingdom };
+      lvObj = kb.levels.find((l) => l.level === level);
+      gen = demoVariant(lvObj);
+    }
+    current.data = lvObj;
+    current.gen = gen;
+    $("#level-title").textContent =
+      `${meta.emoji} ${meta.kingdom} · 第${level}关：${lvObj.title}`;
+    showScreen("level");
+    renderStep();
+  }
+
+  function updateStepBar() {
+    const steps = [["① 知识碎片", 0], ["② 试炼之地", 1], ["③ 守护兽", 2], ["④ 通关奖励", 3]];
+    $("#step-bar").innerHTML = steps.map(([n, i]) =>
+      `<span class="step ${current.step === i ? "active" : current.step > i ? "done" : ""}">${n}</span>`).join("");
+  }
+
+  function renderStep() {
+    updateStepBar();
+    const b = $("#level-body");
+    if (current.step === 0) renderFragment(b);
+    else if (current.step === 1) { current.trialTier = 0; renderTrial(b); }
+    else if (current.step === 2) renderGuardian(b);
+    else if (current.step === 3) renderReward(b);
+  }
+
+  function renderFragment(b) {
+    const k = current.data.knowledge || {};
+    b.innerHTML =
+      `<div class="fragment-bubble">` +
+      `<div class="fragment-emoji">${escapeHtml(k.emoji || "📖")}</div>` +
+      `<p>${escapeHtml(k.fragment || "")}</p>` +
+      `<div class="points">${(k.points || []).map((p) => `<span class="point-chip">${escapeHtml(p)}</span>`).join("")}</div>` +
+      `</div>` +
+      `<button class="btn-next" id="frag-next">进入试炼之地 ⚔️</button>`;
+    $("#frag-next").addEventListener("click", () => { current.step = 1; renderStep(); });
+  }
+
+  function renderQuestionCard(q, onAnswered) {
+    const card = document.createElement("div");
+    card.className = "q-card";
+    const t = document.createElement("div"); t.className = "q-text"; t.textContent = q.q;
+    card.appendChild(t);
+    const opts = (q.options || []).map((o) => {
+      const btn = document.createElement("button");
+      btn.className = "opt"; btn.textContent = o;
+      btn.addEventListener("click", () => {
+        card.querySelectorAll(".opt").forEach((x) => (x.disabled = true));
+        const correct = o === q.answer;
+        btn.classList.add(correct ? "right" : "wrong");
+        if (!correct) {
+          card.querySelectorAll(".opt").forEach((x) => {
+            if (x.textContent === q.answer) x.classList.add("right");
+          });
+          addWrong(q);
+        }
+        const ex = document.createElement("div");
+        ex.className = "explain";
+        ex.textContent = "解析：" + (q.explain || "");
+        card.appendChild(ex);
+        const res = document.createElement("div");
+        res.className = "q-result";
+        res.style.color = correct ? "var(--green)" : "var(--red)";
+        res.textContent = correct ? "✅ 答对了！" : "❌ 答错了，已收入错题洞穴";
+        card.appendChild(res);
+        onAnswered(correct);
+      });
+      return btn;
+    });
+    opts.forEach((o) => card.appendChild(o));
+    return card;
+  }
+
+  function renderTrial(b) {
+    const tiers = ["A", "B", "C"];
+    const tier = tiers[current.trialTier];
+    const questions = (current.gen.trial && current.gen.trial[tier]) || [];
+    b.innerHTML = `<div class="tier-h">② 试炼之地 · ${tier} 级（${questions.length} 题）</div>`;
+    const container = document.createElement("div");
+    let answered = 0;
+    questions.forEach((q) => {
+      const c = renderQuestionCard(q, () => {
+        answered++;
+        if (answered === questions.length) {
+          const next = document.createElement("button");
+          next.className = "btn-next";
+          const isLast = current.trialTier === 2;
+          next.textContent = isLast ? "前往守护兽挑战 🐲" : "进入下一难度 →";
+          next.addEventListener("click", () => {
+            if (isLast) { current.step = 2; renderStep(); }
+            else { current.trialTier++; renderTrial(b); }
+          });
+          b.appendChild(next);
+        }
+      });
+      container.appendChild(c);
+    });
+    b.appendChild(container);
+  }
+
+  function renderGuardian(b) {
+    const g = (current.gen.guardian || {});
+    b.innerHTML =
+      `<div class="guardian-box">` +
+      `<h3>③ 守护兽挑战 🐲（${g.type === "oral" ? "口语表达" : "综合应用"}）</h3>` +
+      `<p>${escapeHtml(g.prompt || "")}</p>` +
+      `<textarea id="g-ans" placeholder="写下你的答案或口语要点..."></textarea>` +
+      `<button class="btn-next" id="g-submit">提交挑战</button>` +
+      `<div id="g-rubric" class="rubric hidden"></div>` +
+      `</div>`;
+    $("#g-submit").addEventListener("click", () => {
+      const box = $("#g-rubric");
+      box.classList.remove("hidden");
+      box.innerHTML =
+        "<b>评分要点（对照自检）：</b><ul>" +
+        (g.rubric || []).map((r) => `<li>${escapeHtml(r)}</li>`).join("") +
+        "</ul><button class=\"btn-next\" id=\"g-reward\">领取通关奖励 🎁</button>";
+      $("#g-reward").addEventListener("click", () => { current.step = 3; renderStep(); });
+    });
+  }
+
+  function updateStreak() {
+    const now = new Date();
+    const key = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
+    if (save.lastDay === key) return;
+    const y = new Date(now); y.setDate(y.getDate() - 1);
+    const yk = `${y.getFullYear()}-${y.getMonth() + 1}-${y.getDate()}`;
+    save.streak = save.lastDay === yk ? save.streak + 1 : 1;
+    save.lastDay = key;
+  }
+
+  function renderReward(b) {
+    const r = current.data.reward || { coins: 20, title: "冒险者" };
+    save.coins += r.coins;
+    if (save.titles.indexOf(r.title) === -1) save.titles.push(r.title);
+    const key = current.subject;
+    save.cleared[key] = save.cleared[key] || [];
+    if (save.cleared[key].indexOf(current.level) === -1) save.cleared[key].push(current.level);
+    updateStreak();
+    save.medals = save.titles.length;
+    persist(); updateTopbar();
+    b.innerHTML =
+      `<div class="reward-box">` +
+      `<div class="reward-emoji">🎉</div>` +
+      `<div>恭喜通关！</div>` +
+      `<div class="reward-coins">+${r.coins} 🪙</div>` +
+      `<div class="reward-title">获得称号：${escapeHtml(r.title)}</div>` +
+      `<button class="btn-next" id="rew-map">返回地图 →</button>` +
+      `</div>`;
+    $("#rew-map").addEventListener("click", () => showScreen("map"));
+    toast("通关奖励已入账！");
+  }
+
+  function addWrong(q) {
+    const item = {
+      subject: current.subject, level: current.level,
+      q: q.q, options: q.options, answer: q.answer, explain: q.explain,
+    };
+    const dup = save.wrong.find((w) => w.subject === item.subject && w.level === item.level && w.q === item.q);
+    if (!dup) save.wrong.push(item);
+    persist();
+  }
+
+  // ---------------- 错题洞穴 ----------------
+  function renderCave() {
+    const list = $("#cave-list");
+    if (!save.wrong.length) {
+      list.innerHTML = '<div class="empty-tip">洞穴空空如也，没有黑化怪物～保持战绩！</div>';
+      return;
+    }
+    list.innerHTML = "";
+    save.wrong.forEach((w, idx) => {
+      const item = document.createElement("div");
+      item.className = "cave-item";
+      item.innerHTML =
+        `<div class="cave-q">${escapeHtml(w.q)}</div>` +
+        `<div class="cave-meta">${escapeHtml(kingdomName(w.subject))} · 第${w.level}关</div>`;
+      const btn = document.createElement("button");
+      btn.className = "btn-fight"; btn.textContent = "⚔️ 讨伐";
+      btn.addEventListener("click", () => fightWrong(w, idx));
+      item.appendChild(btn);
+      list.appendChild(item);
+    });
+  }
+
+  function fightWrong(w, idx) {
+    const list = $("#cave-list");
+    list.innerHTML = "";
+    const back = document.createElement("button");
+    back.className = "btn-ghost"; back.textContent = "← 返回洞穴";
+    back.addEventListener("click", renderCave);
+    list.appendChild(back);
+    const card = renderQuestionCard(w, (correct) => {
+      if (correct) {
+        save.wrong.splice(idx, 1); persist();
+        toast("🧹 怪物净化成功！");
+        setTimeout(renderCave, 600);
+      }
+    });
+    list.appendChild(card);
+  }
+
+  // ---------------- 排行榜 ----------------
+  function renderRank() {
+    $("#rank-streak").textContent = save.streak || 0;
+    $("#rank-medals").textContent = save.medals || 0;
+    let cleared = 0;
+    Object.keys(save.cleared).forEach((k) => (cleared += save.cleared[k].length));
+    $("#rank-cleared").textContent = cleared;
+    const wall = $("#title-wall");
+    wall.innerHTML = save.titles.length
+      ? save.titles.map((t) => `<span class="title-pill">🎖️ ${escapeHtml(t)}</span>`).join("")
+      : '<span class="title-pill">暂无称号</span>';
+  }
+
+  // ---------------- 通用 ----------------
+  function updateTopbar() {
+    $("#topbar").classList.remove("hidden");
+    const ch = apiData.characters.find((c) => c.id === save.character);
+    $("#stat-char").textContent = ch ? ch.emoji : "🧑";
+    $("#stat-coins").textContent = save.coins || 0;
+    const lastTitle = save.titles[save.titles.length - 1];
+    $("#stat-title").textContent = lastTitle || "新手";
+  }
+
+  // ---------------- Pro 激活 / 模式状态 ----------------
+  function updateProUI() {
+    const st = $("#pro-status");
+    const btn = $("#btn-activate");
+    const badge = $("#stat-pro");
+    if (isPaid) {
+      if (st) { st.textContent = "PRO 已激活 · AI 实时出题"; st.classList.add("pro-on"); }
+      if (btn) btn.classList.add("hidden");
+      if (badge) badge.classList.remove("hidden");
+    } else {
+      if (st) { st.textContent = "免费版 · 已校验题库"; st.classList.remove("pro-on"); }
+      if (btn) btn.classList.remove("hidden");
+      if (badge) badge.classList.add("hidden");
+    }
+  }
+
+  function bindActivate() {
+    const btn = $("#btn-activate");
+    if (!btn) return;
+    btn.addEventListener("click", async () => {
+      const code = prompt("请输入 Pro 激活码：");
+      if (!code) return;
+      try {
+        const r = await fetch("/api/activate", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ code }),
+        });
+        const d = await r.json();
+        if (d && d.ok) {
+          isPaid = true; updateProUI();
+          toast("🎉 PRO 已激活，畅享 AI 实时出题！");
+        } else {
+          toast("激活码无效，请检查后重试");
+        }
+      } catch (e) {
+        toast("激活失败，请确认后端可用");
+      }
+    });
+  }
+
+  function showScreen(name) {
+    ["start", "map", "level", "cave", "rank"].forEach((s) =>
+      $("#screen-" + s).classList.toggle("hidden", s !== name));
+    if (name === "map") renderMap();
+    if (name === "cave") renderCave();
+    if (name === "rank") renderRank();
+  }
+
+  async function init() {
+    apiData = await fetchState();
+    isPaid = !!(apiData && apiData.paid);
+    updateProUI();
+    renderStart();
+    document.querySelectorAll("[data-go]").forEach((b) => {
+      b.addEventListener("click", () => {
+        const t = b.dataset.go;
+        showScreen(t === "home" ? "start" : t);
+      });
+    });
+    $("#btn-back-map").addEventListener("click", () => showScreen("map"));
+    bindActivate();
+    if (save.character) updateTopbar();
+    showScreen("start");
+  }
+
+  init();
+})();

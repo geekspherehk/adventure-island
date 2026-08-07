@@ -1,0 +1,20 @@
+# WorkBuddy 项目缓存
+.workbuddy/
+
+# 临时克隆 / 构建产物
+_gh_tmp/
+__pycache__/
+*.pyc
+
+# PHP 会话与日志
+.phpsession/
+*.log
+
+# 操作系统 / 编辑器
+.DS_Store
+Thumbs.db
+*.swp
+
+# 旧的打包产物
+advanture.zip
+*.zip

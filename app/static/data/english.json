@@ -1,0 +1,1233 @@
+{
+  "subject": "english",
+  "kingdom": "英文海洋",
+  "grade": "三年级",
+  "levels": [
+    {
+      "level": 1,
+      "title": "Fun at school",
+      "reviewed": true,
+      "knowledge": {
+        "emoji": "🏫",
+        "fragment": "欢迎来到英文海洋第一关！今天我们学习用「Can you play...?」来询问别人会不会某项活动。回答时用「Yes, I can.」（我会）或「No, I can't.」（我不会）。记住一个小规律：球类运动前一般不加 the，比如 play basketball；而乐器前通常要加 the，比如 play the violin。我们还可以用 and、but、or 把喜欢的活动连起来说：I like sports and music.（喜欢两样）I like sports but I don't like music.（喜欢前者，不喜欢后者）I don't like sports or music.（两样都不喜欢）。",
+        "metaphor": "「can」就像你口袋里的小钥匙：「Yes, I can.」表示钥匙能打开这扇门；「No, I can't.」表示这扇门暂时还打不开。and 是手拉手的朋友，but 是转弯的路口，or 是摆在面前的选择。",
+        "points": [
+          "句型：Can you play...? Yes, I can. / No, I can't.",
+          "活动词汇：badminton, basketball, football, table tennis, guitar, piano, recorder, violin, Chinese chess",
+          "play + 球类（不加 the）；play the + 乐器",
+          "连词 and / but / or 表达喜好"
+        ]
+      },
+      "trial": {
+        "A": [
+          {
+            "q": "「打篮球」用英语怎么说？",
+            "options": [
+              "play basketball",
+              "play football",
+              "play the piano",
+              "play Chinese chess"
+            ],
+            "answer": "play basketball",
+            "explain": "打篮球 = play basketball。球类运动前一般不加 the。"
+          },
+          {
+            "q": "— Can you play the violin? — ______________",
+            "options": [
+              "Yes, I can.",
+              "No, I don't.",
+              "Yes, I do.",
+              "I like it."
+            ],
+            "answer": "Yes, I can.",
+            "explain": "用 Can you...? 提问时，要用 Yes, I can. 或 No, I can't. 来回答。"
+          },
+          {
+            "q": "在采访中，Mr Walker 会踢足球，还会 __________。",
+            "options": [
+              "play basketball",
+              "play rugby",
+              "play table tennis",
+              "play badminton"
+            ],
+            "answer": "play rugby",
+            "explain": "文中 Mr Walker 说：「I can play football and rugby.」，所以除了足球，他还会打橄榄球。"
+          }
+        ],
+        "B": [
+          {
+            "q": "我想表达「我喜欢运动，但不喜欢音乐」，应该怎么说？",
+            "options": [
+              "I like sports and music.",
+              "I like sports but I don't like music.",
+              "I don't like sports or music.",
+              "I like sports, I like music."
+            ],
+            "answer": "I like sports but I don't like music.",
+            "explain": "but 表示「但是」，用来连接意思相反的两部分。"
+          },
+          {
+            "q": "Mr Walker 不会打乒乓球，__________ 羽毛球。他想学这两项。",
+            "options": [
+              "and",
+              "but",
+              "or",
+              "so"
+            ],
+            "answer": "or",
+            "explain": "否定句中连接并列项目用 or。文中是「I can't play table tennis or badminton.」。"
+          }
+        ],
+        "C": [
+          {
+            "q": "根据课文，橄榄球（rugby）是什么样的运动？",
+            "options": [
+              "球是圆的，用手拍",
+              "球是蛋形的，球员可以抱着或踢",
+              "球很小，用球拍打",
+              "球在桌上玩，像乒乓球"
+            ],
+            "answer": "球是蛋形的，球员可以抱着或踢",
+            "explain": "文中说：「The ball is egg-shaped. Players can carry or kick the ball.」"
+          }
+        ]
+      },
+      "guardian": {
+        "type": "oral",
+        "prompt": "你是班级小记者，请采访一位同学。用英语写一段至少三句话的对话：① 问对方会不会一项运动或乐器（Can you play...?）；② 对方回答 Yes, I can. 或 No, I can't.；③ 再谈谈你们喜欢或不喜欢什么活动，用上 and / but / or。",
+        "rubric": [
+          "正确使用「Can you play...?」提问",
+          "正确回答「Yes, I can.」或「No, I can't.」",
+          "使用 and / but / or 表达喜好",
+          "包含本单元的一项活动词汇（如 football, piano 等）"
+        ]
+      },
+      "reward": {
+        "coins": 30,
+        "title": "校园小记者"
+      }
+    },
+    {
+      "level": 2,
+      "title": "Colours around us",
+      "reviewed": true,
+      "knowledge": {
+        "emoji": "🌈",
+        "fragment": "我们用颜色词描述事物。问颜色用『What colour is it?』，回答『It's red.』。red 红色、blue 蓝色、yellow 黄色、green 绿色、orange 橙色。",
+        "metaphor": "",
+        "points": [
+          "red, blue, yellow, green",
+          "black, white, orange, brown",
+          "What colour is it? — It's ..."
+        ]
+      },
+      "trial": {
+        "A": [
+          {
+            "q": "『红色』用英语怎么说？",
+            "options": [
+              "blue",
+              "green",
+              "yellow",
+              "red"
+            ],
+            "answer": "red",
+            "explain": "red = 红色。"
+          },
+          {
+            "q": "— What colour is the sky? — It's ____.",
+            "options": [
+              "red",
+              "black",
+              "blue",
+              "yellow"
+            ],
+            "answer": "blue",
+            "explain": "天空是蓝色的 blue。"
+          },
+          {
+            "q": "『黄色』的英语是？",
+            "options": [
+              "brown",
+              "white",
+              "orange",
+              "yellow"
+            ],
+            "answer": "yellow",
+            "explain": "yellow = 黄色。"
+          }
+        ],
+        "B": [
+          {
+            "q": "— What colour is the tree? — It's ____.",
+            "options": [
+              "blue",
+              "green",
+              "red",
+              "pink"
+            ],
+            "answer": "green",
+            "explain": "树是绿色的 green。"
+          },
+          {
+            "q": "『黑色』的英语是？",
+            "options": [
+              "orange",
+              "black",
+              "brown",
+              "white"
+            ],
+            "answer": "black",
+            "explain": "black = 黑色。"
+          }
+        ],
+        "C": [
+          {
+            "q": "红色和黄色混在一起得到哪种颜色？",
+            "options": [
+              "orange",
+              "brown",
+              "green",
+              "purple"
+            ],
+            "answer": "orange",
+            "explain": "红+黄=橙(orange)。"
+          }
+        ]
+      },
+      "guardian": {
+        "type": "oral",
+        "prompt": "🐲 守护兽挑战：请用今天学的「Colours around us」知识，举一个生活中的例子讲给家人听，并说说你的思路。",
+        "rubric": [
+          "能说出与「red, blue, yellow, green」相关的内容",
+          "能结合例子说明（如用到「What colour is it? — It's ...」）",
+          "表达清楚、有逻辑，例子合理"
+        ]
+      },
+      "reward": {
+        "coins": 35,
+        "title": "色彩小画家"
+      }
+    },
+    {
+      "level": 3,
+      "title": "Lovely animals",
+      "reviewed": true,
+      "knowledge": {
+        "emoji": "🐾",
+        "fragment": "我们用『It's a cat.』介绍动物。cat 猫、dog 狗、bird 鸟、tiger 老虎、panda 熊猫、elephant 大象。喜欢动物说『I like pandas.』",
+        "metaphor": "",
+        "points": [
+          "cat, dog, bird, tiger, panda",
+          "elephant, monkey",
+          "I like ... / It's a ..."
+        ]
+      },
+      "trial": {
+        "A": [
+          {
+            "q": "『猫』用英语怎么说？",
+            "options": [
+              "pig",
+              "dog",
+              "cat",
+              "duck"
+            ],
+            "answer": "cat",
+            "explain": "cat = 猫。"
+          },
+          {
+            "q": "『老虎』的英语是？",
+            "options": [
+              "tiger",
+              "bear",
+              "lion",
+              "fox"
+            ],
+            "answer": "tiger",
+            "explain": "tiger = 老虎。"
+          },
+          {
+            "q": "『大象』的英语是？",
+            "options": [
+              "monkey",
+              "elephant",
+              "panda",
+              "snake"
+            ],
+            "answer": "elephant",
+            "explain": "elephant = 大象。"
+          }
+        ],
+        "B": [
+          {
+            "q": "— Do you like pandas? — ____",
+            "options": [
+              "Yes, I do.",
+              "I like.",
+              "No, I can't.",
+              "Yes, I am."
+            ],
+            "answer": "Yes, I do.",
+            "explain": "用 Do you like...? 提问，用 Yes/No, I do/don't. 回答。"
+          },
+          {
+            "q": "『熊猫』的英语是？",
+            "options": [
+              "dog",
+              "panda",
+              "bear",
+              "cat"
+            ],
+            "answer": "panda",
+            "explain": "panda = 熊猫。"
+          }
+        ],
+        "C": [
+          {
+            "q": "哪种动物体型最大、长着长鼻子？",
+            "options": [
+              "monkey",
+              "bird",
+              "elephant",
+              "tiger"
+            ],
+            "answer": "elephant",
+            "explain": "大象 elephant 有长鼻子。"
+          }
+        ]
+      },
+      "guardian": {
+        "type": "oral",
+        "prompt": "🐲 守护兽挑战：请用今天学的「Lovely animals」知识，举一个生活中的例子讲给家人听，并说说你的思路。",
+        "rubric": [
+          "能说出与「cat, dog, bird, tiger, panda」相关的内容",
+          "能结合例子说明（如用到「I like ... / It's a ...」）",
+          "表达清楚、有逻辑，例子合理"
+        ]
+      },
+      "reward": {
+        "coins": 40,
+        "title": "动物朋友"
+      }
+    },
+    {
+      "level": 4,
+      "title": "Yummy food",
+      "reviewed": true,
+      "knowledge": {
+        "emoji": "🍎",
+        "fragment": "食物单词：apple 苹果、banana 香蕉、orange 橙子、egg 蛋、milk 牛奶、bread 面包。请客说『Have some bread.』，接受说『Thank you.』",
+        "metaphor": "",
+        "points": [
+          "apple, banana, orange, egg",
+          "milk, water, bread",
+          "Have some ... / Thank you."
+        ]
+      },
+      "trial": {
+        "A": [
+          {
+            "q": "『苹果』用英语怎么说？",
+            "options": [
+              "pear",
+              "banana",
+              "apple",
+              "orange"
+            ],
+            "answer": "apple",
+            "explain": "apple = 苹果。"
+          },
+          {
+            "q": "『牛奶』的英语是？",
+            "options": [
+              "water",
+              "tea",
+              "milk",
+              "juice"
+            ],
+            "answer": "milk",
+            "explain": "milk = 牛奶。"
+          },
+          {
+            "q": "— I'm hungry. — Have some ____.",
+            "options": [
+              "book",
+              "water",
+              "red",
+              "bread"
+            ],
+            "answer": "bread",
+            "explain": "饿了吃点面包 bread。"
+          }
+        ],
+        "B": [
+          {
+            "q": "— Have some milk. — ____",
+            "options": [
+              "No, I can't.",
+              "Yes, I am.",
+              "I'm fine.",
+              "Thank you."
+            ],
+            "answer": "Thank you.",
+            "explain": "别人请你吃东西，接受说 Thank you."
+          },
+          {
+            "q": "『香蕉』的英语是？",
+            "options": [
+              "egg",
+              "orange",
+              "apple",
+              "banana"
+            ],
+            "answer": "banana",
+            "explain": "banana = 香蕉。"
+          }
+        ],
+        "C": [
+          {
+            "q": "下面哪一种是水果（fruit）？",
+            "options": [
+              "orange",
+              "egg",
+              "bread",
+              "milk"
+            ],
+            "answer": "orange",
+            "explain": "橙子 orange 是水果。"
+          }
+        ]
+      },
+      "guardian": {
+        "type": "oral",
+        "prompt": "🐲 守护兽挑战：请用今天学的「Yummy food」知识，举一个生活中的例子讲给家人听，并说说你的思路。",
+        "rubric": [
+          "能说出与「apple, banana, orange, egg」相关的内容",
+          "能结合例子说明（如用到「Have some ... / Thank you.」）",
+          "表达清楚、有逻辑，例子合理"
+        ]
+      },
+      "reward": {
+        "coins": 45,
+        "title": "美食家"
+      }
+    },
+    {
+      "level": 5,
+      "title": "Numbers 1-10",
+      "reviewed": true,
+      "knowledge": {
+        "emoji": "🔢",
+        "fragment": "数字 one(1) two(2) three(3) four(4) five(5) six(6) seven(7) eight(8) nine(9) ten(10)。问数量用『How many...?』，用数字回答。",
+        "metaphor": "",
+        "points": [
+          "one~ten",
+          "How many ...?",
+          "数字与数量回答"
+        ]
+      },
+      "trial": {
+        "A": [
+          {
+            "q": "『七』用英语怎么说？",
+            "options": [
+              "seven",
+              "eight",
+              "six",
+              "nine"
+            ],
+            "answer": "seven",
+            "explain": "seven = 7。"
+          },
+          {
+            "q": "『十』的英语是？",
+            "options": [
+              "nine",
+              "two",
+              "ten",
+              "six"
+            ],
+            "answer": "ten",
+            "explain": "ten = 10。"
+          },
+          {
+            "q": "— How many books? — ____",
+            "options": [
+              "Book.",
+              "Three.",
+              "I am.",
+              "Red."
+            ],
+            "answer": "Three.",
+            "explain": "How many 问数量，用数字 Three. 回答。"
+          }
+        ],
+        "B": [
+          {
+            "q": "『五』的英语是？",
+            "options": [
+              "nine",
+              "six",
+              "four",
+              "five"
+            ],
+            "answer": "five",
+            "explain": "five = 5。"
+          },
+          {
+            "q": "— How many pencils?（图中有 8 支）— ____",
+            "options": [
+              "Eight.",
+              "Six.",
+              "Ten.",
+              "Nine."
+            ],
+            "answer": "Eight.",
+            "explain": "8 支用 Eight. 回答。"
+          }
+        ],
+        "C": [
+          {
+            "q": "『三』加『四』等于几？用英语说。",
+            "options": [
+              "six",
+              "eight",
+              "five",
+              "seven"
+            ],
+            "answer": "seven",
+            "explain": "3+4=7，seven。"
+          }
+        ]
+      },
+      "guardian": {
+        "type": "oral",
+        "prompt": "🐲 守护兽挑战：请用今天学的「Numbers 1-10」知识，举一个生活中的例子讲给家人听，并说说你的思路。",
+        "rubric": [
+          "能说出与「one~ten」相关的内容",
+          "能结合例子说明（如用到「数字与数量回答」）",
+          "表达清楚、有逻辑，例子合理"
+        ]
+      },
+      "reward": {
+        "coins": 50,
+        "title": "数字宝宝"
+      }
+    },
+    {
+      "level": 6,
+      "title": "Hello, friends!",
+      "reviewed": true,
+      "knowledge": {
+        "emoji": "👋",
+        "fragment": "见面说 Hello! 或 Hi! 介绍自己用『I'm Tom.』，问名字『What's your name?』回答『My name is Lily.』。早上好 Good morning，下午好 Good afternoon。",
+        "metaphor": "",
+        "points": [
+          "Hello / Hi",
+          "I'm ... / What's your name?",
+          "Good morning / afternoon"
+        ]
+      },
+      "trial": {
+        "A": [
+          {
+            "q": "『你好！』用英语怎么说？",
+            "options": [
+              "Sorry.",
+              "Hello!",
+              "Thanks.",
+              "Goodbye!"
+            ],
+            "answer": "Hello!",
+            "explain": "Hello! = 你好！"
+          },
+          {
+            "q": "介绍自己『我是汤姆』，应该说？",
+            "options": [
+              "Tom I am.",
+              "You are Tom.",
+              "I'm Tom.",
+              "I am Tom?"
+            ],
+            "answer": "I'm Tom.",
+            "explain": "I'm = I am，介绍自己用 I'm Tom."
+          },
+          {
+            "q": "问别人名字，怎么说？",
+            "options": [
+              "Who are you?",
+              "Your name what?",
+              "How are you?",
+              "What's your name?"
+            ],
+            "answer": "What's your name?",
+            "explain": "What's your name? = 你叫什么名字？"
+          }
+        ],
+        "B": [
+          {
+            "q": "— What's your name? — ____",
+            "options": [
+              "I like red.",
+              "I'm fine.",
+              "Thank you.",
+              "My name is Lily."
+            ],
+            "answer": "My name is Lily.",
+            "explain": "回答名字用 My name is ...。"
+          },
+          {
+            "q": "『早上好』用英语怎么说？",
+            "options": [
+              "Good afternoon.",
+              "Good night.",
+              "Good morning.",
+              "Goodbye."
+            ],
+            "answer": "Good morning.",
+            "explain": "Good morning. = 早上好。"
+          }
+        ],
+        "C": [
+          {
+            "q": "下午见到老师，应该说？",
+            "options": [
+              "Good morning.",
+              "Good night.",
+              "Hello night.",
+              "Good afternoon."
+            ],
+            "answer": "Good afternoon.",
+            "explain": "下午用 Good afternoon."
+          }
+        ]
+      },
+      "guardian": {
+        "type": "oral",
+        "prompt": "🐲 守护兽挑战：请用今天学的「Hello, friends!」知识，举一个生活中的例子讲给家人听，并说说你的思路。",
+        "rubric": [
+          "能说出与「Hello / Hi」相关的内容",
+          "能结合例子说明（如用到「Good morning / afternoon」）",
+          "表达清楚、有逻辑，例子合理"
+        ]
+      },
+      "reward": {
+        "coins": 55,
+        "title": "问候之星"
+      }
+    },
+    {
+      "level": 7,
+      "title": "My body",
+      "reviewed": true,
+      "knowledge": {
+        "emoji": "🧍",
+        "fragment": "身体部位：head 头、eye 眼睛、ear 耳朵、nose 鼻子、mouth 嘴、hand 手、foot 脚。介绍身体『This is my head.』，指令『Touch your nose.』",
+        "metaphor": "",
+        "points": [
+          "head, eye, ear, nose, mouth",
+          "hand, foot",
+          "This is my ... / Touch your ..."
+        ]
+      },
+      "trial": {
+        "A": [
+          {
+            "q": "『眼睛』用英语怎么说？",
+            "options": [
+              "eye",
+              "nose",
+              "ear",
+              "mouth"
+            ],
+            "answer": "eye",
+            "explain": "eye = 眼睛。"
+          },
+          {
+            "q": "『手』的英语是？",
+            "options": [
+              "arm",
+              "foot",
+              "leg",
+              "hand"
+            ],
+            "answer": "hand",
+            "explain": "hand = 手。"
+          },
+          {
+            "q": "— This is my ____.（指着鼻子）",
+            "options": [
+              "eye",
+              "head",
+              "ear",
+              "nose"
+            ],
+            "answer": "nose",
+            "explain": "nose = 鼻子。"
+          }
+        ],
+        "B": [
+          {
+            "q": "— Touch your ____.（摸耳朵）",
+            "options": [
+              "eye",
+              "hand",
+              "ear",
+              "mouth"
+            ],
+            "answer": "ear",
+            "explain": "ear = 耳朵。"
+          },
+          {
+            "q": "『脚』的英语是？",
+            "options": [
+              "hand",
+              "foot",
+              "head",
+              "nose"
+            ],
+            "answer": "foot",
+            "explain": "foot = 脚。"
+          }
+        ],
+        "C": [
+          {
+            "q": "『嘴巴』用英语怎么说？",
+            "options": [
+              "eye",
+              "nose",
+              "mouth",
+              "ear"
+            ],
+            "answer": "mouth",
+            "explain": "mouth = 嘴巴。"
+          }
+        ]
+      },
+      "guardian": {
+        "type": "oral",
+        "prompt": "🐲 守护兽挑战：请用今天学的「My body」知识，举一个生活中的例子讲给家人听，并说说你的思路。",
+        "rubric": [
+          "能说出与「head, eye, ear, nose, mouth」相关的内容",
+          "能结合例子说明（如用到「This is my ... / Touch your ...」）",
+          "表达清楚、有逻辑，例子合理"
+        ]
+      },
+      "reward": {
+        "coins": 60,
+        "title": "身体认知家"
+      }
+    },
+    {
+      "level": 8,
+      "title": "Toys & school things",
+      "reviewed": true,
+      "knowledge": {
+        "emoji": "🧸",
+        "fragment": "学习用品与玩具：book 书、pen 钢笔、pencil 铅笔、ruler 尺子、ball 球、kite 风筝、car 小汽车、boat 小船。介绍『I have a book.』，问远处『What's that?』",
+        "metaphor": "",
+        "points": [
+          "book, pen, pencil, ruler",
+          "ball, kite, car, boat",
+          "I have a ... / What's that?"
+        ]
+      },
+      "trial": {
+        "A": [
+          {
+            "q": "『书』用英语怎么说？",
+            "options": [
+              "book",
+              "pen",
+              "box",
+              "bag"
+            ],
+            "answer": "book",
+            "explain": "book = 书。"
+          },
+          {
+            "q": "『铅笔』的英语是？",
+            "options": [
+              "ruler",
+              "pencil",
+              "pen",
+              "eraser"
+            ],
+            "answer": "pencil",
+            "explain": "pencil = 铅笔。"
+          },
+          {
+            "q": "— What's that? — It's a ____.（远处一个风筝）",
+            "options": [
+              "kite",
+              "ball",
+              "boat",
+              "car"
+            ],
+            "answer": "kite",
+            "explain": "kite = 风筝。"
+          }
+        ],
+        "B": [
+          {
+            "q": "— I have a ____.（我有一把尺子）",
+            "options": [
+              "ruler",
+              "book",
+              "pen",
+              "bag"
+            ],
+            "answer": "ruler",
+            "explain": "ruler = 尺子。"
+          },
+          {
+            "q": "『小汽车』的英语是？",
+            "options": [
+              "bus",
+              "car",
+              "bike",
+              "boat"
+            ],
+            "answer": "car",
+            "explain": "car = 小汽车。"
+          }
+        ],
+        "C": [
+          {
+            "q": "哪种是可以在水里漂的玩具？",
+            "options": [
+              "car",
+              "pen",
+              "boat",
+              "kite"
+            ],
+            "answer": "boat",
+            "explain": "boat = 小船，能在水里漂。"
+          }
+        ]
+      },
+      "guardian": {
+        "type": "oral",
+        "prompt": "🐲 守护兽挑战：请用今天学的「Toys & school things」知识，举一个生活中的例子讲给家人听，并说说你的思路。",
+        "rubric": [
+          "能说出与「book, pen, pencil, ruler」相关的内容",
+          "能结合例子说明（如用到「I have a ... / What's that?」）",
+          "表达清楚、有逻辑，例子合理"
+        ]
+      },
+      "reward": {
+        "coins": 65,
+        "title": "玩具收藏家"
+      }
+    },
+    {
+      "level": 9,
+      "title": "My family",
+      "reviewed": true,
+      "knowledge": {
+        "emoji": "👨‍👩‍👧",
+        "fragment": "家庭成员：father 爸爸、mother 妈妈、grandfather 爷爷、grandmother 奶奶、brother 哥哥/弟弟、sister 姐姐/妹妹。介绍『This is my father.』",
+        "metaphor": "",
+        "points": [
+          "father, mother",
+          "grandfather, grandmother",
+          "brother, sister"
+        ]
+      },
+      "trial": {
+        "A": [
+          {
+            "q": "『爸爸』用英语怎么说？",
+            "options": [
+              "mother",
+              "sister",
+              "father",
+              "brother"
+            ],
+            "answer": "father",
+            "explain": "father = 爸爸。"
+          },
+          {
+            "q": "『奶奶』的英语是？",
+            "options": [
+              "grandmother",
+              "sister",
+              "mother",
+              "grandfather"
+            ],
+            "answer": "grandmother",
+            "explain": "grandmother = 奶奶/外婆。"
+          },
+          {
+            "q": "— This is my ____.（介绍弟弟）",
+            "options": [
+              "mother",
+              "father",
+              "sister",
+              "brother"
+            ],
+            "answer": "brother",
+            "explain": "brother = 兄弟。"
+          }
+        ],
+        "B": [
+          {
+            "q": "『姐姐/妹妹』用英语怎么说？",
+            "options": [
+              "grandmother",
+              "sister",
+              "mother",
+              "brother"
+            ],
+            "answer": "sister",
+            "explain": "sister = 姐妹。"
+          },
+          {
+            "q": "『爷爷』的英语是？",
+            "options": [
+              "grandmother",
+              "grandfather",
+              "uncle",
+              "father"
+            ],
+            "answer": "grandfather",
+            "explain": "grandfather = 爷爷/外公。"
+          }
+        ],
+        "C": [
+          {
+            "q": "『家庭』用英语怎么说？",
+            "options": [
+              "family",
+              "friend",
+              "father",
+              "home"
+            ],
+            "answer": "family",
+            "explain": "family = 家庭。"
+          }
+        ]
+      },
+      "guardian": {
+        "type": "oral",
+        "prompt": "🐲 守护兽挑战：请用今天学的「My family」知识，举一个生活中的例子讲给家人听，并说说你的思路。",
+        "rubric": [
+          "能说出与「father, mother」相关的内容",
+          "能结合例子说明（如用到「brother, sister」）",
+          "表达清楚、有逻辑，例子合理"
+        ]
+      },
+      "reward": {
+        "coins": 70,
+        "title": "家庭小帮手"
+      }
+    },
+    {
+      "level": 10,
+      "title": "My clothes",
+      "reviewed": true,
+      "knowledge": {
+        "emoji": "👕",
+        "fragment": "衣物：shirt 衬衫、T-shirt T 恤、skirt 短裙、dress 连衣裙、shoes 鞋、hat 帽子。表达喜好『I like my red shirt.』，指令『Put on your shoes.』",
+        "metaphor": "",
+        "points": [
+          "shirt, T-shirt, skirt",
+          "dress, shoes, hat",
+          "I like my ... / Put on your ..."
+        ]
+      },
+      "trial": {
+        "A": [
+          {
+            "q": "『衬衫』用英语怎么说？",
+            "options": [
+              "hat",
+              "shoes",
+              "shirt",
+              "skirt"
+            ],
+            "answer": "shirt",
+            "explain": "shirt = 衬衫。"
+          },
+          {
+            "q": "『连衣裙』的英语是？",
+            "options": [
+              "skirt",
+              "dress",
+              "T-shirt",
+              "shirt"
+            ],
+            "answer": "dress",
+            "explain": "dress = 连衣裙。"
+          },
+          {
+            "q": "— Put on your ____.（穿上鞋）",
+            "options": [
+              "dress",
+              "shirt",
+              "shoes",
+              "hat"
+            ],
+            "answer": "shoes",
+            "explain": "shoes = 鞋。"
+          }
+        ],
+        "B": [
+          {
+            "q": "『T恤』用英语怎么说？",
+            "options": [
+              "shirt",
+              "dress",
+              "skirt",
+              "T-shirt"
+            ],
+            "answer": "T-shirt",
+            "explain": "T-shirt = T 恤。"
+          },
+          {
+            "q": "『帽子』的英语是？",
+            "options": [
+              "shirt",
+              "skirt",
+              "hat",
+              "shoe"
+            ],
+            "answer": "hat",
+            "explain": "hat = 帽子。"
+          }
+        ],
+        "C": [
+          {
+            "q": "『短裙』用英语怎么说？",
+            "options": [
+              "dress",
+              "skirt",
+              "shoes",
+              "shirt"
+            ],
+            "answer": "skirt",
+            "explain": "skirt = 短裙。"
+          }
+        ]
+      },
+      "guardian": {
+        "type": "oral",
+        "prompt": "🐲 守护兽挑战：请用今天学的「My clothes」知识，举一个生活中的例子讲给家人听，并说说你的思路。",
+        "rubric": [
+          "能说出与「shirt, T-shirt, skirt」相关的内容",
+          "能结合例子说明（如用到「I like my ... / Put on your ...」）",
+          "表达清楚、有逻辑，例子合理"
+        ]
+      },
+      "reward": {
+        "coins": 75,
+        "title": "穿衣搭配师"
+      }
+    },
+    {
+      "level": 11,
+      "title": "I can do it!",
+      "reviewed": true,
+      "knowledge": {
+        "emoji": "🤸",
+        "fragment": "动作词：run 跑、jump 跳、walk 走、swim 游泳、fly 飞、sing 唱、dance 跳舞。说能力『I can swim.』，问『What can you do?』",
+        "metaphor": "",
+        "points": [
+          "run, jump, walk, swim",
+          "fly, sing, dance",
+          "I can ... / What can you do?"
+        ]
+      },
+      "trial": {
+        "A": [
+          {
+            "q": "『跑』用英语怎么说？",
+            "options": [
+              "jump",
+              "swim",
+              "run",
+              "walk"
+            ],
+            "answer": "run",
+            "explain": "run = 跑。"
+          },
+          {
+            "q": "『游泳』的英语是？",
+            "options": [
+              "dance",
+              "sing",
+              "swim",
+              "fly"
+            ],
+            "answer": "swim",
+            "explain": "swim = 游泳。"
+          },
+          {
+            "q": "— What can you do? — I can ____.（我会唱歌）",
+            "options": [
+              "dance",
+              "jump",
+              "sing",
+              "run"
+            ],
+            "answer": "sing",
+            "explain": "sing = 唱。"
+          }
+        ],
+        "B": [
+          {
+            "q": "『跳』的英语是？",
+            "options": [
+              "fly",
+              "run",
+              "walk",
+              "jump"
+            ],
+            "answer": "jump",
+            "explain": "jump = 跳。"
+          },
+          {
+            "q": "『飞』用英语怎么说？",
+            "options": [
+              "swim",
+              "run",
+              "walk",
+              "fly"
+            ],
+            "answer": "fly",
+            "explain": "fly = 飞。"
+          }
+        ],
+        "C": [
+          {
+            "q": "小鸟会做的动作是？",
+            "options": [
+              "fly",
+              "walk",
+              "run",
+              "swim"
+            ],
+            "answer": "fly",
+            "explain": "小鸟会 fly 飞。"
+          }
+        ]
+      },
+      "guardian": {
+        "type": "oral",
+        "prompt": "🐲 守护兽挑战：请用今天学的「I can do it!」知识，举一个生活中的例子讲给家人听，并说说你的思路。",
+        "rubric": [
+          "能说出与「run, jump, walk, swim」相关的内容",
+          "能结合例子说明（如用到「I can ... / What can you do?」）",
+          "表达清楚、有逻辑，例子合理"
+        ]
+      },
+      "reward": {
+        "coins": 80,
+        "title": "动作小将"
+      }
+    },
+    {
+      "level": 12,
+      "title": "Daily life review",
+      "reviewed": true,
+      "knowledge": {
+        "emoji": "🌟",
+        "fragment": "复习时间！把学过的问候、颜色、动物、数字、身体、家庭串起来做个小综合，看看自己掌握得怎么样。",
+        "metaphor": "",
+        "points": [
+          "综合：问候、颜色、动物、数字",
+          "身体、家庭",
+          "句子综合运用"
+        ]
+      },
+      "trial": {
+        "A": [
+          {
+            "q": "— Good morning! — ____",
+            "options": [
+              "Hello night.",
+              "Good night!",
+              "Good morning!",
+              "Goodbye!"
+            ],
+            "answer": "Good morning!",
+            "explain": "别人说早上好，也回早上好。"
+          },
+          {
+            "q": "『狗』用英语怎么说？",
+            "options": [
+              "cat",
+              "dog",
+              "pig",
+              "duck"
+            ],
+            "answer": "dog",
+            "explain": "dog = 狗。"
+          },
+          {
+            "q": "— How many dogs?（图中有 6 只）— ____",
+            "options": [
+              "Ten.",
+              "Seven.",
+              "Five.",
+              "Six."
+            ],
+            "answer": "Six.",
+            "explain": "6 只用 Six. 回答。"
+          }
+        ],
+        "B": [
+          {
+            "q": "— What colour is the panda? — It's ____.（黑白色）",
+            "options": [
+              "blue",
+              "yellow",
+              "black and white",
+              "red"
+            ],
+            "answer": "black and white",
+            "explain": "熊猫是黑白色的。"
+          },
+          {
+            "q": "— This is my ____.（介绍妈妈）",
+            "options": [
+              "sister",
+              "father",
+              "brother",
+              "mother"
+            ],
+            "answer": "mother",
+            "explain": "mother = 妈妈。"
+          }
+        ],
+        "C": [
+          {
+            "q": "综合：『我有三只猫』用英语怎么说？",
+            "options": [
+              "Cats three I have.",
+              "Three cats I have.",
+              "I have three cats.",
+              "I am three cats."
+            ],
+            "answer": "I have three cats.",
+            "explain": "I have ... 表示『我有……』。"
+          }
+        ]
+      },
+      "guardian": {
+        "type": "oral",
+        "prompt": "🐲 守护兽挑战：请用今天学的「Daily life review」知识，举一个生活中的例子讲给家人听，并说说你的思路。",
+        "rubric": [
+          "能说出与「综合：问候、颜色、动物、数字」相关的内容",
+          "能结合例子说明（如用到「句子综合运用」）",
+          "表达清楚、有逻辑，例子合理"
+        ]
+      },
+      "reward": {
+        "coins": 85,
+        "title": "综合小能手"
+      }
+    }
+  ]
+}

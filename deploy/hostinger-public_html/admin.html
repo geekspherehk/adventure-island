@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>三年级冒险岛 · 审核后台</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏝️</text></svg>" />
+  <style>
+    .admin-wrap { max-width: 1180px; margin: 0 auto; padding: 18px 16px 80px; }
+    .admin-login { min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+    .login-card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow);
+      padding: 36px 30px; width: 340px; text-align: center; }
+    .login-card h1 { font-size: 20px; color: var(--primary-d); margin: 0 0 6px; }
+    .login-card p { color: var(--muted); font-size: 13px; margin: 0 0 18px; }
+    .login-card input { width: 100%; padding: 11px 12px; border: 1px solid #e7d8c8; border-radius: 10px;
+      font-size: 15px; margin-bottom: 12px; }
+    .login-card button { width: 100%; padding: 11px; border: none; border-radius: 10px; background: var(--primary);
+      color: #fff; font-size: 15px; cursor: pointer; }
+    .login-err { color: var(--red); font-size: 13px; min-height: 18px; margin: 2px 0 0; }
+
+    .admin-header { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 12px 18px; }
+    .admin-header h1 { font-size: 18px; color: var(--primary-d); margin: 0; }
+    .admin-meta { display: flex; align-items: center; gap: 12px; }
+    .badge-pending { background: var(--red); color: #fff; padding: 3px 11px; border-radius: 999px; font-size: 13px; }
+    .admin-body { display: flex; gap: 16px; margin-top: 16px; align-items: flex-start; }
+    .sidebar { width: 260px; flex: 0 0 260px; background: var(--card); border-radius: var(--radius);
+      box-shadow: var(--shadow); padding: 12px; max-height: 78vh; overflow: auto; }
+    .side-filter { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted);
+      margin-bottom: 10px; }
+    .kg { margin-bottom: 14px; }
+    .kg-name { font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+    .lv-item { display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 10px; border-radius: 10px; cursor: pointer; font-size: 13px; }
+    .lv-item:hover { background: var(--bg2); }
+    .lv-item.active { background: var(--bg2); outline: 2px solid var(--primary); }
+    .lv-item .lv-title { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .tag { font-size: 11px; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+    .tag-ok { background: #dcfce7; color: var(--green); }
+    .tag-no { background: #fee2e2; color: var(--red); }
+
+    .editor { flex: 1; min-width: 0; background: var(--card); border-radius: var(--radius);
+      box-shadow: var(--shadow); padding: 18px 20px; }
+    .ed-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+    .ed-head b { color: var(--primary); font-size: 18px; }
+    .ed-title { font-size: 16px; font-weight: 700; padding: 6px 10px; border: 1px solid #e7d8c8;
+      border-radius: 8px; flex: 1; min-width: 160px; }
+    .rev { display: flex; align-items: center; gap: 5px; font-size: 13px; color: var(--muted); }
+    .ed-sec { border-top: 1px dashed #ecdccb; padding: 14px 0; }
+    .ed-sec h3 { font-size: 15px; color: var(--primary-d); margin: 0 0 10px; }
+    .ed-sec label { display: block; font-size: 12px; color: var(--muted); margin: 8px 0 4px; }
+    .ed-sec input[type=text], .ed-sec input[type=number], .ed-sec textarea, .ed-sec select {
+      width: 100%; padding: 9px 10px; border: 1px solid #e7d8c8; border-radius: 8px; font-size: 14px;
+      font-family: inherit; }
+    .ed-sec textarea { min-height: 70px; resize: vertical; }
+    .qlist { display: flex; flex-direction: column; gap: 12px; }
+    .qcard { border: 1px solid #f0e2d4; border-radius: 12px; padding: 12px; background: #fffdf9; }
+    .qcard-head { display: flex; justify-content: space-between; align-items: center; font-weight: 700;
+      font-size: 13px; margin-bottom: 8px; }
+    .qcard-head button { font-size: 12px; padding: 2px 8px; border: 1px solid #e7c9c9; background: #fff;
+      color: var(--red); border-radius: 8px; cursor: pointer; }
+    .opt-row { display: flex; gap: 6px; margin: 4px 0; align-items: center; }
+    .opt-row input { flex: 1; }
+    .opt-row button { border: none; background: #fee2e2; color: var(--red); border-radius: 8px;
+      width: 30px; cursor: pointer; }
+    .ans-warn { color: var(--red); font-size: 12px; margin-top: 4px; }
+    .list-item { display: flex; gap: 6px; margin: 4px 0; align-items: center; }
+    .list-item input { flex: 1; }
+    .list-item button { border: none; background: #fee2e2; color: var(--red); border-radius: 8px;
+      width: 30px; cursor: pointer; }
+    .add { margin-top: 8px; font-size: 13px; padding: 6px 12px; border: 1px dashed var(--primary);
+      background: #fff; color: var(--primary); border-radius: 8px; cursor: pointer; }
+    .ed-actions { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+    .btn-gold { background: #d97706; color: #fff; border: none; padding: 11px 20px; border-radius: 999px;
+      font-size: 15px; cursor: pointer; box-shadow: var(--shadow); }
+    .btn-ghost { background: #fff; border: 1px solid #e7d8c8; color: var(--ink); padding: 11px 18px;
+      border-radius: 999px; font-size: 14px; cursor: pointer; }
+    .admin-toast { position: fixed; left: 50%; bottom: 30px; transform: translateX(-50%); background: #3b2f2a;
+      color: #fff; padding: 11px 20px; border-radius: 999px; font-size: 14px; z-index: 50; box-shadow: var(--shadow); }
+  </style>
+</head>
+<body>
+  <!-- 登录 -->
+  <div id="login" class="admin-login">
+    <div class="login-card">
+      <h1>🏝️ 三年级冒险岛 · 审核后台</h1>
+      <p>输入管理员令牌以登录</p>
+      <input id="token" type="password" placeholder="管理员令牌" autocomplete="off" />
+      <button id="btn-login">登录</button>
+      <p id="login-err" class="login-err"></p>
+    </div>
+  </div>
+
+  <!-- 主界面 -->
+  <div id="admin" class="admin-wrap hidden">
+    <div class="admin-header">
+      <h1>🏝️ 审核后台</h1>
+      <div class="admin-meta">
+        <span id="pending-badge" class="badge-pending">待审核 0</span>
+        <button id="btn-logout" class="btn-ghost">退出</button>
+      </div>
+    </div>
+    <div class="admin-body">
+      <aside id="sidebar" class="sidebar"></aside>
+      <main id="editor" class="editor">
+        <p class="hint">从左侧选择关卡开始审核</p>
+      </main>
+    </div>
+  </div>
+  <div id="toast" class="admin-toast hidden"></div>
+
+  <script>
+    const $ = (s, r = document) => r.querySelector(s);
+    const apiBase = '/api';
+    function api(path, opts = {}) {
+      return fetch(apiBase + '/' + path, Object.assign({
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+      }, opts)).then(async (r) => {
+        let j = {}; try { j = await r.json(); } catch (e) {}
+        return { ok: r.ok && (j.ok !== false), status: r.status, data: j };
+      });
+    }
+    function esc(s) {
+      return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+    function toast(msg) {
+      const t = $('#toast'); t.textContent = msg; t.classList.remove('hidden');
+      clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.add('hidden'), 2200);
+    }
+    function setPath(obj, path, val) {
+      const ks = path.split('.');
+      let o = obj;
+      for (let i = 0; i < ks.length - 1; i++) o = o[ks[i]];
+      o[ks[ks.length - 1]] = val;
+    }
+
+    let statusData = null;     // admin_status 返回
+    let current = null;        // 当前编辑的关卡对象
+    let currentSubject = null;
+    let currentLevelNo = null;
+
+    // ---------------- 登录 ----------------
+    $('#btn-login').addEventListener('click', async () => {
+      const r = await api('admin_login', { method: 'POST', body: JSON.stringify({ token: $('#token').value }) });
+      if (r.ok) { $('#login').classList.add('hidden'); $('#admin').classList.remove('hidden'); loadStatus(); }
+      else $('#login-err').textContent = (r.data.error || '登录失败');
+    });
+    $('#btn-logout').addEventListener('click', async () => {
+      await api('admin_logout', { method: 'POST' });
+      $('#admin').classList.add('hidden'); $('#login').classList.remove('hidden');
+      $('#token').value = '';
+    });
+
+    // ---------------- 状态列表 ----------------
+    async function loadStatus() {
+      const r = await api('admin_status');
+      if (!r.ok) { toast('加载失败：' + (r.data.error || r.status)); return; }
+      statusData = r.data;
+      $('#pending-badge').textContent = '待审核 ' + r.data.pending + ' / ' + r.data.total;
+      renderSidebar();
+    }
+    let onlyPending = false;
+    function renderSidebar() {
+      const kgs = statusData.kingdoms;
+      let html = '<label class="side-filter"><input type="checkbox" id="f-pending"> 只看待审核</label>';
+      for (const kg of kgs) {
+        const lvHtml = kg.levels.filter(l => !onlyPending || !l.reviewed).map(l =>
+          `<div class="lv-item ${l.level === currentLevelNo && kg.subject === currentSubject ? 'active' : ''}"
+                data-subject="${esc(kg.subject)}" data-level="${l.level}">
+             <span class="lv-title">第${l.level}关 · ${esc(l.title)}</span>
+             <span class="tag ${l.reviewed ? 'tag-ok' : 'tag-no'}">${l.reviewed ? '已审' : '待审'}</span>
+           </div>`).join('');
+        if (lvHtml) html += `<div class="kg"><div class="kg-name">${kg.emoji} ${esc(kg.kingdom)}</div>${lvHtml}</div>`;
+      }
+      $('#sidebar').innerHTML = html;
+      $('#f-pending').checked = onlyPending;
+      $('#f-pending').addEventListener('change', (e) => { onlyPending = e.target.checked; renderSidebar(); });
+      $('#sidebar').querySelectorAll('.lv-item').forEach(el => {
+        el.addEventListener('click', () => openLevel(el.dataset.subject, parseInt(el.dataset.level)));
+      });
+    }
+
+    // ---------------- 打开某关 ----------------
+    async function openLevel(subject, level) {
+      const r = await api('admin_level?subject=' + encodeURIComponent(subject) + '&level=' + level);
+      if (!r.ok) { toast('读取失败'); return; }
+      currentSubject = subject; currentLevelNo = level; current = r.data;
+      renderEditor(); renderSidebar();
+    }
+
+    // ---------------- 渲染编辑器 ----------------
+    function listItems(arr, path) {
+      return (arr || []).map((it, i) =>
+        `<div class="list-item"><input data-list="${esc(path)}" data-i="${i}" value="${esc(it)}">
+          <button data-list-del="${esc(path)}" data-i="${i}">✕</button></div>`).join('');
+    }
+    function optionSelect(options, answer) {
+      const ok = options.includes(answer);
+      return (options || []).map(o =>
+        `<option value="${esc(o)}" ${o === answer ? 'selected' : ''}>${esc(o)}</option>`).join('')
+        + (ok ? '' : `<option value="${esc(answer)}" selected>⚠ ${esc(answer)}（不在选项）</option>`);
+    }
+    function questionCard(tier, qi, q) {
+      const opts = (q.options || []).map((o, oi) =>
+        `<div class="opt-row"><input class="opt-input" data-tier="${tier}" data-qi="${qi}" data-oi="${oi}" value="${esc(o)}">
+          <button data-opt-del data-tier="${tier}" data-qi="${qi}" data-oi="${oi}">✕</button></div>`).join('');
+      return `<div class="qcard" data-tier="${tier}" data-qi="${qi}">
+        <div class="qcard-head">题目 #${qi + 1}
+          <button data-qdel data-tier="${tier}" data-qi="${qi}">删除</button></div>
+        <textarea class="q-input" data-tier="${tier}" data-qi="${qi}" data-field="q">${esc(q.q)}</textarea>
+        <div class="opts">${opts}</div>
+        <button class="add opt-add" data-tier="${tier}" data-qi="${qi}">+ 选项</button>
+        <label>正确答案</label>
+        <select class="ans-select" data-tier="${tier}" data-qi="${qi}">${optionSelect(q.options, q.answer)}</select>
+        ${q.options.includes(q.answer) ? '' : '<div class="ans-warn">⚠ 当前正确答案不在选项中，保存会失败</div>'}
+        <label>解析</label>
+        <textarea class="exp-input" data-tier="${tier}" data-qi="${qi}" data-field="explain">${esc(q.explain)}</textarea>
+      </div>`;
+    }
+    function renderEditor() {
+      const c = current;
+      let html = '';
+      html += `<div class="ed-head">
+        <span>第 <b>${c.level}</b> 关</span>
+        <input class="ed-title" data-f="title" value="${esc(c.title)}">
+        <label class="rev"><input type="checkbox" data-f="reviewed" ${c.reviewed ? 'checked' : ''}> 已审核</label>
+      </div>`;
+      // 知识碎片
+      html += `<section class="ed-sec"><h3>① 知识碎片</h3>
+        <label>Emoji</label><input type="text" data-f="knowledge.emoji" value="${esc(c.knowledge.emoji)}">
+        <label>讲解</label><textarea data-f="knowledge.fragment">${esc(c.knowledge.fragment)}</textarea>
+        <label>比喻</label><textarea data-f="knowledge.metaphor">${esc(c.knowledge.metaphor)}</textarea>
+        <label>知识点</label><div class="list">${listItems(c.knowledge.points, 'knowledge.points')}</div>
+        <button class="add" data-add="knowledge.points">+ 添加知识点</button>
+      </section>`;
+      // 试炼之地
+      ['A', 'B', 'C'].forEach(tier => {
+        html += `<section class="ed-sec"><h3>② 试炼之地 ${tier} 级（${c.trial[tier].length} 题）</h3>
+          <div class="qlist" data-tier="${tier}">${c.trial[tier].map((q, qi) => questionCard(tier, qi, q)).join('')}</div>
+          <button class="add" data-addq="${tier}">+ 添加题目</button>
+        </section>`;
+      });
+      // 守护兽
+      html += `<section class="ed-sec"><h3>③ 守护兽挑战</h3>
+        <label>类型</label><input type="text" data-f="guardian.type" value="${esc(c.guardian.type)}">
+        <label>题目</label><textarea data-f="guardian.prompt">${esc(c.guardian.prompt)}</textarea>
+        <label>评分要点</label><div class="list">${listItems(c.guardian.rubric, 'guardian.rubric')}</div>
+        <button class="add" data-add="guardian.rubric">+ 添加要点</button>
+      </section>`;
+      // 奖励
+      html += `<section class="ed-sec"><h3>④ 通关奖励</h3>
+        <label>金币</label><input type="number" data-f="reward.coins" value="${esc(c.reward.coins)}">
+        <label>称号</label><input type="text" data-f="reward.title" value="${esc(c.reward.title)}">
+      </section>`;
+      html += `<div class="ed-actions">
+        <button id="btn-save" class="btn-primary" style="margin:0;display:inline-block;">保存修改</button>
+        <button id="btn-approve" class="btn-gold">标记已审核并保存</button>
+        <button id="btn-unapprove" class="btn-ghost">撤销审核</button>
+      </div>`;
+      $('#editor').innerHTML = html;
+
+      $('#btn-save').addEventListener('click', () => save());
+      $('#btn-approve').addEventListener('click', () => save(true));
+      $('#btn-unapprove').addEventListener('click', () => save(false));
+    }
+
+    // ---------------- 输入回写（不重渲染，保留焦点） ----------------
+    $('#editor').addEventListener('input', (e) => {
+      const t = e.target;
+      if (t.dataset.f) { setPath(current, t.dataset.f, t.type === 'checkbox' ? t.checked : t.value); return; }
+      if (t.classList.contains('q-input') || t.classList.contains('exp-input')) {
+        current.trial[t.dataset.tier][t.dataset.qi][t.dataset.field] = t.value; return;
+      }
+      if (t.classList.contains('opt-input')) {
+        current.trial[t.dataset.tier][t.dataset.qi].options[t.dataset.oi] = t.value; return;
+      }
+      if (t.dataset.list !== undefined) {
+        current[t.dataset.list.split('.')[0]][t.dataset.list.split('.')[1]][t.dataset.i] = t.value; return;
+      }
+      if (t.classList.contains('ans-select')) {
+        current.trial[t.dataset.tier][t.dataset.qi].answer = t.value; return;
+      }
+    });
+
+    // ---------------- 点击：增删 / 保存 ----------------
+    $('#editor').addEventListener('click', (e) => {
+      const t = e.target;
+      if (t.dataset.add) {
+        const [a, b] = t.dataset.add.split('.'); (current[a][b] = current[a][b] || []).push(''); renderEditor(); return;
+      }
+      if (t.dataset.listDel !== undefined) {
+        const [a, b] = t.dataset.listDel.split('.'); current[a][b].splice(parseInt(t.dataset.i), 1); renderEditor(); return;
+      }
+      if (t.dataset.addq) {
+        const tier = t.dataset.addq;
+        current.trial[tier].push({ q: '', options: ['', ''], answer: '', explain: '' }); renderEditor(); return;
+      }
+      if (t.dataset.optDel !== undefined) {
+        const { tier, qi, oi } = t.dataset;
+        current.trial[tier][qi].options.splice(parseInt(oi), 1); renderEditor(); return;
+      }
+      if (t.dataset.qdel !== undefined) {
+        const { tier, qi } = t.dataset;
+        current.trial[tier].splice(parseInt(qi), 1); renderEditor(); return;
+      }
+    });
+
+    async function save(reviewedOverride) {
+      if (reviewedOverride !== undefined) current.reviewed = reviewedOverride;
+      // 前端校验：答案必须 ∈ 选项
+      for (const tier of ['A', 'B', 'C']) {
+        for (const q of current.trial[tier]) {
+          if (!q.options.includes(q.answer)) {
+            toast('第' + tier + '级有题目的正确答案不在选项里，请先修正');
+            renderEditor(); return;
+          }
+        }
+      }
+      const r = await api('admin_save', { method: 'POST',
+        body: JSON.stringify({ subject: currentSubject, level: currentLevelNo, data: current }) });
+      if (r.ok) {
+        toast(reviewedOverride === true ? '已保存并标记为已审核 ✓'
+            : reviewedOverride === false ? '已撤销审核' : '已保存');
+        loadStatus();
+      } else {
+        toast('保存失败：' + (r.data.error || r.status));
+      }
+    }
+  </script>
+</body>
+</html>
