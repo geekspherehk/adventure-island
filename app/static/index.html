@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>三年级冒险岛</title>
-  <link rel="stylesheet" href="style.css?v=20260807-cavepro" />
+  <link rel="stylesheet" href="style.css?v=20260807-p1" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏝️</text></svg>" />
 </head>
 <body>
@@ -67,6 +67,7 @@
       <div class="nav-row">
         <button class="btn-ghost" data-go="cave">🕳️ 错题洞穴</button>
         <button class="btn-ghost" data-go="rank">🏆 排行榜</button>
+        <button class="btn-ghost" data-go="report">👨‍👩‍👧 家长报告</button>
         <button class="btn-ghost" data-go="home">🏠 首页</button>
       </div>
     </section>
@@ -113,10 +114,34 @@
       <div id="title-wall" class="title-wall"></div>
       <button class="btn-ghost" data-go="map">← 返回地图</button>
     </section>
+
+    <!-- 家长报告 -->
+    <section id="screen-report" class="screen hidden">
+      <h2>👨‍👩‍👧 家长报告</h2>
+      <p class="hint">本页帮助家长了解孩子的学习情况。数据仅存于本设备，可复制或下载分享。</p>
+      <div id="report-body" class="report-body"></div>
+      <button class="btn-ghost" data-go="map">← 返回地图</button>
+    </section>
   </main>
 
-  <footer class="site-footer"><a href="admin.html">🔧 管理后台</a></footer>
+  <!-- 新手引导弹窗 -->
+  <div id="guide-modal" class="modal-mask hidden">
+    <div class="modal guide-card">
+      <h2>🏝️ 欢迎来到三年级冒险岛！</h2>
+      <ol class="guide-steps">
+        <li>🧝 先选好你的角色，点「开始冒险」</li>
+        <li>🗺️ 进入王国，挑选要挑战的关卡</li>
+        <li>📖 先看「知识碎片」学一学知识点</li>
+        <li>⚔️ 在「试炼之地」答题闯关（打错会提示，再想想）</li>
+        <li>🐲 挑战「守护兽」：答对就削它血，赢了拿奖励！</li>
+        <li>🕳️ 做错的题会进「错题洞穴」，记得回来讨伐巩固</li>
+      </ol>
+      <button class="btn-primary" id="guide-start" type="button">开始冒险 🚀</button>
+    </div>
+  </div>
+
+  <footer class="site-footer"><a href="#" id="link-guide">❓ 怎么玩</a><a href="admin.html">🔧 管理后台</a></footer>
   <div id="toast" class="toast hidden"></div>
-  <script src="game.js?v=20260807-cavepro"></script>
+  <script src="game.js?v=20260807-p1"></script>
 </body>
 </html>

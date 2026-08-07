@@ -148,7 +148,7 @@
   function def() {
     return {
       character: null, coins: 0, titles: [], cleared: {}, wrong: [], streak: 0, lastDay: null,
-      medals: 0, xp: 0, level: 1, stars: {}, lastBonusDay: null,
+      medals: 0, xp: 0, level: 1, stars: {}, lastBonusDay: null, seenGuide: false,
     };
   }
   function persist() { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); }
@@ -679,8 +679,14 @@
       paintHP();
       const grade = hits === 0 ? "S" : hits <= 1 ? "A" : "B";
       const gradeText = { S: "完美连击！守护兽毫无还手之力 🌟", A: "很棒！只挨了一下 💪", B: "过关！再多练会更稳 📚" }[grade];
-      const rubricHtml = (g.rubric || []).length
-        ? "<b>掌握要点（对照自检）：</b><ul>" + g.rubric.map((r) => `<li>${escapeHtml(r)}</li>`).join("") + "</ul>"
+      const rubricItems = g.rubric || [];
+      const rubricHtml = rubricItems.length
+        ? `<div class="self-check"><b>📝 对照要点，勾选你做到了的：</b>` +
+          `<ul class="check-list">` +
+          rubricItems.map((r) => `<li><label class="sc-item"><input type="checkbox" class="sc-box"> <span>${escapeHtml(r)}</span></label></li>`).join("") +
+          `</ul>` +
+          `<div class="self-check-tip" id="sc-tip">✅ 全部勾上，就说明你真正掌握啦！</div>` +
+          `</div>`
         : "";
       b.innerHTML =
         `<div class="battle-win">` +
@@ -702,6 +708,7 @@
           onCta: () => { current.step = 3; renderStep(); },
         });
       });
+      b.querySelectorAll(".sc-box").forEach((c) => c.addEventListener("change", updateSelfCheck));
     }
     function defeat() {
       paintHP();
@@ -959,12 +966,113 @@
     setTimeout(() => toast(`🌟 每日登录奖励 +${bonus} 🪙，继续冒险吧！`), 600);
   }
 
+  function openGuide() { $("#guide-modal").classList.remove("hidden"); }
+  function updateSelfCheck() {
+    const boxes = document.querySelectorAll(".sc-box");
+    if (!boxes.length) return;
+    const all = Array.from(boxes).every((x) => x.checked);
+    const tip = $("#sc-tip");
+    if (tip) {
+      tip.textContent = all ? "🌟 太棒了，你已掌握本关全部要点！" : "✅ 全部勾上，就说明你真正掌握啦！";
+      tip.classList.toggle("all-done", all);
+    }
+    if (all) confetti(16);
+  }
+  function copyText(t) {
+    return new Promise((res, rej) => {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(res, rej);
+      else rej(new Error("no clipboard"));
+    });
+  }
+  function buildReportText(charName, totalCleared) {
+    const lines = [];
+    lines.push("三年级冒险岛 · 学习报告");
+    lines.push("角色：" + charName + "  等级：Lv." + save.level);
+    lines.push("已通关卡：" + totalCleared + "/48  连续天数：" + (save.streak || 0) + "  金币：" + save.coins + "  称号：" + save.titles.length);
+    lines.push("");
+    lines.push("【各科掌握度】");
+    apiData.kingdoms.forEach((kd) => {
+      const cleared = save.cleared[kd.subject] || [];
+      const st = save.stars[kd.subject] || {};
+      let sum = 0, n = 0;
+      cleared.forEach((lv) => { if (st[lv]) { sum += st[lv]; n++; } });
+      lines.push("- " + kd.kingdom + "：" + cleared.length + "/12 关，平均 ★" + (n ? (sum / n).toFixed(1) : "0"));
+    });
+    lines.push("");
+    lines.push("【薄弱点（错题）】");
+    const bySubj = {};
+    (save.wrong || []).forEach((w) => { (bySubj[w.subject] = bySubj[w.subject] || []).push(w); });
+    const ks = Object.keys(bySubj);
+    if (!ks.length) lines.push("- 暂无错题，掌握得很棒！");
+    else ks.forEach((s) => { lines.push("- " + kingdomName(s) + "：" + bySubj[s].length + " 道"); });
+    lines.push("");
+    lines.push("（报告由本地生成，数据仅存于本设备）");
+    return lines.join("\n");
+  }
+  function renderReport() {
+    const wrap = $("#report-body");
+    const charName = (apiData.characters.find((c) => c.id === save.character) || {}).name || "小冒险家";
+    let totalCleared = 0;
+    apiData.kingdoms.forEach((kd) => { totalCleared += (save.cleared[kd.subject] || []).length; });
+    let subjHtml = "";
+    apiData.kingdoms.forEach((kd) => {
+      const cleared = save.cleared[kd.subject] || [];
+      const st = save.stars[kd.subject] || {};
+      let sum = 0, n = 0;
+      cleared.forEach((lv) => { if (st[lv]) { sum += st[lv]; n++; } });
+      const avg = n ? (sum / n).toFixed(1) : "0";
+      const pct = Math.round((cleared.length / 12) * 100);
+      subjHtml += '<div class="rep-subj"><span class="rep-emoji">' + kd.emoji + '</span>' +
+        '<div class="rep-subj-main"><div class="rep-subj-name">' + escapeHtml(kd.kingdom) + '</div>' +
+        '<div class="rep-bar"><i style="width:' + pct + '%"></i></div></div>' +
+        '<div class="rep-subj-num">' + cleared.length + '/12 · ⭐' + avg + '</div></div>';
+    });
+    const bySubj = {};
+    (save.wrong || []).forEach((w) => { (bySubj[w.subject] = bySubj[w.subject] || []).push(w); });
+    const ks = Object.keys(bySubj);
+    const weakHtml = ks.length
+      ? ks.map((s) => {
+          const items = bySubj[s].slice(0, 5).map((w) => "<li>" + escapeHtml((w.q || "").slice(0, 40)) + "</li>").join("");
+          return '<div class="rep-weak"><b>' + escapeHtml(kingdomName(s)) + "</b> · " + bySubj[s].length + " 道<div class=\"rep-weak-list\"><ul>" + items + "</ul></div></div>";
+        }).join("")
+      : '<div class="empty-tip">🎉 暂无错题，掌握得很棒！</div>';
+    wrap.innerHTML =
+      '<div class="rep-overview">' +
+        '<div class="rep-ov"><span class="rep-ov-num">' + escapeHtml(charName) + '</span><span class="rep-ov-lab">角色</span></div>' +
+        '<div class="rep-ov"><span class="rep-ov-num">Lv.' + save.level + '</span><span class="rep-ov-lab">等级</span></div>' +
+        '<div class="rep-ov"><span class="rep-ov-num">' + totalCleared + '</span><span class="rep-ov-lab">已通关卡</span></div>' +
+        '<div class="rep-ov"><span class="rep-ov-num">' + (save.streak || 0) + '</span><span class="rep-ov-lab">连续天数</span></div>' +
+        '<div class="rep-ov"><span class="rep-ov-num">🪙' + save.coins + '</span><span class="rep-ov-lab">金币</span></div>' +
+        '<div class="rep-ov"><span class="rep-ov-num">' + save.titles.length + '</span><span class="rep-ov-lab">称号</span></div>' +
+      '</div>' +
+      '<h3 class="rep-h">📚 各科掌握度</h3>' + subjHtml +
+      '<h3 class="rep-h">⚠️ 薄弱点（错题）</h3>' + weakHtml +
+      '<div class="rep-export">' +
+        '<button class="btn-ghost" id="rep-copy" type="button">📋 复制报告</button>' +
+        '<button class="btn-ghost" id="rep-dl" type="button">⬇️ 下载报告</button>' +
+      '</div>';
+    const txt = () => buildReportText(charName, totalCleared);
+    const cp = $("#rep-copy");
+    if (cp) cp.addEventListener("click", () => {
+      copyText(txt()).then(() => toast("报告已复制，可发给家长 📋"), () => toast("复制失败，请手动选择"));
+    });
+    const dl = $("#rep-dl");
+    if (dl) dl.addEventListener("click", () => {
+      const blob = new Blob([txt()], { type: "text/plain;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = "三年级冒险岛-学习报告.txt"; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      toast("报告已下载 📄");
+    });
+  }
+
   function showScreen(name) {
-    ["start", "map", "level", "cave", "rank"].forEach((s) =>
+    ["start", "map", "level", "cave", "rank", "report"].forEach((s) =>
       $("#screen-" + s).classList.toggle("hidden", s !== name));
     if (name === "map") renderMap();
     if (name === "cave") renderCave();
     if (name === "rank") renderRank();
+    if (name === "report") renderReport();
   }
 
   async function init() {
@@ -982,9 +1090,14 @@
       });
     });
     $("#btn-back-map").addEventListener("click", () => showScreen("map"));
+    $("#link-guide").addEventListener("click", (e) => { e.preventDefault(); openGuide(); });
+    $("#guide-start").addEventListener("click", () => {
+      save.seenGuide = true; persist(); $("#guide-modal").classList.add("hidden"); playSfx("click");
+    });
     bindActivate();
     if (save.character) updateTopbar();
     showScreen("start");
+    if (!save.seenGuide) openGuide();
   }
 
   init();
