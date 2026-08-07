@@ -133,7 +133,8 @@ def serve_static(relpath, head=False):
         ctype = ctype + "; charset=utf-8"
     with open(target, "rb") as f:
         data = f.read()
-    return 200, [("Content-Type", ctype)], data
+    return 200, [("Content-Type", ctype),
+                  ("Cache-Control", "no-store, max-age=0")], data
 
 
 class Handler(BaseHTTPRequestHandler):
