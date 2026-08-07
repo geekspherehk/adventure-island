@@ -851,6 +851,18 @@
       }
     });
     list.appendChild(card);
+    if (!isPaid) {
+      const note = document.createElement("div");
+      note.className = "cave-pro-practice";
+      note.innerHTML =
+        '<span class="cpp-emoji">🌟</span>' +
+        '<div class="cpp-body">' +
+        '<div class="cpp-title">想彻底掌握这个知识点？</div>' +
+        '<div class="cpp-sub">激活 <b>PRO</b>，AI 会生成 <b>更多同类题</b> 帮你反复巩固，真正确认是否已掌握。</div>' +
+        '</div>' +
+        '<button type="button" class="btn-primary btn-activate-pro">🔓 激活 PRO</button>';
+      list.appendChild(note);
+    }
   }
 
   // ---------------- 排行榜 ----------------

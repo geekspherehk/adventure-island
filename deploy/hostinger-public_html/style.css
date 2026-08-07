@@ -353,6 +353,21 @@ main { max-width: 880px; margin: 0 auto; padding: 22px 16px 60px; }
 .cave-pro { font-size: 12px; color: var(--primary); margin-top: 4px; display: inline-block; }
 .cave-pro b { color: var(--primary-d); }
 
+/* 错题洞穴 练习时 PRO 提示（同类题巩固） */
+.cave-pro-practice {
+  display: flex; align-items: center; gap: 12px; margin-top: 14px;
+  padding: 12px 14px; border-radius: 14px;
+  background: linear-gradient(135deg, #fff7df, #ffedd5);
+  border: 1px dashed var(--gold);
+  animation: hintIn .35s ease both;
+}
+.cpp-emoji { font-size: 28px; line-height: 1; }
+.cpp-body { flex: 1; min-width: 0; }
+.cpp-title { font-size: 13px; font-weight: 800; color: var(--primary-d); }
+.cpp-sub { font-size: 12px; color: var(--muted); line-height: 1.5; margin-top: 2px; }
+.cpp-sub b { color: var(--primary); }
+.cave-pro-practice .btn-primary { white-space: nowrap; }
+
 
 /* 撒花层 */
 #confetti-layer { position: fixed; inset: 0; pointer-events: none; z-index: 60; overflow: hidden; }
