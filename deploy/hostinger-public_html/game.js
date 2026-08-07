@@ -697,6 +697,24 @@
     save.lastDay = key;
   }
 
+  function donateCardHTML() {
+    return (
+      `<div class="donate-card">` +
+      `<div class="donate-title">💛 友情支持</div>` +
+      `<div class="donate-text">如果「三年级冒险岛」帮到了孩子的学习，<br>欢迎请开发者喝杯奶茶 ☕<br>你的支持会让更多免费关卡与功能持续开放！</div>` +
+      `<div class="donate-qr-wrap">` +
+      `<img class="donate-qr" src="data/donate.png" alt="打赏收款码" ` +
+      `onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">` +
+      `<div class="donate-qr-ph" style="display:none">` +
+      `<span class="ph-corner tl"></span><span class="ph-corner tr"></span><span class="ph-corner bl"></span>` +
+      `<div class="ph-text">收款码待配置<br><b>donate.png</b><br><span>将微信/支付宝收款码放到 data/ 目录</span></div>` +
+      `</div>` +
+      `</div>` +
+      `<button class="btn-ghost donate-copy" id="donate-copy" type="button">📋 复制支持链接</button>` +
+      `</div>`
+    );
+  }
+
   function renderReward(b) {
     const r = current.data.reward || { coins: 20, title: "冒险者" };
     save.coins += r.coins;
@@ -724,9 +742,22 @@
       `<div class="reward-coins">+${r.coins} 🪙</div>` +
       `<div class="reward-title">获得称号：${escapeHtml(r.title)}</div>` +
       `<div style="font-size:12px;color:var(--muted);margin-top:6px">本次获得经验 +${10 + stars * 5} · 当前 Lv.${save.level}</div>` +
+      (!isPaid ? donateCardHTML() : "") +
       `<button class="btn-next" id="rew-map">返回地图 →</button>` +
       `</div>`;
     $("#rew-map").addEventListener("click", () => showScreen("map"));
+    if (!isPaid) {
+      const cp = $("#donate-copy");
+      if (cp) cp.addEventListener("click", () => {
+        const link = window.location.origin + window.location.pathname;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(link).then(
+            () => toast("支持链接已复制，分享给更多朋友吧 💛"),
+            () => toast("复制失败，请手动复制地址栏链接")
+          );
+        } else { toast("当前环境不支持复制，请手动复制链接"); }
+      });
+    }
     toast("通关奖励已入账！");
   }
 
