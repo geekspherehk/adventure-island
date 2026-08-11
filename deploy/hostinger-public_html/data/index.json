@@ -103,21 +103,21 @@
     },
     {
       "subject": "math",
-      "kingdom": "数学火山",
+      "kingdom": "香港小學三年級數學",
       "emoji": "🌋",
-      "desc": "攀登滚烫火山，破解数字与逻辑谜题",
+      "desc": "認識五位數、比較大小，探索香港小學數學的奧秘",
       "file": "math_volcano.json",
       "levels": [
         {
           "level": 1,
-          "title": "火山脚下的数字巨人",
-          "reviewed": true,
+          "title": "認識五位數",
+          "reviewed": false,
           "locked": false
         },
         {
           "level": 2,
-          "title": "笔算加减大闯关",
-          "reviewed": true,
+          "title": "比較數的大小",
+          "reviewed": false,
           "locked": false
         },
         {

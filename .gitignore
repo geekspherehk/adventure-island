@@ -21,3 +21,8 @@ advanture.zip
 
 # 个人收款码（含隐私，勿提交进公开仓库；如需部署请手动上传到服务器 data/ 目录）
 donate.png
+
+# 课本 PDF 与转图产物（版权文件 / 临时文件，勿提交）
+content_pipeline/pdfs/*.pdf
+content_pipeline/pages/
+*.bak_*
