@@ -95,11 +95,20 @@
   }
 
   const GUARDIANS = {
-    math_volcano: { emoji: "🔥", name: "炎魔 · 算无遗策" },
-    english: { emoji: "🌊", name: "海妖 · 词海之灵" },
-    chinese: { emoji: "🌿", name: "树灵 · 文心" },
-    common_sense: { emoji: "⛅", name: "云兽 · 万象" },
+    math_volcano: { emoji: "🔥", name: "炎魔 · 算无遗策", rarity: "传说", desc: "掌控烈焰与数字的远古存在，唯有算无遗策者能令其臣服。" },
+    english: { emoji: "🌊", name: "海妖 · 词海之灵", rarity: "稀有", desc: "沉睡于词海深处的灵兽，吞吐着万千词汇的潮汐。" },
+    chinese: { emoji: "🌿", name: "树灵 · 文心", rarity: "稀有", desc: "守护文心森林的古老树灵，叶落之间皆是诗意。" },
+    common_sense: { emoji: "⛅", name: "云兽 · 万象", rarity: "史诗", desc: "遨游于万千气象之上的云兽，通晓天地间的常识万象。" },
   };
+  // 我的神兽：随亲密度进化的形态（按等级）
+  const PET_STAGES = [
+    { max: 2, emoji: "🥚", name: "神兽蛋" },
+    { max: 4, emoji: "🐣", name: "萌雏" },
+    { max: 7, emoji: "🦎", name: "幼龙" },
+    { max: 99, emoji: "🐲", name: "守护神龙" },
+  ];
+  const TRIAL_COIN = 2;            // 试炼每答对一题奖励金币
+  const PET_FEED_COST = 10, PET_FEED_GAIN = 25, PET_PET_GAIN = 5;
   // 守护兽技能名（挨打时的攻击招式，增加战斗氛围）
   const GUARDIAN_SKILLS = {
     math_volcano: ["烈焰斩", "熔岩爆", "火球术", "炎爆冲"],
@@ -149,6 +158,7 @@
     return {
       character: null, coins: 0, titles: [], cleared: {}, wrong: [], streak: 0, lastDay: null,
       medals: 0, xp: 0, level: 1, stars: {}, lastBonusDay: null, seenGuide: false,
+      pet: { intimacy: 0, level: 1 }, petName: "小神兽", cards: [],
     };
   }
   function persist() { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); }
@@ -169,6 +179,22 @@
   function todayKey() {
     const n = new Date();
     return `${n.getFullYear()}-${n.getMonth() + 1}-${n.getDate()}`;
+  }
+  // 金币增加：落盘 + 刷新顶栏 + 在 host 元素附近飘出 +n 🪙
+  function addCoins(n, host) {
+    save.coins += n; persist(); updateTopbar();
+    if (host) {
+      const f = document.createElement("div");
+      f.className = "coin-pop"; f.textContent = "+" + n + " 🪙";
+      host.style.position = "relative";
+      host.appendChild(f);
+      setTimeout(() => f.remove(), 900);
+    }
+  }
+  function petStage() {
+    const lv = save.pet.level || 1;
+    for (const s of PET_STAGES) if (lv <= s.max) return s;
+    return PET_STAGES[PET_STAGES.length - 1];
   }
 
   // ---------------- 开始 / 选角色 ----------------
@@ -389,7 +415,7 @@
     $("#frag-next").addEventListener("click", () => { playSfx("click"); current.step = 1; renderStep(); });
   }
 
-  function renderQuestionCard(q, onAnswered) {
+  function renderQuestionCard(q, onAnswered, earnCoins) {
     const card = document.createElement("div");
     card.className = "q-card";
     const t = document.createElement("div"); t.className = "q-text"; t.textContent = q.q;
@@ -437,6 +463,7 @@
         playSfx("right"); confetti(16);
         showRes("✅ 答对了！", "var(--green)");
         showExplain();
+        if (earnCoins) addCoins(TRIAL_COIN, card);
         if (attempts === 0) current.trialCorrect++;
         current.trialTotal++;
         onAnswered(true);
@@ -493,13 +520,17 @@
       const c = renderQuestionCard(q, () => {
         answered++;
         if (answered === questions.length) {
-          const next = document.createElement("button");
-          next.className = "btn-next";
-          const isLast = current.trialTier === 2;
-          next.textContent = isLast ? "前往守护兽挑战 🐲" : "下一题 →";
-          next.addEventListener("click", () => {
-            playSfx("click");
-            if (isLast) {
+          if (current.trialTier === 2) {
+            // C 档完成后：提供「无限挑战」与「前往守护兽」
+            const wrap = document.createElement("div");
+            wrap.className = "trial-end-actions";
+            const more = document.createElement("button");
+            more.className = "btn-primary"; more.textContent = "🎯 继续挑战（练得越多金币越多）";
+            more.addEventListener("click", () => { playSfx("click"); renderTrialEndless(b); });
+            const go = document.createElement("button");
+            go.className = "btn-next"; go.textContent = "前往守护兽挑战 🐲";
+            go.addEventListener("click", () => {
+              playSfx("click");
               const gi = GUARDIANS[gkey(current.subject)] || { emoji: "🐲", name: "守护兽" };
               const st = (current.data && current.data.story) || {};
               const preText = st.guardian_pre || `${gi.emoji}『${gi.name}』挡住了去路，用你学到的本领击败它！`;
@@ -508,14 +539,73 @@
                 text: preText, cta: "应战！⚔️",
                 onCta: () => { current.step = 2; renderStep(); },
               });
-            } else { current.trialTier++; renderTrial(b); }
-          });
-          b.appendChild(next);
+            });
+            wrap.appendChild(more); wrap.appendChild(go);
+            b.appendChild(wrap);
+          } else {
+            const next = document.createElement("button");
+            next.className = "btn-next";
+            next.textContent = "下一题 →";
+            next.addEventListener("click", () => {
+              playSfx("click"); current.trialTier++; renderTrial(b);
+            });
+            b.appendChild(next);
+          }
         }
-      });
+      }, true);
       container.appendChild(c);
     });
     b.appendChild(container);
+  }
+
+  // 无限挑战模式：复用本关已校验题库（打乱），答对持续得金币；练得越多积分越多
+  function renderTrialEndless(b) {
+    const pool = [];
+    const refill = () => ["A", "B", "C"].forEach((t) =>
+      (current.gen.trial && current.gen.trial[t] || []).forEach((q) => pool.push(q)));
+    refill();
+    let earned = 0;
+    b.innerHTML = "";
+    const head = document.createElement("div");
+    head.className = "tier-h";
+    head.innerHTML = `🎯 无限挑战模式 · <span id="endless-earned">本次已得 ${earned} 🪙</span>`;
+    b.appendChild(head);
+    const box = document.createElement("div");
+    b.appendChild(box);
+    if (!isPaid) {
+      const tip = document.createElement("div");
+      tip.className = "endless-tip";
+      tip.innerHTML = "激活 <b>PRO</b> 解锁 AI 实时新题，挑战永不重复 ✨";
+      b.appendChild(tip);
+    }
+    const endBtn = document.createElement("button");
+    endBtn.className = "btn-next"; endBtn.textContent = "🏁 结束，去挑战守护兽 🐲";
+    endBtn.addEventListener("click", () => {
+      playSfx("click");
+      const gi = GUARDIANS[gkey(current.subject)] || { emoji: "🐲", name: "守护兽" };
+      const st = (current.data && current.data.story) || {};
+      const preText = st.guardian_pre || `${gi.emoji}『${gi.name}』挡住了去路，用你学到的本领击败它！`;
+      renderCutscene(b, {
+        icon: gi.emoji, title: "⚔️ 守护兽降临",
+        text: preText, cta: "应战！⚔️",
+        onCta: () => { current.step = 2; renderStep(); },
+      });
+    });
+    b.appendChild(endBtn);
+    function next() {
+      if (!pool.length) refill();
+      if (!pool.length) return;
+      const q = pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
+      box.innerHTML = "";
+      const card = renderQuestionCard(q, () => {
+        earned += TRIAL_COIN;
+        const e = document.getElementById("endless-earned");
+        if (e) e.textContent = `本次已得 ${earned} 🪙`;
+        setTimeout(next, 550);
+      }, true);
+      box.appendChild(card);
+    }
+    next();
   }
 
   // ---------------- 守护兽战斗：血量 / 回合小游戏 ----------------
@@ -680,6 +770,7 @@
     }
     function victory() {
       paintHP();
+      current._newCard = unlockCard(current.subject);
       const grade = hits === 0 ? "S" : hits <= 1 ? "A" : "B";
       const gradeText = { S: "完美连击！守护兽毫无还手之力 🌟", A: "很棒！只挨了一下 💪", B: "过关！再多练会更稳 📚" }[grade];
       const rubricItems = g.rubric || [];
@@ -800,6 +891,7 @@
       `<div class="reward-emoji">🎉</div>` +
       `<div>恭喜通关！</div>` +
       `<div class="reward-stars">${"⭐".repeat(stars)}</div>` +
+      (current._newCard ? guardianCardHTML(gkey(key), true) + `<div class="reward-card-tip">🎴 你收集到了一张守护兽卡片！去「🎴 图鉴」查看全部收藏</div>` : "") +
       `<div class="reward-coins">+${r.coins} 🪙</div>` +
       `<div class="reward-title">获得称号：${escapeHtml(r.title)}</div>` +
       `<div style="font-size:12px;color:var(--muted);margin-top:6px">本次获得经验 +${10 + stars * 5} · 当前 Lv.${save.level}</div>` +
@@ -819,6 +911,17 @@
     const dup = save.wrong.find((w) => w.subject === item.subject && w.level === item.level && w.q === item.q);
     if (!dup) save.wrong.push(item);
     persist();
+  }
+  // 击败守护兽首次通关：解锁该科神兽收藏卡，返回是否本次新解锁
+  function unlockCard(subject) {
+    const key = gkey(subject);
+    if (save.cards.indexOf(key) === -1) {
+      save.cards.push(key); persist();
+      const gi = GUARDIANS[key] || {};
+      toast("🎴 解锁守护兽卡片：" + (gi.name || "守护兽") + "！");
+      return true;
+    }
+    return false;
   }
 
   // ---------------- 错题洞穴 ----------------
@@ -1069,13 +1172,93 @@
     });
   }
 
+  // ---------------- 守护兽图鉴 ----------------
+  function guardianCardHTML(key, forceUnlocked) {
+    const g = GUARDIANS[key] || { emoji: "🐲", name: "守护兽", rarity: "", desc: "" };
+    const owned = forceUnlocked || save.cards.indexOf(key) !== -1;
+    return (
+      `<div class="gc-card ${owned ? "owned" : "locked"}" data-key="${escapeHtml(key)}">` +
+        `<div class="gc-shine"></div>` +
+        `<div class="gc-rarity">${escapeHtml(g.rarity || "")}</div>` +
+        `<div class="gc-emoji">${owned ? g.emoji : "❔"}</div>` +
+        `<div class="gc-name">${owned ? escapeHtml(g.name) : "未解锁"}</div>` +
+        `<div class="gc-desc">${owned ? escapeHtml(g.desc || "") : "击败该王国守护兽即可解锁这张卡片"}</div>` +
+        (owned ? `<div class="gc-stamp">已收藏</div>` : `<div class="gc-lock">🔒</div>`) +
+      `</div>`
+    );
+  }
+  function renderCollection(b) {
+    const order = Object.keys(GUARDIANS);
+    const owned = save.cards.length;
+    b.innerHTML =
+      `<h2>🎴 守护兽图鉴</h2>` +
+      `<p class="hint">击败各王国守护兽即可收集神兽卡片，集齐 4 张成为「神兽大师」！已收集 ${owned}/4</p>` +
+      `<div class="gc-grid">` + order.map((k) => guardianCardHTML(k)).join("") + `</div>` +
+      (owned >= 4 ? `<div class="rep-ov" style="margin:14px auto 0;max-width:320px"><span class="rep-ov-num">👑 神兽大师</span><span class="rep-ov-lab">已集齐全部守护兽卡片</span></div>` : "") +
+      `<button class="btn-ghost" id="gc-back">← 返回地图</button>`;
+    $("#gc-back").addEventListener("click", () => showScreen("map"));
+  }
+
+  // ---------------- 我的神兽（金币喂养进化） ----------------
+  function gainIntimacy(n, msg) {
+    const before = save.pet.level;
+    save.pet.intimacy += n;
+    save.pet.level = Math.floor(save.pet.intimacy / 100) + 1;
+    persist(); updateTopbar();
+    const host = $("#pet-emoji");
+    if (host) { host.classList.remove("pet-bounce"); void host.offsetWidth; host.classList.add("pet-bounce"); }
+    if (save.pet.level > before) toast("🌟 神兽进化了！升级为 Lv." + save.pet.level);
+    else toast(msg + " +" + n);
+    if (!$("#screen-pet").classList.contains("hidden")) renderPet($("#screen-pet"));
+  }
+  function feedPet() {
+    if (save.coins < PET_FEED_COST) { toast("金币不够啦，去试炼之地多挑战几题赚金币吧 🪙"); return; }
+    save.coins -= PET_FEED_COST;
+    gainIntimacy(PET_FEED_GAIN, "🍖 神兽吃得好开心！亲密度");
+  }
+  function petPet() {
+    gainIntimacy(PET_PET_GAIN, "🤚 神兽蹭了蹭你，亲密度");
+  }
+  function renderPet(b) {
+    const pet = save.pet;
+    const st = petStage();
+    const need = 100 - (pet.intimacy % 100);
+    const pct = pet.intimacy % 100;
+    b.innerHTML =
+      `<h2>🐾 我的神兽</h2>` +
+      `<p class="hint">用试炼赚来的金币喂养神兽，亲密度越高，它进化得越强大！</p>` +
+      `<div class="pet-stage">` +
+        `<div class="pet-emoji" id="pet-emoji">${st.emoji}</div>` +
+        `<div class="pet-name">${escapeHtml(save.petName || "小神兽")}</div>` +
+        `<div class="pet-stage-name">${st.name} · Lv.${pet.level}</div>` +
+        `<div class="pet-bar"><i style="width:${pct}%"></i></div>` +
+        `<div class="pet-bar-lab">亲密度 ${pet.intimacy}（距下一级 +${need}）</div>` +
+      `</div>` +
+      `<div class="pet-actions">` +
+        `<button class="btn-primary" id="pet-feed">🍖 喂养（-${PET_FEED_COST} 🪙，+${PET_FEED_GAIN} 亲密度）</button>` +
+        `<button class="btn-ghost" id="pet-pet">🤚 抚摸（免费，+${PET_PET_GAIN} 亲密度）</button>` +
+        `<button class="btn-ghost" id="pet-rename">📝 改名</button>` +
+      `</div>` +
+      `<div class="pet-coins">当前金币：🪙 ${save.coins}</div>` +
+      `<button class="btn-ghost" id="pet-back">← 返回地图</button>`;
+    $("#pet-feed").addEventListener("click", feedPet);
+    $("#pet-pet").addEventListener("click", petPet);
+    $("#pet-rename").addEventListener("click", () => {
+      const n = prompt("给神兽起个名字：", save.petName || "小神兽");
+      if (n && n.trim()) { save.petName = n.trim().slice(0, 12); persist(); renderPet(b); toast("📝 神兽改名成功！"); }
+    });
+    $("#pet-back").addEventListener("click", () => showScreen("map"));
+  }
+
   function showScreen(name) {
-    ["start", "map", "level", "cave", "rank", "report"].forEach((s) =>
+    ["start", "map", "level", "cave", "rank", "report", "pet", "collection"].forEach((s) =>
       $("#screen-" + s).classList.toggle("hidden", s !== name));
     if (name === "map") renderMap();
     if (name === "cave") renderCave();
     if (name === "rank") renderRank();
     if (name === "report") renderReport();
+    if (name === "pet") renderPet($("#screen-pet"));
+    if (name === "collection") renderCollection($("#screen-collection"));
   }
 
   async function init() {

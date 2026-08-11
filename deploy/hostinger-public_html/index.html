@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>三年级冒险岛</title>
-  <link rel="stylesheet" href="style.css?v=20260807-heur" />
+  <link rel="stylesheet" href="style.css?v=20260811-pet" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏝️</text></svg>" />
 </head>
 <body>
@@ -66,6 +66,8 @@
       <div id="kingdom-list" class="kingdom-list"></div>
       <div class="nav-row">
         <button class="btn-ghost" data-go="cave">🕳️ 错题洞穴</button>
+        <button class="btn-ghost" data-go="pet">🐾 我的神兽</button>
+        <button class="btn-ghost" data-go="collection">🎴 图鉴</button>
         <button class="btn-ghost" data-go="rank">🏆 排行榜</button>
         <button class="btn-ghost" data-go="report">👨‍👩‍👧 家长报告</button>
         <button class="btn-ghost" data-go="home">🏠 首页</button>
@@ -122,6 +124,12 @@
       <div id="report-body" class="report-body"></div>
       <button class="btn-ghost" data-go="map">← 返回地图</button>
     </section>
+
+    <!-- 我的神兽 -->
+    <section id="screen-pet" class="screen hidden"></section>
+
+    <!-- 守护兽图鉴 -->
+    <section id="screen-collection" class="screen hidden"></section>
   </main>
 
   <!-- 新手引导弹窗 -->
@@ -153,6 +161,6 @@
 
   <footer class="site-footer"><a href="#" id="link-guide">❓ 怎么玩</a></footer>
   <div id="toast" class="toast hidden"></div>
-  <script src="game.js?v=20260807-heur"></script>
+  <script src="game.js?v=20260811-pet"></script>
 </body>
 </html>

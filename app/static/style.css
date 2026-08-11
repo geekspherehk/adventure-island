@@ -515,4 +515,47 @@ main { max-width: 880px; margin: 0 auto; padding: 22px 16px 60px; }
 .guide-parent { background: #f0f7ff; border: 1px solid #d6e8ff; border-radius: 12px; padding: 8px 14px; }
 .guide-steps { font-size: 14px; line-height: 1.7; }
 
+/* ===== 试炼积分化 / 无限挑战（养神兽前置） ===== */
+.coin-pop {
+  position: absolute; right: 10px; top: 6px; z-index: 5;
+  font-size: 15px; font-weight: 700; color: #e0820d;
+  background: #fff7e6; border: 1px solid #ffd591; border-radius: 12px;
+  padding: 1px 8px; pointer-events: none; animation: coinFloat .9s ease-out forwards;
+}
+@keyframes coinFloat { 0% { opacity: 0; transform: translateY(6px) scale(.8);} 20%{opacity:1;} 100% { opacity: 0; transform: translateY(-22px) scale(1);} }
+.trial-end-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; align-items: center; }
+.trial-end-actions .btn-primary { animation: pulseGlow 1.6s ease-in-out infinite; }
+@keyframes pulseGlow { 0%,100%{ box-shadow: 0 6px 14px rgba(245,124,0,.25);} 50%{ box-shadow: 0 6px 22px rgba(245,124,0,.5);} }
+.endless-tip { font-size: 12px; color: var(--primary); margin: 10px 0 2px; text-align: center; }
+
+/* ===== 我的神兽（金币喂养进化） ===== */
+.pet-stage { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 14px auto 18px; padding: 22px; background: linear-gradient(160deg,#fff8ec,#ffe9cf); border: 2px solid #ffd591; border-radius: 22px; max-width: 360px; box-shadow: 0 8px 24px rgba(245,124,0,.18); }
+.pet-emoji { font-size: 88px; line-height: 1; animation: petFloat 3s ease-in-out infinite; filter: drop-shadow(0 8px 10px rgba(0,0,0,.12)); }
+@keyframes petFloat { 0%,100%{ transform: translateY(0);} 50%{ transform: translateY(-10px);} }
+.pet-emoji.pet-bounce { animation: petBounce .5s ease; }
+@keyframes petBounce { 0%{transform:scale(1);} 35%{transform:scale(1.25) translateY(-8px);} 100%{transform:scale(1);} }
+.pet-name { font-size: 20px; font-weight: 800; color: var(--primary-d); }
+.pet-stage-name { font-size: 14px; color: var(--muted); }
+.pet-bar { width: 100%; max-width: 260px; height: 14px; background: #f0e2cf; border-radius: 10px; overflow: hidden; border: 1px solid #e7d3b3; }
+.pet-bar i { display: block; height: 100%; background: linear-gradient(90deg,#ffb347,#f5840b); transition: width .4s ease; }
+.pet-bar-lab { font-size: 12px; color: var(--muted); }
+.pet-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 12px; }
+.pet-coins { text-align: center; color: var(--primary-d); font-weight: 700; margin-bottom: 12px; }
+
+/* ===== 守护兽图鉴收藏卡 ===== */
+.gc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px,1fr)); gap: 14px; margin: 16px 0; }
+.gc-card { position: relative; overflow: hidden; border-radius: 18px; padding: 18px 14px 16px; text-align: center; min-height: 200px;
+  background: linear-gradient(160deg,#fff,#fbf3ff); border: 2px solid transparent; box-shadow: 0 8px 20px rgba(120,60,200,.16); }
+.gc-card.owned { border-image: linear-gradient(135deg,#a855f7,#6366f1,#ec4899) 1; }
+.gc-card.locked { background: repeating-linear-gradient(45deg,#f3f3f3,#f3f3f3 12px,#e9e9e9 12px,#e9e9e9 24px); border: 2px dashed #cfcfcf; box-shadow: none; color: #999; }
+.gc-shine { position: absolute; top: -60%; left: -30%; width: 60%; height: 220%; background: linear-gradient(115deg,transparent 40%,rgba(255,255,255,.7) 50%,transparent 60%); transform: rotate(8deg); animation: gcShine 3.5s ease-in-out infinite; }
+@keyframes gcShine { 0%,100%{ left:-30%;} 50%{ left:120%;} }
+.gc-rarity { position: absolute; top: 8px; left: 8px; font-size: 11px; font-weight: 700; color: #fff; background: linear-gradient(135deg,#a855f7,#6366f1); padding: 2px 8px; border-radius: 10px; }
+.gc-emoji { font-size: 64px; line-height: 1.2; margin-top: 14px; }
+.gc-name { font-size: 15px; font-weight: 800; margin: 4px 0; color: #5b21b6; }
+.gc-desc { font-size: 12px; color: #6b7280; line-height: 1.5; }
+.gc-stamp { position: absolute; bottom: 10px; right: 10px; font-size: 11px; font-weight: 800; color: #16a34a; background: #dcfce7; border: 1px solid #86efac; border-radius: 10px; padding: 2px 8px; transform: rotate(-6deg); }
+.gc-lock { position: absolute; bottom: 10px; right: 12px; font-size: 20px; opacity: .7; }
+.reward-card-tip { font-size: 13px; color: var(--primary-d); margin: 8px 0 2px; font-weight: 700; }
+
 
