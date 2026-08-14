@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>三年级冒险岛 · 概念稿</title>
+<style>
+  :root{
+    --bg:#FFF8F0; --ink:#3A2E2A; --ink-soft:#7A6A62; --card:#FFFFFF;
+    --line:#EFE6DC; --accent:#FF8A4C;
+    --volcano:#FF6B4A; --forest:#4CAF7D; --ocean:#3FA9F5; --sky:#9B7EF5;
+    --grey:#C9BFB6; --study:#F4C430; --master:#4CAF7D; --transfer:#B98A2E;
+    --shadow:0 8px 30px rgba(80,55,35,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:#F3EDE4;color:var(--ink);padding:24px}
+  .head{max-width:1180px;margin:0 auto 18px}
+  .head h1{font-size:22px;font-weight:800;letter-spacing:.5px}
+  .head p{color:var(--ink-soft);font-size:13px;margin-top:6px;line-height:1.6}
+  .stage{max-width:1180px;margin:0 auto;display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap}
+  /* 左侧导航 */
+  .nav{width:230px;flex:0 0 auto;background:var(--card);border-radius:18px;padding:14px;box-shadow:var(--shadow)}
+  .nav h3{font-size:12px;color:var(--ink-soft);margin:4px 6px 10px;letter-spacing:1px}
+  .nav button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:10px 12px;border-radius:12px;font-size:13.5px;color:var(--ink);cursor:pointer;margin-bottom:4px;transition:.15s;font-weight:600}
+  .nav button:hover{background:#FFF1E6}
+  .nav button.active{background:linear-gradient(135deg,#FF8A4C,#FF6B4A);color:#fff;box-shadow:0 4px 12px rgba(255,107,74,.4)}
+  .nav .tag{font-size:11px;font-weight:500;color:var(--ink-soft);display:block;margin-top:2px}
+  .nav button.active .tag{color:#FFE9DD}
+  .notes{width:230px;flex:0 0 auto;background:var(--card);border-radius:18px;padding:16px;box-shadow:var(--shadow);font-size:12.5px;line-height:1.7;color:var(--ink-soft)}
+  .notes b{color:var(--ink)}
+  .notes .k{display:inline-block;background:#FFF1E6;color:#E8543F;border-radius:6px;padding:1px 6px;font-size:11px;font-weight:700;margin-right:4px}
+  /* 手机 */
+  .phone-wrap{flex:1 1 380px;display:flex;justify-content:center}
+  .phone{width:390px;max-width:100%;height:780px;background:var(--card);border-radius:38px;box-shadow:var(--shadow);border:10px solid #2b2320;overflow:hidden;position:relative;display:flex;flex-direction:column}
+  .screen{display:none;flex-direction:column;height:100%;background:var(--bg)}
+  .screen.active{display:flex}
+  /* 顶栏 */
+  .topbar{height:54px;flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:linear-gradient(180deg,#FFFDFA,#FFF6EC);border-bottom:1px solid var(--line)}
+  .topbar .loc{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700}
+  .topbar .loc .mapic{width:26px;height:26px;border-radius:8px;background:#FFE3D0;display:flex;align-items:center;justify-content:center}
+  .topbar .right{display:flex;gap:10px;align-items:center;font-size:12px;font-weight:700;color:#C2410C}
+  .badge{background:#FFF1E6;border-radius:20px;padding:4px 10px;display:flex;align-items:center;gap:4px}
+  /* 内容区 */
+  .body{flex:1 1 auto;overflow:auto;padding:16px}
+  /* 底栏今日任务 */
+  .taskbar{flex:0 0 auto;background:#fff;border-top:1px solid var(--line);padding:10px 14px;display:flex;align-items:center;gap:10px}
+  .taskbar .tt{font-size:11px;color:var(--ink-soft);font-weight:700;flex:0 0 auto}
+  .taskbar .steps{display:flex;gap:6px;flex:1}
+  .taskbar .step{font-size:10.5px;background:#F4ECE3;border-radius:8px;padding:5px 9px;color:var(--ink-soft);font-weight:600}
+  .taskbar .step.done{background:var(--master);color:#fff}
+  .taskbar .step.now{background:var(--accent);color:#fff;animation:pulse 1.6s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,138,76,.5)}50%{box-shadow:0 0 0 6px rgba(255,138,76,0)}}
+  /* 通用卡片 */
+  .card{background:var(--card);border-radius:16px;padding:14px;box-shadow:0 3px 10px rgba(80,55,35,.06);margin-bottom:12px;border:1px solid var(--line)}
+  .card h4{font-size:14px;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+  .pill{font-size:11px;padding:3px 9px;border-radius:20px;font-weight:700}
+  .pill.volcano{background:#FFE3D0;color:#E8543F}.pill.forest{background:#DCF3E6;color:#1E8B5B}
+  .pill.ocean{background:#DCEFfb;color:#1C7FCB}.pill.sky{background:#ECE4FD;color:#6B45D6}
+  /* 四态点 */
+  .states{display:flex;gap:14px;font-size:11px;color:var(--ink-soft);margin-top:6px}
+  .states span{display:flex;align-items:center;gap:5px}
+  .dot{width:12px;height:12px;border-radius:50%}
+  .d0{background:var(--grey)}.d1{background:var(--study)}.d2{background:var(--master)}.d3{background:var(--transfer)}
+  /* 地图岛屿 */
+  .island{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;margin-bottom:10px;background:#fff;border:1px solid var(--line)}
+  .island .ico{width:46px;height:46px;border-radius:14px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff;font-weight:800}
+  .island .meta{flex:1}
+  .island .meta .nm{font-size:13.5px;font-weight:700}
+  .island .meta .sub{font-size:11px;color:var(--ink-soft);margin-top:2px}
+  .island .prog{font-size:11px;font-weight:700;color:var(--ink-soft)}
+  .island.crystal{outline:3px solid #9B7EF5;outline-offset:1px;background:#F7F3FF}
+  .island.crystal .cflag{font-size:10.5px;background:#9B7EF5;color:#fff;border-radius:8px;padding:3px 8px;font-weight:700}
+  /* 题目板 */
+  .qboard{background:linear-gradient(160deg,#FFFDFA,#FFF4E8);border-radius:18px;padding:18px;margin-bottom:12px;border:1px solid var(--line)}
+  .qboard .q{font-size:16px;font-weight:700;line-height:1.5;margin-bottom:14px}
+  .opt{display:block;width:100%;text-align:left;border:2px solid var(--line);background:#fff;border-radius:14px;padding:13px 14px;margin-bottom:9px;font-size:14px;cursor:pointer;transition:.15s;font-weight:600}
+  .opt:hover{border-color:var(--accent)}
+  .opt:active{transform:scale(.98)}
+  .hint{font-size:11.5px;color:var(--ink-soft);text-align:center;margin-top:4px}
+  .reveal{background:#FFF1E6;border-radius:14px;padding:12px;font-size:13px;line-height:1.6;margin-top:10px;display:none}
+  .reveal.show{display:block}
+  .reveal b{color:#E8543F}
+  .btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;font-size:15px;font-weight:800;color:#fff;background:linear-gradient(135deg,#FF8A4C,#FF6B4A);cursor:pointer;box-shadow:0 4px 12px rgba(255,107,74,.35)}
+  /* 碎片卡 CPA */
+  .cpa{display:flex;gap:8px;margin:10px 0}
+  .cpa .lv{flex:1;text-align:center;border-radius:12px;padding:12px 6px;font-size:11.5px;font-weight:700;border:1px solid var(--line)}
+  .cpa .lv .e{font-size:22px;display:block;margin-bottom:4px}
+  .cpa .l0{background:#FFE9DC}.cpa .l1{background:#FFF3DA}.cpa .l2{background:#E6F3EC}
+  /* 守护兽 */
+  .boss{height:150px;border-radius:18px;background:radial-gradient(circle at 50% 35%,#FFD9C2,#FF8A4C);display:flex;align-items:center;justify-content:center;position:relative;margin-bottom:12px}
+  .boss .face{font-size:60px}
+  .boss .hp{position:absolute;top:12px;left:12px;right:12px}
+  .boss .hpbar{height:12px;background:rgba(255,255,255,.5);border-radius:8px;overflow:hidden}
+  .boss .hpbar i{display:block;height:100%;width:62%;background:#fff;border-radius:8px}
+  .boss .hptxt{font-size:11px;color:#fff;font-weight:700;margin-top:4px;text-shadow:0 1px 2px rgba(0,0,0,.2)}
+  .combo{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:14px;padding:12px;margin-bottom:12px;box-shadow:0 3px 10px rgba(80,55,35,.06)}
+  .combo .c{font-size:13px;font-weight:700}
+  .combo .big{font-size:20px;color:#E8543F}
+  .ult{background:#ECE4FD;color:#6B45D6;border:0;border-radius:14px;padding:12px;width:100%;font-weight:800;font-size:14px;cursor:pointer}
+  /* 熔炉叠加 */
+  .overlay{position:absolute;left:0;right:0;bottom:0;top:54px;background:rgba(40,28,20,.45);display:none;flex-direction:column;justify-content:flex-end}
+  .overlay.show{display:flex}
+  .sheet{background:#fff;border-radius:22px 22px 0 0;padding:18px;animation:up .3s ease}
+  @keyframes up{from{transform:translateY(40px)}to{transform:translateY(0)}}
+  .sheet .title{font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px;margin-bottom:10px}
+  .tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+  .tags span{font-size:11.5px;background:#F4ECE3;border-radius:20px;padding:6px 11px;font-weight:600;color:var(--ink-soft)}
+  .tags span.on{background:#FFE3D0;color:#E8543F;font-weight:700}
+  .vari{background:#F7F3FF;border-radius:14px;padding:12px;font-size:13px;line-height:1.6}
+  .vari b{color:#6B45D6}
+  /* 旁支滑入卡 */
+  .slide{position:absolute;right:10px;top:64px;width:230px;background:#fff;border-radius:16px;padding:14px;box-shadow:0 8px 24px rgba(80,55,35,.22);display:none;animation:slidein .35s ease;border:1px solid var(--line)}
+  .slide.show{display:block}
+  @keyframes slidein{from{transform:translateX(40px);opacity:0}to{transform:translateX(0);opacity:1}}
+  .slide .h{font-size:13px;font-weight:800;color:#6B45D6;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+  /* 家长卡 */
+  .logcard{border-radius:18px;overflow:hidden;border:1px solid var(--line);margin-bottom:12px}
+  .logcard .top{background:linear-gradient(135deg,#9B7EF5,#6B45D6);color:#fff;padding:14px}
+  .logcard .top .t{font-size:15px;font-weight:800}
+  .logcard .top .s{font-size:11px;opacity:.85;margin-top:3px}
+  .logcard .ct{padding:14px;background:#fff}
+  .mapmini{display:flex;gap:8px;margin:8px 0 12px}
+  .mapmini .m{flex:1;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff}
+  .praise{background:#FFF3DA;border-radius:12px;padding:11px;font-size:13px;line-height:1.6;margin-bottom:10px}
+  .praise b{color:#B98A2E}
+  .share{background:#4CAF7D;color:#fff;border:0;border-radius:14px;padding:12px;width:100%;font-weight:800;font-size:14px;cursor:pointer}
+  .section-label{font-size:11px;color:var(--ink-soft);font-weight:700;letter-spacing:1px;margin:6px 2px 10px}
+  .row{display:flex;gap:10px}
+  .row .card{flex:1;margin-bottom:0}
+  .muted{color:var(--ink-soft);font-size:12px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="head">
+  <h1>三年级冒险岛 · 概念稿（世界语言版）</h1>
+  <p>基于《产品规划方案》《产品总体交互流程设计》《用户体验架构设计方案》的高保真概念稿。统一心智模型：一块"地"=掌握单元，知识碎片=学，试炼=练，守护兽=远迁移测评，智慧熔炉=纠错，记忆水晶=间隔召回，锦囊=元认知，航海日志=家长报告。所有功能都是"同一座岛"，零模态打断。</p>
+</div>
+
+<div class="stage">
+  <!-- 导航 -->
+  <div class="nav">
+    <h3>概念屏幕</h3>
+    <button class="active" data-s="s1">① 冒险地图（Home）<span class="tag">唯一家 · 四态 · 水晶优先</span></button>
+    <button data-s="s2">② 试炼·学<span class="tag">先试答 → 拾碎片 CPA</span></button>
+    <button data-s="s3">③ 试炼·练<span class="tag">先答后揭晓 · 交错</span></button>
+    <button data-s="s4">④ 守护兽·测<span class="tag">远迁移 · HP/连击/大招</span></button>
+    <button data-s="s5">⑤ 智慧熔炉·纠<span class="tag">叠加层 · 不中断主链</span></button>
+    <button data-s="s6">⑥ 记忆水晶·召回<span class="tag">旁支滑入 · 即走</span></button>
+    <button data-s="s7">⑦ 家长航海日志<span class="tag">双用户 · 孩子零打扰</span></button>
+    <h3 style="margin-top:14px">设计红线</h3>
+    <button disabled style="opacity:.5;cursor:default">一个家无数路</button>
+    <button disabled style="opacity:.5;cursor:default">上下文永不丢</button>
+    <button disabled style="opacity:.5;cursor:default">不打断只旁支</button>
+    <button disabled style="opacity:.5;cursor:default">一屏一焦点</button>
+  </div>
+
+  <!-- 说明 -->
+  <div class="notes">
+    <p><b>UX 架构落点</b></p>
+    <p><span class="k">骨架</span>每屏都有顶栏（位置+印记）与底栏（今日任务条），孩子永远知道"我在哪、下一步去哪"。</p>
+    <p><span class="k">连续</span>五阶段是同一个世界里的连续移动，阶段间无白屏跳变。</p>
+    <p><span class="k">旁支</span>召回、纠错、家长卡一律滑入/叠加，不弹模态窗切断心流。</p>
+    <p><span class="k">状态</span>动作级状态层，中断后续学精确还原。</p>
+    <p style="margin-top:8px;color:#E8543F"><b>提示：</b>点击左侧屏幕名切换查看。</p>
+  </div>
+
+  <!-- 手机 -->
+  <div class="phone-wrap">
+    <div class="phone">
+      <!-- S1 地图 -->
+      <section class="screen active" id="s1">
+        <div class="topbar">
+          <div class="loc"><span class="mapic">图</span>冒险岛 · 我的航图</div>
+          <div class="right"><span class="badge">火 7</span><span class="badge">包</span></div>
+        </div>
+        <div class="body">
+          <div class="card">
+            <h4>四块大陆 · 掌握四态</h4>
+            <div class="states">
+              <span><i class="dot d0"></i>未触</span><span><i class="dot d1"></i>学习中</span>
+              <span><i class="dot d2"></i>已掌握</span><span><i class="dot d3"></i>已迁移</span>
+            </div>
+          </div>
+
+          <div class="island crystal">
+            <div class="ico" style="background:linear-gradient(135deg,#FF6B4A,#E8543F)">火</div>
+            <div class="meta"><div class="nm">数学火山</div><div class="sub">乘法口诀 · 第 3 地</div></div>
+            <div class="cflag">记忆水晶!</div>
+          </div>
+          <div class="island">
+            <div class="ico" style="background:linear-gradient(135deg,#4CAF7D,#1E8B5B)">森</div>
+            <div class="meta"><div class="nm">语文森林</div><div class="sub">比喻句 · 第 2 地</div></div>
+            <div class="prog">已掌握 8/12</div>
+          </div>
+          <div class="island">
+            <div class="ico" style="background:linear-gradient(135deg,#3FA9F5,#1C7FCB)">海</div>
+            <div class="meta"><div class="nm">英文海洋</div><div class="sub">日常问候 · 第 1 地</div></div>
+            <div class="prog">学习中</div>
+          </div>
+          <div class="island">
+            <div class="ico" style="background:linear-gradient(135deg,#9B7EF5,#6B45D6)">空</div>
+            <div class="meta"><div class="nm">常识天空</div><div class="sub">天气现象 · 未开启</div></div>
+            <div class="prog">未触</div>
+          </div>
+          <p class="muted" style="text-align:center;margin-top:6px">命中遗忘曲线的旧地会亮起"记忆水晶"，优先于新地出现。</p>
+        </div>
+        <div class="taskbar">
+          <span class="tt">今日</span>
+          <div class="steps">
+            <span class="step done">拾碎片</span>
+            <span class="step now">试炼</span>
+            <span class="step">记忆水晶</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- S2 学 -->
+      <section class="screen" id="s2">
+        <div class="topbar">
+          <div class="loc"><span class="mapic">图</span>数学火山 · 乘法口诀</div>
+          <div class="right"><span class="badge">火 7</span><span class="badge">包</span></div>
+        </div>
+        <div class="body">
+          <div class="section-label">学 · 出发前的小挑战（先试答）</div>
+          <div class="qboard">
+            <div class="q">"6 × 7 是多少？" 先猜一个答案，我们待会儿验证～</div>
+            <button class="opt" onclick="this.style.borderColor='#4CAF7D'">A. 42</button>
+            <button class="opt" onclick="this.style.borderColor='#FF6B4A'">B. 36</button>
+            <button class="opt" onclick="this.style.borderColor='#FF6B4A'">C. 48</button>
+            <p class="hint">先猜后讲 —— 提取优先，比"先看讲解"记得更牢</p>
+          </div>
+          <div class="section-label">拾取知识碎片（CPA 三级编码）</div>
+          <div class="cpa">
+            <div class="lv l0"><span class="e">▦</span>具象<br>苹果阵列</div>
+            <div class="lv l1"><span class="e">◇</span>表象<br>点子图</div>
+            <div class="lv l2"><span class="e">∑</span>抽象<br>算式 6×7</div>
+          </div>
+          <div class="card">
+            <h4>即时微试</h4>
+            <p class="muted">"为什么 6×7=42？" 能选对"为什么"，才离开"学"进入"练"。</p>
+          </div>
+        </div>
+        <div class="taskbar">
+          <span class="tt">本块</span>
+          <div class="steps">
+            <span class="step now">学</span>
+            <span class="step">练</span>
+            <span class="step">测</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- S3 练 -->
+      <section class="screen" id="s3">
+        <div class="topbar">
+          <div class="loc"><span class="mapic">图</span>数学火山 · 乘法口诀</div>
+          <div class="right"><span class="badge">火 7</span><span class="badge">包</span></div>
+        </div>
+        <div class="body">
+          <div class="section-label">练 · 试炼场（先答后揭晓 · 交错混排）</div>
+          <div class="qboard">
+            <div class="q">7 × 8 = ?</div>
+            <button class="opt" onclick="reveal(this)">A. 56</button>
+            <button class="opt" onclick="reveal(this)">B. 54</button>
+            <button class="opt" onclick="reveal(this)">C. 63</button>
+            <div class="reveal" id="rv">
+              揭晓：<b>7 × 8 = 56</b>。交错混排把"6×7、7×8、8×9"混着练，比一口气背更牢；难度随你调整（ZPD），脚手架会慢慢撤掉。
+            </div>
+            <p class="hint">答完才揭晓答案，逼大脑先提取</p>
+          </div>
+          <div class="card">
+            <h4>脚手架层级 <span class="pill volcano">自适应</span></h4>
+            <p class="muted">当前：提示点到即止 ▸ 下一轮：只给算式 ▸ 再下一轮：纯心算。难度跟着你走，不会卡死也不会太简单。</p>
+          </div>
+        </div>
+        <div class="taskbar">
+          <span class="tt">本块</span>
+          <div class="steps">
+            <span class="step done">学</span>
+            <span class="step now">练</span>
+            <span class="step">测</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- S4 守护兽 -->
+      <section class="screen" id="s4">
+        <div class="topbar">
+          <div class="loc"><span class="mapic">图</span>数学火山 · 守护兽试炼</div>
+          <div class="right"><span class="badge">火 7</span><span class="badge">包</span></div>
+        </div>
+        <div class="body">
+          <div class="section-label">测 · 守护兽 = 远迁移综合挑战</div>
+          <div class="boss">
+            <div class="hp">
+              <div class="hpbar"><i></i></div>
+              <div class="hptxt">炎魔 · 进度 62%</div>
+            </div>
+            <div class="face">🜂</div>
+          </div>
+          <div class="qboard">
+            <div class="q">"买 7 包糖，每包 8 颗，分给 4 个朋友，每人几颗？"</div>
+            <button class="opt" onclick="this.style.borderColor='#4CAF7D'">A. 14 颗</button>
+            <button class="opt" onclick="this.style.borderColor='#FF6B4A'">B. 56 颗</button>
+            <button class="opt" onclick="this.style.borderColor='#FF6B4A'">C. 28 颗</button>
+          </div>
+          <div class="combo">
+            <span class="c">连击（迁移步骤）</span><span class="big">×3</span>
+          </div>
+          <button class="ult">大招 · 调用锦囊（策略卡）</button>
+          <p class="muted" style="margin-top:8px">战斗机制绑在"迁移步骤"上：每答对一个综合情境，连击+1；关键时刻用锦囊组合策略。通过应用层→已掌握，分析/评价层→已迁移。</p>
+        </div>
+        <div class="taskbar">
+          <span class="tt">本块</span>
+          <div class="steps">
+            <span class="step done">学</span>
+            <span class="step done">练</span>
+            <span class="step now">测</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- S5 熔炉 -->
+      <section class="screen" id="s5">
+        <div class="topbar">
+          <div class="loc"><span class="mapic">图</span>数学火山 · 乘法口诀</div>
+          <div class="right"><span class="badge">火 7</span><span class="badge">包</span></div>
+        </div>
+        <div class="body">
+          <div class="qboard">
+            <div class="q">8 × 9 = ?</div>
+            <button class="opt" style="border-color:#FF6B4A">A. 72</button>
+            <button class="opt" style="border-color:#FF6B4A">B. 63</button>
+            <button class="opt" style="border-color:#FF6B4A">C. 81</button>
+          </div>
+          <p class="muted" style="text-align:center">答错不跳出！就地滑入"智慧熔炉"补完，回到这里继续。</p>
+        </div>
+        <!-- 叠加层 -->
+        <div class="overlay show">
+          <div class="sheet">
+            <div class="title">⚒ 智慧熔炉 · 炼化黑块</div>
+            <p class="muted" style="margin-bottom:8px">这一步答错，先弄清楚"错在哪一类"，只补缺的那一块：</p>
+            <div class="tags">
+              <span>概念性</span><span class="on">迷思概念</span><span>程序性</span><span>注意性</span><span>迁移失败</span>
+            </div>
+            <div class="vari">
+              微补救：你以为"8×9 = 8×10 − 1"，其实是 <b>8×10 − 8 = 72</b>。<br>
+              变式链（一题多变）：换成 7×9、8×8、9×9 各练一次 → 入间隔队列，1/3/7 天后用变式题召回。
+            </div>
+            <button class="btn" style="margin-top:12px" onclick="this.closest('.overlay').classList.remove('show')">炼化完成，回到试炼</button>
+          </div>
+        </div>
+        <div class="taskbar">
+          <span class="tt">本块</span>
+          <div class="steps">
+            <span class="step done">学</span><span class="step done">练</span><span class="step">测</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- S6 水晶 -->
+      <section class="screen" id="s6">
+        <div class="topbar">
+          <div class="loc"><span class="mapic">图</span>冒险岛 · 我的航图</div>
+          <div class="right"><span class="badge">火 7</span><span class="badge">包</span></div>
+        </div>
+        <div class="body">
+          <div class="island crystal">
+            <div class="ico" style="background:linear-gradient(135deg,#FF6B4A,#E8543F)">火</div>
+            <div class="meta"><div class="nm">数学火山</div><div class="sub">记忆水晶已就绪</div></div>
+            <div class="cflag">记忆水晶!</div>
+          </div>
+          <p class="muted" style="text-align:center;margin-bottom:4px">点进去 = 1 道旧知变式，答对即走，不中断主线。</p>
+          <!-- 旁支滑入卡 -->
+          <div class="slide show">
+            <div class="h">◆ 记忆水晶</div>
+            <div class="qboard" style="padding:10px;margin:0">
+              <div class="q" style="font-size:14px">"6 周前学的 6×7，换个问法：7 个 6 相加是几？"</div>
+              <button class="opt" style="padding:9px 10px;font-size:13px" onclick="this.style.borderColor='#4CAF7D'">42</button>
+              <button class="opt" style="padding:9px 10px;font-size:13px" onclick="this.style.borderColor='#FF6B4A'">36</button>
+            </div>
+            <p class="hint" style="margin-top:8px">答对 → 印记+1 → 自动收起，回地图。改写原题、改情境，专治遗忘。</p>
+          </div>
+        </div>
+        <div class="taskbar">
+          <span class="tt">今日</span>
+          <div class="steps">
+            <span class="step done">拾碎片</span><span class="step done">试炼</span><span class="step now">记忆水晶</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- S7 家长 -->
+      <section class="screen" id="s7">
+        <div class="topbar">
+          <div class="loc"><span class="mapic">图</span>家长 · 航海日志</div>
+          <div class="right"><span class="badge">包</span></div>
+        </div>
+        <div class="body">
+          <div class="section-label">单元完成 · 自动生成（孩子侧零打扰）</div>
+          <div class="logcard">
+            <div class="top">
+              <div class="t">航海日志 · 数学火山</div>
+              <div class="s">本周掌握地：乘法口诀 / 第 3 地</div>
+            </div>
+            <div class="ct">
+              <div class="mapmini">
+                <div class="m" style="background:#4CAF7D">已掌握</div>
+                <div class="m" style="background:#F4C430">学习中</div>
+                <div class="m" style="background:#C9BFB6">未触</div>
+              </div>
+              <div class="praise">策略表扬：<b>孩子学会了"用 10 来凑"解 8×9</b>，这是可迁移的好方法，家里也可以这样聊。</div>
+              <p class="muted">薄弱提示：除法逆运算还需 2 次间隔练习（已自动排进水晶队列）。</p>
+              <button class="share">分享给家人</button>
+            </div>
+          </div>
+          <div class="card">
+            <h4>周报（家长端）</h4>
+            <p class="muted">迁移成功率 · 间隔保持率 · 错题转化率 · 举一反三正确率 + 可执行家庭建议。仅聚合知识点四态与错题类型，不存原始作答。</p>
+          </div>
+        </div>
+        <div class="taskbar">
+          <span class="tt">家长</span>
+          <div class="steps">
+            <span class="step done">成长卡片</span><span class="step now">周报</span>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  const btns=document.querySelectorAll('.nav button[data-s]');
+  const screens=document.querySelectorAll('.screen');
+  btns.forEach(b=>b.addEventListener('click',()=>{
+    btns.forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    screens.forEach(s=>s.classList.remove('active'));
+    document.getElementById(b.dataset.s).classList.add('active');
+  }));
+  function reveal(el){
+    el.style.borderColor='#4CAF7D';
+    document.getElementById('rv').classList.add('show');
+  }
+</script>
+</body>
+</html>

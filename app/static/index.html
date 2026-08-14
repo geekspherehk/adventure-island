@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>三年级冒险岛</title>
+  <link rel="stylesheet" href="style.css?v=20260812-review-gate" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏝️</text></svg>" />
+</head>
+<body>
+  <div id="bg-deco"></div>
+  <div id="confetti-layer"></div>
+  <header id="topbar" class="hidden">
+    <div class="brand">🏝️ 三年级冒险岛</div>
+    <div class="stats">
+      <span id="stat-char">🧑</span>
+      <span class="coin">🪙 <b id="stat-coins">0</b></span>
+      <span id="stat-level" class="badge lvl-badge">Lv.1</span>
+      <span id="stat-title" class="badge">新手</span>
+      <span id="stat-pro" class="badge pro-badge hidden">PRO</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- 开始 / 选角色 -->
+    <section id="screen-start" class="screen">
+      <h1 class="game-title">三年级冒险岛</h1>
+      <p class="subtitle">知识库驱动的 AI 闯关学习之旅</p>
+      <h2 class="pick-h">选择你的角色</h2>
+      <div id="char-list" class="char-list"></div>
+      <button id="btn-start" class="btn-primary" disabled>开始冒险 →</button>
+      <div class="pro-box">
+        <span id="pro-status" class="pro-status">免费版 · 已校验题库</span>
+        <button id="btn-activate" class="btn-ghost btn-activate-pro">🔓 激活 Pro（AI 实时出题）</button>
+      </div>
+      <div class="pro-compare hidden" id="pro-compare">
+        <div class="pc-title">🆚 免费版 vs PRO 版</div>
+        <div class="pc-cols">
+          <div class="pc-col free">
+            <div class="pc-h">免费版 · 永久免费</div>
+            <ul>
+              <li>✅ 全部 48 关畅玩</li>
+              <li>✅ 人工校验题库（零错误风险）</li>
+              <li>✅ 守护兽战斗 · 错题洞穴</li>
+              <li>✅ 排行榜 · 称号收集</li>
+            </ul>
+          </div>
+          <div class="pc-col pro">
+            <div class="pc-h">PRO 版 <span class="pc-tag">推荐</span></div>
+            <ul>
+              <li>🌟 云端 AI 实时出新题</li>
+              <li>🌟 练习永不重复 · 难度自适应</li>
+              <li>🌟 同款正确性护栏保障</li>
+              <li>🌟 优先体验新功能</li>
+            </ul>
+          </div>
+        </div>
+        <button class="btn-primary btn-activate-pro" id="btn-activate2" type="button">🔓 激活 PRO，解锁无限新题</button>
+      </div>
+      <p class="hint">免费版使用已人工校验的题库（零风险）；激活 Pro 后解锁云端 AI 实时出题（带正确性护栏）。</p>
+    </section>
+
+    <!-- 王国地图 -->
+    <section id="screen-map" class="screen hidden">
+      <h2 class="map-h">选择王国</h2>
+      <div id="kingdom-list" class="kingdom-list"></div>
+      <div class="nav-row">
+        <button class="btn-ghost" data-go="cave">🕳️ 错题洞穴</button>
+        <button class="btn-ghost" data-go="pet">🐾 我的神兽</button>
+        <button class="btn-ghost" data-go="collection">🎴 图鉴</button>
+        <button class="btn-ghost" data-go="rank">🏆 排行榜</button>
+        <button class="btn-ghost" data-go="report">👨‍👩‍👧 家长报告</button>
+        <button class="btn-ghost" data-go="home">🏠 首页</button>
+      </div>
+    </section>
+
+    <!-- 关卡 -->
+    <section id="screen-level" class="screen hidden">
+      <div class="level-head">
+        <button class="btn-ghost" id="btn-back-map">← 返回地图</button>
+        <div id="level-title" class="level-title"></div>
+        <div id="step-bar" class="step-bar"></div>
+      </div>
+      <div id="level-body" class="level-body"></div>
+    </section>
+
+    <!-- 错题洞穴 -->
+    <section id="screen-cave" class="screen hidden">
+      <h2>🕳️ 错题洞穴 · 黑化怪物</h2>
+      <p class="hint">把做错的题收进洞穴，定期讨伐重练，直到全部净化！</p>
+      <div id="cave-list" class="cave-list"></div>
+      <button class="btn-ghost" data-go="map">← 返回地图</button>
+    </section>
+
+    <!-- 排行榜 -->
+    <section id="screen-rank" class="screen hidden">
+      <h2>🏆 排行榜</h2>
+      <div class="rank-cards">
+        <div class="rank-card">
+          <div class="rank-ico">🔥</div>
+          <div class="rank-num" id="rank-streak">0</div>
+          <div class="rank-label">本周连胜（天）</div>
+        </div>
+        <div class="rank-card">
+          <div class="rank-ico">🎖️</div>
+          <div class="rank-num" id="rank-medals">0</div>
+          <div class="rank-label">本月勋章</div>
+        </div>
+        <div class="rank-card">
+          <div class="rank-ico">⭐</div>
+          <div class="rank-num" id="rank-cleared">0</div>
+          <div class="rank-label">已通关卡</div>
+        </div>
+      </div>
+      <div id="ach-row" class="ach-row"></div>
+      <div id="title-wall" class="title-wall"></div>
+      <button class="btn-ghost" data-go="map">← 返回地图</button>
+    </section>
+
+    <!-- 家长报告 -->
+    <section id="screen-report" class="screen hidden">
+      <h2>👨‍👩‍👧 家长报告</h2>
+      <p class="hint">本页帮助家长了解孩子的学习情况。数据仅存于本设备，可复制或下载分享。</p>
+      <div id="report-body" class="report-body"></div>
+      <button class="btn-ghost" data-go="map">← 返回地图</button>
+    </section>
+
+    <!-- 我的神兽 -->
+    <section id="screen-pet" class="screen hidden"></section>
+
+    <!-- 守护兽图鉴 -->
+    <section id="screen-collection" class="screen hidden"></section>
+  </main>
+
+  <!-- 新手引导弹窗 -->
+  <div id="guide-modal" class="modal-mask hidden">
+    <div class="modal guide-card">
+      <h2>🏝️ 欢迎来到三年级冒险岛！</h2>
+      <div class="guide-sec">
+        <h3>🧒 孩子怎么玩</h3>
+        <ol class="guide-steps">
+          <li>🧝 先选好你的角色，点「开始冒险」</li>
+          <li>🗺️ 进入王国，挑选要挑战的关卡</li>
+          <li>📖 先看「知识碎片」学一学知识点</li>
+          <li>⚔️ 在「试炼之地」答题闯关（打错会提示，再想想）</li>
+          <li>🐲 挑战「守护兽」：答对就削它血，赢了拿奖励！</li>
+          <li>🕳️ 做错的题会进「错题洞穴」，记得回来讨伐巩固</li>
+        </ol>
+      </div>
+      <div class="guide-sec guide-parent">
+        <h3>👨‍👩‍👧 家长必看</h3>
+        <ul class="guide-steps">
+          <li>📊 想看孩子学得怎样？地图页点「家长报告」（数据存本机，可下载/复制分享）</li>
+          <li>🌟 想要 AI 实时新题？首页点「激活 PRO」输入激活码</li>
+          <li>🔒 进度保存在本设备，换设备/清缓存会丢失，建议及时下载报告备份</li>
+        </ul>
+      </div>
+      <button class="btn-primary" id="guide-start" type="button">开始冒险 🚀</button>
+    </div>
+  </div>
+
+  <footer class="site-footer"><a href="#" id="link-guide">❓ 怎么玩</a></footer>
+  <div id="toast" class="toast hidden"></div>
+  <script src="state-machine.js?v=20260812-review-gate"></script>
+  <script src="game.js?v=20260812-review-gate"></script>
+</body>
+</html>

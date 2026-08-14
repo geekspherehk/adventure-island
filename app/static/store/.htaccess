@@ -1,0 +1,4 @@
+# 三年级冒险岛 · store 运行时数据目录
+# 含用户进度 / 激活码账本 / 事件流水，禁止公网直接读取
+Options -Indexes
+Require all denied

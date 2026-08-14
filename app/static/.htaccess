@@ -1,0 +1,14 @@
+# 三年级冒险岛 · Hostinger 规则
+# 说明：把本目录（含 index.html / api.php / config.php / data/）整体上传到 public_html 即可。
+
+Options -Indexes
+
+RewriteEngine On
+
+# 将 /api/* 路由到 api.php（前端调用 /api/state 等）
+RewriteRule ^api/(.*)$ api.php?path=$1 [QSA,L]
+
+# 禁止浏览器直接读取服务端配置（含 API Key / 激活码）
+<Files "config.php">
+    Require all denied
+</Files>

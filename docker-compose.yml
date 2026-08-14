@@ -1,0 +1,16 @@
+services:
+  adventure-island:
+    build: .
+    image: adventure-island:latest
+    container_name: adventure-island
+    ports:
+      - "${PORT:-8000}:8000"
+    environment:
+      - PORT=8000
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - OPENAI_BASE_URL=${OPENAI_BASE_URL:-https://api.openai.com/v1}
+      - OPENAI_MODEL=${OPENAI_MODEL:-gpt-4o-mini}
+    # 挂载知识库卷，便于在容器内持续编辑/新增题库而无需重新构建镜像
+    volumes:
+      - ./knowledge_base:/app/knowledge_base
+    restart: unless-stopped
