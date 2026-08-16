@@ -148,7 +148,7 @@
   // index.json 王国 subject 与数据文件/守护兽 key 的兼容映射（math/common 为旧别名）
   const SUBJECT_ALIAS = { math: "math_volcano", common: "common_sense", english: "english", chinese: "chinese" };
   // 資源版本號：每次更新數據或靜態檔時遞增，強制瀏覽器刷新快取
-  const ASSET_VERSION = "20260816-guardianpraise";
+  const ASSET_VERSION = "20260816-eng-kp";
   function gkey(subject) { return SUBJECT_ALIAS[subject] || subject; }
   const ENCOURAGE = [
     "别灰心，看解析就懂啦～", "错一次没关系，怪兽已经被记下了！",
