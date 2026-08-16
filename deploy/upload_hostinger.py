@@ -27,12 +27,19 @@ def load_cfg():
         sys.exit(1)
     with open(CFG, encoding="utf-8") as f:
         c = json.load(f)
-    for k in ("host", "user", "pass", "remote_dir"):
+    # host/user/pass 必填；remote_dir 允许为空（空 = 使用 FTP 登录目录作为站点根）。
+    for k in ("host", "user", "pass"):
         if k not in c or not str(c.get(k, "")).strip():
             print(f"配置缺少或为空：{k}，请先在 hostinger_config.json 填写。")
             sys.exit(1)
+    if "remote_dir" not in c or not str(c.get("remote_dir", "")).strip():
+        c["remote_dir"] = ""
     proto = (c.get("protocol") or "ftp").lower()
     c["port"] = int(c.get("port") or (21 if proto == "ftp" else 22))
+    # 去掉 host 里可能误带的协议前缀（ftp://、sftp://、http:// 等），
+    # 否则 ftplib/paramiko 的 connect 会把 "ftp://1.2.3.4" 当成主机名导致 getaddrinfo 失败。
+    import re
+    c["host"] = re.sub(r"^[a-zA-Z][a-zA-Z0-9+.\-]*://", "", str(c.get("host", "")).strip())
     return c
 
 
@@ -47,15 +54,20 @@ def upload_ftp(cfg):
     print("[FTP] 登录成功。")
 
     root = cfg["remote_dir"].strip("/")
-    try:
-        ftp.cwd(root)
-    except Exception:
+    if root:
         try:
-            ftp.mkd(root)
             ftp.cwd(root)
-        except Exception as e:
-            print("无法进入/创建远端根目录", root, "->", e)
-            sys.exit(1)
+        except Exception:
+            try:
+                ftp.mkd(root)
+                ftp.cwd(root)
+            except Exception as e:
+                print("无法进入/创建远端根目录", root, "->", e)
+                sys.exit(1)
+    else:
+        # remote_dir 为空：FTP 登录目录即为站点根（如 Hostinger 默认进 /public_html），
+        # 直接在当前目录上传，避免再次 cd/mkd 造成路径嵌套。
+        print("[FTP] remote_dir 为空，上传到登录目录（当前目录）。")
 
     ok = err = 0
 
@@ -65,13 +77,13 @@ def upload_ftp(cfg):
             lp = os.path.join(local_dir, name)
             rp = f"{remote_dir}/{name}" if remote_dir else name
             if os.path.isdir(lp):
+                # 仅创建远端目录（父目录已存在时忽略错误），不再 cwd，
+                # 避免 STOR 用全路径时与 cwd 嵌套导致 550。
                 try:
-                    ftp.cwd(rp)
-                except Exception:
                     ftp.mkd(rp)
-                    ftp.cwd(rp)
+                except Exception:
+                    pass
                 walk(lp, rp)
-                ftp.cwd("..")
             else:
                 size = os.path.getsize(lp)
                 with open(lp, "rb") as fh:

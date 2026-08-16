@@ -1,7 +1,7 @@
 {
   "subject": "english",
   "kingdom": "英文海洋",
-  "grade": "三年级",
+  "grade": "三年級",
   "levels": [
     {
       "level": 1,
@@ -48,70 +48,370 @@
       },
       "knowledge": {
         "emoji": "🏫",
-        "fragment": "欢迎来到英文海洋第一关！今天我们学习用「Can you play...?」询问别人会不会某项活动。回答时用「Yes, I can.」（我会）或「No, I can't.」（我不会）。记住一个小规律：球类运动前一般不加 the，比如 play basketball；而乐器前通常要加 the，比如 play the violin。我们还可以用 and、but、or 把喜欢的活动连起来说：I like sports and music.（喜欢两样）I like sports but I don't like music.（喜欢前者，不喜欢后者）I don't like sports or music.（两样都不喜欢）。",
-        "metaphor": "「can」就像你口袋里的小钥匙：「Yes, I can.」表示钥匙能打开这扇门；「No, I can't.」表示这扇门暂时还打不开。and 是手拉手的朋友，but 是转弯的路口，or 是摆在面前的选择。",
+        "fragment": "歡迎來到英文海洋第一關！今天我們學習用「Can you play...?」詢問別人會不會某項活動。回答時用「Yes, I can.」（我會）或「No, I can't.」（我不會）。記住一個小規律：球類運動前一般不加 the，比如 play basketball；而樂器前通常要加 the，比如 play the violin。我們還可以用 and、but、or 把喜歡的活動連起來説：I like sports and music.（喜歡兩樣）I like sports but I don't like music.（喜歡前者，不喜歡後者）I don't like sports or music.（兩樣都不喜歡）。",
+        "metaphor": "「can」就像你口袋裏的小鑰匙：「Yes, I can.」表示鑰匙能打開這扇門；「No, I can't.」表示這扇門暫時還打不開。and 是手拉手的朋友，but 是轉彎的路口，or 是擺在面前的選擇。",
         "points": [
           "句型：Can you play...? Yes, I can. / No, I can't.",
-          "活动词汇：badminton, basketball, football, table tennis, guitar, piano, recorder, violin, Chinese chess, rugby, bagpipes",
-          "play + 球类/棋类（不加 the）；play the + 乐器",
-          "连词 and / but / or 表达喜好",
-          "阅读策略：从采访文中定位关键信息",
-          "自然拼读：all 发音 /ɔːl/"
+          "活動詞彙：badminton, basketball, football, table tennis, guitar, piano, recorder, violin, Chinese chess, rugby, bagpipes",
+          "play + 球類/棋類（不加 the）；play the + 樂器",
+          "連詞 and / but / or 表達喜好",
+          "閲讀策略：從採訪文中定位關鍵信息",
+          "自然拼讀：all 發音 /ɔːl/"
         ],
         "cards": [
           {
-            "title": "① 课后活动词汇",
-            "body": "课本 p.7 把活动分成三大类：球类（badminton, basketball, football, table tennis）、乐器（guitar, piano, recorder, violin）和棋类（Chinese chess）。",
-            "tip": "看到图片先想英文，再听发音跟读。",
+            "title": "① 課後活動詞彙",
+            "body": "課本 p.7 把活動分成三大類：球類（badminton, basketball, football, table tennis）、樂器（guitar, piano, recorder, violin）和棋類（Chinese chess）。",
+            "tip": "看到圖片先想英文，再聽發音跟讀。",
             "example": "play badminton / play basketball / play the violin / play Chinese chess",
-            "video": "videos/eng_L1_card1_yue.mp4"
+            "video": "videos/eng_L1_card1_yue.mp4",
+            "points": [
+              "活動分三類：球類 / 樂器 / 棋類",
+              "球類：badminton, basketball, football, table tennis",
+              "樂器：guitar, piano, recorder, violin",
+              "棋類：Chinese chess"
+            ],
+            "kpId": "kp-vocab-activities",
+            "practice": [
+              {
+                "id": "eng-L1-A7",
+                "q": "下列哪項是球類運動？",
+                "options": [
+                  "badminton",
+                  "guitar",
+                  "violin",
+                  "piano"
+                ],
+                "answer": "badminton",
+                "explain": "羽球（badminton）屬球類；guitar/piano/violin 是樂器。",
+                "hint": "樂器前要加 the。",
+                "distractorType": "surface",
+                "bloom": "remember",
+                "zpd": 1,
+                "kpId": "kp-vocab-activities"
+              },
+              {
+                "id": "eng-L1-A8",
+                "q": "「小提琴」的英語是？",
+                "options": [
+                  "piano",
+                  "violin",
+                  "recorder",
+                  "guitar"
+                ],
+                "answer": "violin",
+                "explain": "violin = 小提琴，屬樂器。",
+                "hint": "樂器前加 the。",
+                "distractorType": "surface",
+                "bloom": "remember",
+                "zpd": 1,
+                "kpId": "kp-vocab-activities"
+              },
+              {
+                "id": "eng-L1-B5",
+                "q": "下列哪項是棋類？",
+                "options": [
+                  "basketball",
+                  "football",
+                  "Chinese chess",
+                  "table tennis"
+                ],
+                "answer": "Chinese chess",
+                "explain": "Chinese chess = 象棋，屬棋類；其餘都是球類。",
+                "hint": "棋類前不加 the。",
+                "distractorType": "surface",
+                "bloom": "remember",
+                "zpd": 1,
+                "kpId": "kp-vocab-activities"
+              }
+            ]
           },
           {
             "title": "② Can you play...? 句型",
-            "body": "用「Can you play + 活动?」问对方会不会。会就说「Yes, I can.」，不会就说「No, I can't.」。",
-            "tip": "回答时主语和 can 不能漏。",
+            "body": "用「Can you play + 活動?」問對方會不會。會就説「Yes, I can.」，不會就説「No, I can't.」。",
+            "tip": "回答時主語和 can 不能漏。",
             "example": "— Can you play football?\n— Yes, I can. / No, I can't.",
-            "video": "videos/eng_L1_card2_yue.mp4"
+            "video": "videos/eng_L1_card2_yue.mp4",
+            "points": [
+              "問句：Can you play + 活動?",
+              "會 → Yes, I can.",
+              "不會 → No, I can't."
+            ],
+            "kpId": "kp-can-ability",
+            "practice": [
+              {
+                "id": "eng-L1-A3",
+                "q": "— Can you play the violin? — ______________",
+                "options": [
+                  "Yes, I can.",
+                  "No, I don't.",
+                  "Yes, I do.",
+                  "I like it."
+                ],
+                "answer": "Yes, I can.",
+                "explain": "用 Can you...? 提問時，要用 Yes, I can. 或 No, I can't. 來回答。",
+                "hint": "找含有 can 的回答。",
+                "distractorType": "procedural",
+                "bloom": "understand",
+                "zpd": 1,
+                "kpId": "kp-can-ability"
+              },
+              {
+                "id": "eng-L1-A4",
+                "q": "— Can you play table tennis? — ______________",
+                "options": [
+                  "No, I can't.",
+                  "Yes, I do.",
+                  "No, I don't.",
+                  "I can table tennis."
+                ],
+                "answer": "No, I can't.",
+                "explain": "否定回答用 No, I can't.",
+                "hint": "can't 是 cannot 的縮寫。",
+                "distractorType": "procedural",
+                "bloom": "understand",
+                "zpd": 1,
+                "kpId": "kp-can-ability"
+              }
+            ]
           },
           {
             "title": "③ the 的小秘密",
-            "body": "球类和棋类前面通常**不加** the；乐器前面通常**要加** the。",
-            "tip": "记住口诀：球棋无 the，乐器有 the。",
+            "body": "球類和棋類前面通常**不加** the；樂器前面通常**要加** the。",
+            "tip": "記住口訣：球棋無 the，樂器有 the。",
             "example": "play basketball ✓    play the basketball ✗\nplay the piano ✓    play piano ✗",
-            "video": "videos/eng_L1_card3_yue.mp4"
+            "video": "videos/eng_L1_card3_yue.mp4",
+            "points": [
+              "球類、棋類前 → 不加 the",
+              "樂器前 → 要加 the",
+              "口訣：球棋無 the，樂器有 the"
+            ],
+            "kpId": "kp-play-the",
+            "practice": [
+              {
+                "id": "eng-L1-A1",
+                "q": "「打籃球」用英語怎麼説？",
+                "options": [
+                  "play basketball",
+                  "play football",
+                  "play the piano",
+                  "play Chinese chess"
+                ],
+                "answer": "play basketball",
+                "explain": "打籃球 = play basketball。球類運動前一般不加 the。",
+                "hint": "basketball 是球類。",
+                "distractorType": "surface",
+                "bloom": "remember",
+                "zpd": 1,
+                "kpId": "kp-play-the"
+              },
+              {
+                "id": "eng-L1-A2",
+                "q": "「拉小提琴」用英語怎麼説？",
+                "options": [
+                  "play violin",
+                  "play the violin",
+                  "play a violin",
+                  "play violins"
+                ],
+                "answer": "play the violin",
+                "explain": "樂器前通常要加 the。",
+                "hint": "樂器有 the。",
+                "distractorType": "surface",
+                "bloom": "remember",
+                "zpd": 1,
+                "kpId": "kp-play-the"
+              },
+              {
+                "id": "eng-L1-B4",
+                "q": "下面哪一句使用了正確的 the？",
+                "options": [
+                  "I can play the basketball.",
+                  "She can play piano.",
+                  "He can play the guitar.",
+                  "They play the Chinese chess."
+                ],
+                "answer": "He can play the guitar.",
+                "explain": "樂器前加 the；球類和棋類前不加 the。",
+                "hint": "只有樂器需要 the。",
+                "distractorType": "conceptual",
+                "bloom": "apply",
+                "zpd": 2,
+                "kpId": "kp-play-the"
+              }
+            ]
           },
           {
-            "title": "④ 用 and / but / or 连接想法",
-            "body": "and 连接两个都喜欢；but 连接转折；or 用于否定句或选择。",
-            "tip": "先判断句子是肯定、转折还是否定，再选连词。",
+            "title": "④ 用 and / but / or 連接想法",
+            "body": "and 連接兩個都喜歡；but 連接轉折；or 用於否定句或選擇。",
+            "tip": "先判斷句子是肯定、轉折還是否定，再選連詞。",
             "example": "I like sports and music.\nI like sports but I don't like music.\nI don't like sports or music.",
-            "video": "videos/eng_L1_card4_yue.mp4"
+            "video": "videos/eng_L1_card4_yue.mp4",
+            "points": [
+              "and → 連接兩個都喜歡",
+              "but → 連接轉折",
+              "or → 否定句或選擇"
+            ],
+            "kpId": "kp-connectives",
+            "practice": [
+              {
+                "id": "eng-L1-B1",
+                "q": "我想表達「我喜歡運動，但不喜歡音樂」，應該怎麼説？",
+                "options": [
+                  "I like sports and music.",
+                  "I like sports but I don't like music.",
+                  "I don't like sports or music.",
+                  "I like sports, I like music."
+                ],
+                "answer": "I like sports but I don't like music.",
+                "explain": "but 表示「但是」，用來連接意思相反的兩部分。",
+                "hint": "『但』對應 but。",
+                "distractorType": "conceptual",
+                "bloom": "understand",
+                "zpd": 2,
+                "kpId": "kp-connectives"
+              },
+              {
+                "id": "eng-L1-B2",
+                "q": "Mr Walker 不會打乒乓球，__________ 羽毛球。他想學這兩項。",
+                "options": [
+                  "and",
+                  "but",
+                  "or",
+                  "so"
+                ],
+                "answer": "or",
+                "explain": "否定句中連接並列項目用 or。文中是「I can't play table tennis or badminton.」。",
+                "hint": "否定句裏並列用 or。",
+                "distractorType": "conceptual",
+                "bloom": "understand",
+                "zpd": 2,
+                "kpId": "kp-connectives"
+              },
+              {
+                "id": "eng-L1-C2",
+                "q": "看下面的課後班時間表：Sara 喜歡運動和音樂，星期二有空。她應該報哪個班？",
+                "options": [
+                  "Violin class",
+                  "Swimming class",
+                  "Chinese chess class",
+                  "Craft class"
+                ],
+                "answer": "Swimming class",
+                "explain": "Sara 喜歡運動，星期二有空。 Swimming 是運動且在星期二。",
+                "hint": "同時匹配『喜歡』和『時間』兩個條件。",
+                "distractorType": "procedural",
+                "bloom": "apply",
+                "zpd": 3,
+                "kpId": "kp-connectives"
+              }
+            ]
           },
           {
-            "title": "⑤ 阅读：Meet our new NET",
-            "body": "采访里 Mr Walker 会 play football and rugby，但不会 play table tennis or badminton。他还会 play the bagpipes。",
-            "tip": "读题时先圈出人名和活动词，再回文中找对应句子。",
+            "title": "⑤ 閲讀：Meet our new NET",
+            "body": "採訪裏 Mr Walker 會 play football and rugby，但不會 play table tennis or badminton。他還會 play the bagpipes。",
+            "tip": "讀題時先圈出人名和活動詞，再回文中找對應句子。",
             "example": "What can Mr Walker play?\nHe can play football, rugby and the bagpipes.",
-            "video": "videos/eng_L1_card5_yue.mp4"
+            "video": "videos/eng_L1_card5_yue.mp4",
+            "points": [
+              "Mr Walker 會：football, rugby, bagpipes",
+              "Mr Walker 不會：table tennis, badminton",
+              "樂器 bagpipes 前也要加 the"
+            ],
+            "kpId": "kp-reading-net",
+            "practice": [
+              {
+                "id": "eng-L1-A5",
+                "q": "In the interview, Mr Walker can play football and __________.",
+                "options": [
+                  "play basketball",
+                  "play rugby",
+                  "play table tennis",
+                  "play badminton"
+                ],
+                "answer": "play rugby",
+                "explain": "Mr Walker says: 'I can play football and rugby.' So besides football, he can also play rugby.",
+                "hint": "Find the activity right after 'football'.",
+                "distractorType": "near-miss",
+                "bloom": "understand",
+                "zpd": 1,
+                "kpId": "kp-reading-net"
+              },
+              {
+                "id": "eng-L1-B3",
+                "q": "According to the text, what can Mr Walker NOT play?",
+                "options": [
+                  "football",
+                  "rugby",
+                  "table tennis",
+                  "the bagpipes"
+                ],
+                "answer": "table tennis",
+                "explain": "Mr Walker says: 'No, I can't play table tennis or badminton.'",
+                "hint": "Find the sentence with 'No, I can't'.",
+                "distractorType": "near-miss",
+                "bloom": "understand",
+                "zpd": 2,
+                "kpId": "kp-reading-net"
+              },
+              {
+                "id": "eng-L1-C1",
+                "q": "According to the text, which statement about rugby is TRUE?",
+                "options": [
+                  "The ball is round and players use hands only.",
+                  "Rugby is a popular sport in the UK.",
+                  "Players cannot carry the ball.",
+                  "Rugby is played only in the USA."
+                ],
+                "answer": "Rugby is a popular sport in the UK.",
+                "explain": "The text says 'Rugby is a popular sport in the UK.'",
+                "hint": "Option A is a trap: the ball is egg-shaped, not a real egg.",
+                "distractorType": "conceptual",
+                "bloom": "analyze",
+                "zpd": 3,
+                "kpId": "kp-reading-net"
+              }
+            ]
           },
           {
             "title": "⑥ Phonics：all",
-            "body": "all 组合读 /ɔːl/，在 football、basketball、tall、mall、wall、fall 里发一样的音。拓展词还有 call、small、walk、talk、ball。",
-            "tip": "把 rhyming words 排成一排，像唱歌一样读出来。",
+            "body": "all 組合讀 /ɔːl/，在 football、basketball、tall、mall、wall、fall 裏發一樣的音。拓展詞還有 call、small、walk、talk、ball。",
+            "tip": "把 rhyming words 排成一排，像唱歌一樣讀出來。",
             "example": "We mustn't play football in the mall.\nThe ball may hit the wall and make things fall.\nLet's call small Tom to walk and talk.",
-            "video": "videos/eng_L1_card6_yue.mp4"
+            "video": "videos/eng_L1_card6_yue.mp4",
+            "points": [
+              "all 發音 /ɔːl/",
+              "football, basketball, tall, mall, wall, fall",
+              "拓展：call, small, walk, talk, ball"
+            ],
+            "kpId": "kp-phonics-all",
+            "practice": [
+              {
+                "id": "eng-L1-A6",
+                "q": "下列哪個單詞與 tall 押韻？",
+                "options": [
+                  "ball",
+                  "cat",
+                  "dog",
+                  "pen"
+                ],
+                "answer": "ball",
+                "explain": "tall 和 ball 都含有 all，發音相同。",
+                "hint": "看結尾字母組合。",
+                "distractorType": "surface",
+                "bloom": "remember",
+                "zpd": 1,
+                "kpId": "kp-phonics-all"
+              }
+            ]
           }
-        ],
-        "videos": {
-          "yue": "videos/eng_L1_main_yue.mp4",
-          "cmn": "videos/eng_L1_main_cmn.mp4"
-        }
+        ]
       },
       "items": {
         "A": [
           {
             "id": "eng-L1-A1",
-            "q": "「打篮球」用英语怎么说？",
+            "q": "「打籃球」用英語怎麼説？",
             "options": [
               "play basketball",
               "play football",
@@ -119,8 +419,8 @@
               "play Chinese chess"
             ],
             "answer": "play basketball",
-            "explain": "打篮球 = play basketball。球类运动前一般不加 the。",
-            "hint": "basketball 是球类。",
+            "explain": "打籃球 = play basketball。球類運動前一般不加 the。",
+            "hint": "basketball 是球類。",
             "distractorType": "surface",
             "bloom": "remember",
             "zpd": 1,
@@ -128,7 +428,7 @@
           },
           {
             "id": "eng-L1-A2",
-            "q": "「拉小提琴」用英语怎么说？",
+            "q": "「拉小提琴」用英語怎麼説？",
             "options": [
               "play violin",
               "play the violin",
@@ -136,8 +436,8 @@
               "play violins"
             ],
             "answer": "play the violin",
-            "explain": "乐器前通常要加 the。",
-            "hint": "乐器有 the。",
+            "explain": "樂器前通常要加 the。",
+            "hint": "樂器有 the。",
             "distractorType": "surface",
             "bloom": "remember",
             "zpd": 1,
@@ -153,7 +453,7 @@
               "I like it."
             ],
             "answer": "Yes, I can.",
-            "explain": "用 Can you...? 提问时，要用 Yes, I can. 或 No, I can't. 来回答。",
+            "explain": "用 Can you...? 提問時，要用 Yes, I can. 或 No, I can't. 來回答。",
             "hint": "找含有 can 的回答。",
             "distractorType": "procedural",
             "bloom": "understand",
@@ -171,7 +471,7 @@
             ],
             "answer": "No, I can't.",
             "explain": "否定回答用 No, I can't.",
-            "hint": "can't 是 cannot 的缩写。",
+            "hint": "can't 是 cannot 的縮寫。",
             "distractorType": "procedural",
             "bloom": "understand",
             "zpd": 1,
@@ -196,7 +496,7 @@
           },
           {
             "id": "eng-L1-A6",
-            "q": "下列哪个单词与 tall 押韵？",
+            "q": "下列哪個單詞與 tall 押韻？",
             "options": [
               "ball",
               "cat",
@@ -204,18 +504,188 @@
               "pen"
             ],
             "answer": "ball",
-            "explain": "tall 和 ball 都含有 all，发音相同。",
-            "hint": "看结尾字母组合。",
+            "explain": "tall 和 ball 都含有 all，發音相同。",
+            "hint": "看結尾字母組合。",
             "distractorType": "surface",
             "bloom": "remember",
             "zpd": 1,
             "kpId": "kp-phonics-all"
+          },
+          {
+            "id": "eng-L1-A7",
+            "q": "下列哪項是球類運動？",
+            "options": [
+              "badminton",
+              "guitar",
+              "violin",
+              "piano"
+            ],
+            "answer": "badminton",
+            "explain": "羽球（badminton）屬球類；guitar/piano/violin 是樂器。",
+            "hint": "樂器前要加 the。",
+            "distractorType": "surface",
+            "bloom": "remember",
+            "zpd": 1,
+            "kpId": "kp-vocab-activities"
+          },
+          {
+            "id": "eng-L1-A8",
+            "q": "「小提琴」的英語是？",
+            "options": [
+              "piano",
+              "violin",
+              "recorder",
+              "guitar"
+            ],
+            "answer": "violin",
+            "explain": "violin = 小提琴，屬樂器。",
+            "hint": "樂器前加 the。",
+            "distractorType": "surface",
+            "bloom": "remember",
+            "zpd": 1,
+            "kpId": "kp-vocab-activities"
+          },
+          {
+            "id": "eng-L1-B5",
+            "q": "下列哪項是棋類？",
+            "options": [
+              "basketball",
+              "football",
+              "Chinese chess",
+              "table tennis"
+            ],
+            "answer": "Chinese chess",
+            "explain": "Chinese chess = 象棋，屬棋類；其餘都是球類。",
+            "hint": "棋類前不加 the。",
+            "distractorType": "surface",
+            "bloom": "remember",
+            "zpd": 1,
+            "kpId": "kp-vocab-activities"
+          },
+          {
+            "id": "eng-L1-A10",
+            "q": "『打羽毛球』用英語怎麼説？",
+            "options": [
+              "play badminton",
+              "play basketball",
+              "play the badminton",
+              "play a badminton"
+            ],
+            "answer": "play badminton",
+            "explain": "羽毛球 = badminton，屬球類，前面不加 the。",
+            "hint": "badminton 是球類。",
+            "distractorType": "surface",
+            "bloom": "remember",
+            "zpd": 1,
+            "kpId": "kp-play-the"
+          },
+          {
+            "id": "eng-L1-A11",
+            "q": "『彈鋼琴』用英語怎麼説？",
+            "options": [
+              "play piano",
+              "play the piano",
+              "play a piano",
+              "play pianos"
+            ],
+            "answer": "play the piano",
+            "explain": "鋼琴是樂器，前面要加 the。",
+            "hint": "樂器有 the。",
+            "distractorType": "surface",
+            "bloom": "remember",
+            "zpd": 1,
+            "kpId": "kp-play-the"
+          },
+          {
+            "id": "eng-L1-A12",
+            "q": "下列哪項是樂器（musical instrument）？",
+            "options": [
+              "football",
+              "basketball",
+              "recorder",
+              "Chinese chess"
+            ],
+            "answer": "recorder",
+            "explain": "recorder 是直笛（樂器）；football/basketball 是球類，Chinese chess 是棋類。",
+            "hint": "樂器會發出音樂。",
+            "distractorType": "surface",
+            "bloom": "remember",
+            "zpd": 1,
+            "kpId": "kp-vocab-activities"
+          },
+          {
+            "id": "eng-L1-A13",
+            "q": "— Can you play football? — ______________",
+            "options": [
+              "Yes, I can.",
+              "No, I don't.",
+              "Yes, I do.",
+              "I like football."
+            ],
+            "answer": "Yes, I can.",
+            "explain": "Can you...? 用 Yes, I can. / No, I can't. 回答。",
+            "hint": "找含有 can 的回答。",
+            "distractorType": "procedural",
+            "bloom": "understand",
+            "zpd": 1,
+            "kpId": "kp-can-ability"
+          },
+          {
+            "id": "eng-L1-A14",
+            "q": "『吹風笛』用英語怎麼説？（課文 Mr Walker 會的樂器）",
+            "options": [
+              "play bagpipes",
+              "play the bagpipes",
+              "play a bagpipe",
+              "play bagpipe"
+            ],
+            "answer": "play the bagpipes",
+            "explain": "bagpipes（風笛）是樂器，前面加 the；文中 Mr Walker 會 play the bagpipes。",
+            "hint": "樂器有 the。",
+            "distractorType": "surface",
+            "bloom": "remember",
+            "zpd": 1,
+            "kpId": "kp-play-the"
+          },
+          {
+            "id": "eng-L1-A15",
+            "q": "下列哪個單詞與 wall 押韻（都有 all 音）？",
+            "options": [
+              "call",
+              "cat",
+              "pen",
+              "dog"
+            ],
+            "answer": "call",
+            "explain": "wall 和 call 都以 all 結尾，發 /ɔːl/。",
+            "hint": "看結尾字母組合。",
+            "distractorType": "surface",
+            "bloom": "remember",
+            "zpd": 1,
+            "kpId": "kp-phonics-all"
+          },
+          {
+            "id": "eng-L1-A16",
+            "q": "『踢足球』用英語怎麼説？",
+            "options": [
+              "play football",
+              "play the football",
+              "play a football",
+              "play footballs"
+            ],
+            "answer": "play football",
+            "explain": "football 是球類，前面不加 the。",
+            "hint": "球類無 the。",
+            "distractorType": "surface",
+            "bloom": "remember",
+            "zpd": 1,
+            "kpId": "kp-play-the"
           }
         ],
         "B": [
           {
             "id": "eng-L1-B1",
-            "q": "我想表达「我喜欢运动，但不喜欢音乐」，应该怎么说？",
+            "q": "我想表達「我喜歡運動，但不喜歡音樂」，應該怎麼説？",
             "options": [
               "I like sports and music.",
               "I like sports but I don't like music.",
@@ -223,8 +693,8 @@
               "I like sports, I like music."
             ],
             "answer": "I like sports but I don't like music.",
-            "explain": "but 表示「但是」，用来连接意思相反的两部分。",
-            "hint": "『但』对应 but。",
+            "explain": "but 表示「但是」，用來連接意思相反的兩部分。",
+            "hint": "『但』對應 but。",
             "distractorType": "conceptual",
             "bloom": "understand",
             "zpd": 2,
@@ -232,7 +702,7 @@
           },
           {
             "id": "eng-L1-B2",
-            "q": "Mr Walker 不会打乒乓球，__________ 羽毛球。他想学这两项。",
+            "q": "Mr Walker 不會打乒乓球，__________ 羽毛球。他想學這兩項。",
             "options": [
               "and",
               "but",
@@ -240,8 +710,8 @@
               "so"
             ],
             "answer": "or",
-            "explain": "否定句中连接并列项目用 or。文中是「I can't play table tennis or badminton.」。",
-            "hint": "否定句里并列用 or。",
+            "explain": "否定句中連接並列項目用 or。文中是「I can't play table tennis or badminton.」。",
+            "hint": "否定句裏並列用 or。",
             "distractorType": "conceptual",
             "bloom": "understand",
             "zpd": 2,
@@ -266,7 +736,7 @@
           },
           {
             "id": "eng-L1-B4",
-            "q": "下面哪一句使用了正确的 the？",
+            "q": "下面哪一句使用了正確的 the？",
             "options": [
               "I can play the basketball.",
               "She can play piano.",
@@ -274,12 +744,148 @@
               "They play the Chinese chess."
             ],
             "answer": "He can play the guitar.",
-            "explain": "乐器前加 the；球类和棋类前不加 the。",
-            "hint": "只有乐器需要 the。",
+            "explain": "樂器前加 the；球類和棋類前不加 the。",
+            "hint": "只有樂器需要 the。",
             "distractorType": "conceptual",
             "bloom": "apply",
             "zpd": 2,
             "kpId": "kp-play-the"
+          },
+          {
+            "id": "eng-L1-B5",
+            "q": "我想表達「我喜歡運動和音樂」，應該怎麼説？",
+            "options": [
+              "I like sports but music.",
+              "I like sports and music.",
+              "I don't like sports or music.",
+              "I like sports, I like music."
+            ],
+            "answer": "I like sports and music.",
+            "explain": "and 連接兩個都喜歡的事物。",
+            "hint": "『和』對應 and。",
+            "distractorType": "conceptual",
+            "bloom": "understand",
+            "zpd": 2,
+            "kpId": "kp-connectives"
+          },
+          {
+            "id": "eng-L1-B6",
+            "q": "我想表達「我不喜歡運動，也不喜歡音樂」，應該用哪個連詞？",
+            "options": [
+              "and",
+              "but",
+              "or",
+              "so"
+            ],
+            "answer": "or",
+            "explain": "否定句中連接兩個都不喜歡的項目用 or：I don't like sports or music.",
+            "hint": "否定句裏並列用 or。",
+            "distractorType": "conceptual",
+            "bloom": "understand",
+            "zpd": 2,
+            "kpId": "kp-connectives"
+          },
+          {
+            "id": "eng-L1-B7",
+            "q": "下面哪一句用了錯誤的 the？",
+            "options": [
+              "He can play the guitar.",
+              "She can play the piano.",
+              "I can play the basketball.",
+              "They can play the violin."
+            ],
+            "answer": "I can play the basketball.",
+            "explain": "basketball 是球類，前面不加 the；樂器（guitar/piano/violin）前才加 the。",
+            "hint": "球類不需要 the。",
+            "distractorType": "conceptual",
+            "bloom": "apply",
+            "zpd": 2,
+            "kpId": "kp-play-the"
+          },
+          {
+            "id": "eng-L1-B8",
+            "q": "According to the text, can Mr Walker play the bagpipes?",
+            "options": [
+              "Yes, he can.",
+              "No, he can't.",
+              "Only on Monday.",
+              "The text doesn't say."
+            ],
+            "answer": "Yes, he can.",
+            "explain": "文中說 Mr Walker 會 play the bagpipes。",
+            "hint": "找 bagpipes 那句。",
+            "distractorType": "near-miss",
+            "bloom": "understand",
+            "zpd": 2,
+            "kpId": "kp-reading-net"
+          },
+          {
+            "id": "eng-L1-B9",
+            "q": "Phonics 填空：We mustn't play football in the ______.（mall / wall / fall）",
+            "options": [
+              "mall",
+              "wall",
+              "fall",
+              "tall"
+            ],
+            "answer": "mall",
+            "explain": "mall 商場；句子意思：我們不能在商場裏踢足球。",
+            "hint": "商場是玩耍的地方但不是運動場。",
+            "distractorType": "conceptual",
+            "bloom": "apply",
+            "zpd": 2,
+            "kpId": "kp-phonics-all"
+          },
+          {
+            "id": "eng-L1-B10",
+            "q": "根據課本 Exercise A 的對話：女孩會拉小提琴，她在星期幾有小提琴課？",
+            "options": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday"
+            ],
+            "answer": "Monday",
+            "explain": "對話中 Girl 説：I have violin lessons on Monday.",
+            "hint": "找 violin lessons 後的星期。",
+            "distractorType": "near-miss",
+            "bloom": "understand",
+            "zpd": 2,
+            "kpId": "kp-reading-net"
+          },
+          {
+            "id": "eng-L1-B11",
+            "q": "根據課本 Exercise A 的對話：男孩不喜歡音樂，但他喜歡______。",
+            "options": [
+              "swimming",
+              "table tennis",
+              "violin",
+              "basketball"
+            ],
+            "answer": "swimming",
+            "explain": "對話中 Boy 説：I don't like music, but I like swimming.",
+            "hint": "but 後面接他喜歡的運動。",
+            "distractorType": "near-miss",
+            "bloom": "understand",
+            "zpd": 2,
+            "kpId": "kp-connectives"
+          },
+          {
+            "id": "eng-L1-B12",
+            "q": "根據課本 Exercise A 的對話：兩人最後決定一起報哪個課後班？",
+            "options": [
+              "violin class",
+              "swimming class",
+              "table tennis class",
+              "basketball class"
+            ],
+            "answer": "table tennis class",
+            "explain": "男孩和女孩都喜歡 table tennis，所以説 Let's join the table tennis class together.",
+            "hint": "找兩人都喜歡的活動。",
+            "distractorType": "procedural",
+            "bloom": "apply",
+            "zpd": 2,
+            "kpId": "kp-connectives"
           }
         ],
         "C": [
@@ -302,7 +908,7 @@
           },
           {
             "id": "eng-L1-C2",
-            "q": "看下面的课后班时间表：Sara 喜欢运动和音乐，星期二有空。她应该报哪个班？",
+            "q": "看下面的課後班時間表：Sara 喜歡運動和音樂，星期二有空。她應該報哪個班？",
             "options": [
               "Violin class",
               "Swimming class",
@@ -310,19 +916,104 @@
               "Craft class"
             ],
             "answer": "Swimming class",
-            "explain": "Sara 喜欢运动，星期二有空。 Swimming 是运动且在星期二。",
-            "hint": "同时匹配『喜欢』和『时间』两个条件。",
+            "explain": "Sara 喜歡運動，星期二有空。 Swimming 是運動且在星期二。",
+            "hint": "同時匹配『喜歡』和『時間』兩個條件。",
             "distractorType": "procedural",
             "bloom": "apply",
             "zpd": 3,
             "kpId": "kp-connectives"
+          },
+          {
+            "id": "eng-L1-C3",
+            "q": "According to the text, which TWO sports can Mr Walker NOT play?",
+            "options": [
+              "football and rugby",
+              "table tennis and badminton",
+              "the bagpipes and violin",
+              "basketball and swimming"
+            ],
+            "answer": "table tennis and badminton",
+            "explain": "文中 Mr Walker 説：I can't play table tennis or badminton.",
+            "hint": "找 No, I can't 後的兩項。",
+            "distractorType": "near-miss",
+            "bloom": "analyze",
+            "zpd": 3,
+            "kpId": "kp-reading-net"
+          },
+          {
+            "id": "eng-L1-C4",
+            "q": "下列哪一句正確使用了 but？",
+            "options": [
+              "I like sports and I don't like music.",
+              "I like sports but I don't like music.",
+              "I like sports or I don't like music.",
+              "I don't like sports but music."
+            ],
+            "answer": "I like sports but I don't like music.",
+            "explain": "but 表示轉折，連接『喜歡』與『不喜歡』。",
+            "hint": "『但』對應 but，且前後意思相反。",
+            "distractorType": "conceptual",
+            "bloom": "analyze",
+            "zpd": 3,
+            "kpId": "kp-connectives"
+          },
+          {
+            "id": "eng-L1-C5",
+            "q": "Phonics：下列哪個單詞『不』含 all 的發音 /ɔːl/？",
+            "options": [
+              "call",
+              "fall",
+              "small",
+              "cat"
+            ],
+            "answer": "cat",
+            "explain": "call/fall/small 都含 all 音；cat 發 /kæt/，不含。",
+            "hint": "cat 結尾是 at，不是 all。",
+            "distractorType": "surface",
+            "bloom": "analyze",
+            "zpd": 3,
+            "kpId": "kp-phonics-all"
+          },
+          {
+            "id": "eng-L1-C6",
+            "q": "根據課本 Exercise A 的對話：男孩一開始説他喜歡______和______。",
+            "options": [
+              "sports and music",
+              "swimming and music",
+              "sports and table tennis",
+              "violin and basketball"
+            ],
+            "answer": "sports and music",
+            "explain": "對話開頭 Boy 説：I like sports and music.",
+            "hint": "開頭第一句。",
+            "distractorType": "near-miss",
+            "bloom": "understand",
+            "zpd": 3,
+            "kpId": "kp-connectives"
+          },
+          {
+            "id": "eng-L1-C7",
+            "q": "Reading: Mr Walker can play football, rugby ______ the bagpipes.",
+            "options": [
+              "and",
+              "but",
+              "or",
+              "so"
+            ],
+            "answer": "and",
+            "explain": "三者都是他會的，肯定句并列用 and。",
+            "hint": "他三項都會，是并列肯定。",
+            "distractorType": "conceptual",
+            "bloom": "apply",
+            "zpd": 3,
+            "kpId": "kp-reading-net"
           }
         ]
       },
       "trial": {
         "A": [
           {
-            "q": "「打篮球」用英语怎么说？",
+            "q": "「打籃球」用英語怎麼説？",
             "options": [
               "play basketball",
               "play football",
@@ -330,10 +1021,10 @@
               "play Chinese chess"
             ],
             "answer": "play basketball",
-            "explain": "打篮球 = play basketball。球类运动前一般不加 the。"
+            "explain": "打籃球 = play basketball。球類運動前一般不加 the。"
           },
           {
-            "q": "「拉小提琴」用英语怎么说？",
+            "q": "「拉小提琴」用英語怎麼説？",
             "options": [
               "play violin",
               "play the violin",
@@ -341,7 +1032,7 @@
               "play violins"
             ],
             "answer": "play the violin",
-            "explain": "乐器前通常要加 the。"
+            "explain": "樂器前通常要加 the。"
           },
           {
             "q": "— Can you play the violin? — ______________",
@@ -352,7 +1043,7 @@
               "I like it."
             ],
             "answer": "Yes, I can.",
-            "explain": "用 Can you...? 提问时，要用 Yes, I can. 或 No, I can't. 来回答。"
+            "explain": "用 Can you...? 提問時，要用 Yes, I can. 或 No, I can't. 來回答。"
           },
           {
             "q": "— Can you play table tennis? — ______________",
@@ -377,7 +1068,7 @@
             "explain": "Mr Walker says: 'I can play football and rugby.' So besides football, he can also play rugby."
           },
           {
-            "q": "下列哪个单词与 tall 押韵？",
+            "q": "下列哪個單詞與 tall 押韻？",
             "options": [
               "ball",
               "cat",
@@ -385,12 +1076,12 @@
               "pen"
             ],
             "answer": "ball",
-            "explain": "tall 和 ball 都含有 all，发音相同。"
+            "explain": "tall 和 ball 都含有 all，發音相同。"
           }
         ],
         "B": [
           {
-            "q": "我想表达「我喜欢运动，但不喜欢音乐」，应该怎么说？",
+            "q": "我想表達「我喜歡運動，但不喜歡音樂」，應該怎麼説？",
             "options": [
               "I like sports and music.",
               "I like sports but I don't like music.",
@@ -398,10 +1089,10 @@
               "I like sports, I like music."
             ],
             "answer": "I like sports but I don't like music.",
-            "explain": "but 表示「但是」，用来连接意思相反的两部分。"
+            "explain": "but 表示「但是」，用來連接意思相反的兩部分。"
           },
           {
-            "q": "Mr Walker 不会打乒乓球，__________ 羽毛球。他想学这两项。",
+            "q": "Mr Walker 不會打乒乓球，__________ 羽毛球。他想學這兩項。",
             "options": [
               "and",
               "but",
@@ -409,7 +1100,7 @@
               "so"
             ],
             "answer": "or",
-            "explain": "否定句中连接并列项目用 or。文中是「I can't play table tennis or badminton.」。"
+            "explain": "否定句中連接並列項目用 or。文中是「I can't play table tennis or badminton.」。"
           },
           {
             "q": "According to the text, what can Mr Walker NOT play?",
@@ -423,7 +1114,7 @@
             "explain": "Mr Walker says: 'No, I can't play table tennis or badminton.'"
           },
           {
-            "q": "下面哪一句使用了正确的 the？",
+            "q": "下面哪一句使用了正確的 the？",
             "options": [
               "I can play the basketball.",
               "She can play piano.",
@@ -431,7 +1122,7 @@
               "They play the Chinese chess."
             ],
             "answer": "He can play the guitar.",
-            "explain": "乐器前加 the；球类和棋类前不加 the。"
+            "explain": "樂器前加 the；球類和棋類前不加 the。"
           }
         ],
         "C": [
@@ -447,7 +1138,7 @@
             "explain": "The text says 'Rugby is a popular sport in the UK.'"
           },
           {
-            "q": "看下面的课后班时间表：Sara 喜欢运动和音乐，星期二有空。她应该报哪个班？",
+            "q": "看下面的課後班時間表：Sara 喜歡運動和音樂，星期二有空。她應該報哪個班？",
             "options": [
               "Violin class",
               "Swimming class",
@@ -455,18 +1146,18 @@
               "Craft class"
             ],
             "answer": "Swimming class",
-            "explain": "Sara 喜欢运动，星期二有空。 Swimming 是运动且在星期二。"
+            "explain": "Sara 喜歡運動，星期二有空。 Swimming 是運動且在星期二。"
           }
         ]
       },
       "guardian": {
         "type": "far-transfer",
-        "prompt": "你是校园课后班小助手，要为学校设计一张『After-school classes』海报，并采访一位同学。\n\n任务要求：\n1. 海报上至少列出 3 个课后班（如 basketball / violin / Chinese chess），并写出时间。\n2. 用英语采访同学：先问 Can you play...? 对方回答 Yes, I can. / No, I can't.\n3. 再问对方喜欢什么活动，用上 and / but / or。\n4. 最后根据同学的回答，推荐一个适合他的课后班，并说明理由。\n\n示例开头：\nA: Can you play basketball?\nB: Yes, I can.\nA: Can you play the violin?\nB: No, I can't.\nA: What do you like?\nB: I like sports but I don't like music.\nA: You can join the basketball class.",
+        "prompt": "你是校園課後班小助手，要為學校設計一張『After-school classes』海報，並採訪一位同學。\n\n任務要求：\n1. 海報上至少列出 3 個課後班（如 basketball / violin / Chinese chess），並寫出時間。\n2. 用英語採訪同學：先問 Can you play...? 對方回答 Yes, I can. / No, I can't.\n3. 再問對方喜歡什麼活動，用上 and / but / or。\n4. 最後根據同學的回答，推薦一個適合他的課後班，並説明理由。\n\n示例開頭：\nA: Can you play basketball?\nB: Yes, I can.\nA: Can you play the violin?\nB: No, I can't.\nA: What do you like?\nB: I like sports but I don't like music.\nA: You can join the basketball class.",
         "rubric": [
-          "正确使用 Can you play...? 提问并获得回答（30%）",
-          "正确使用 and / but / or 表达喜好（30%）",
-          "能根据能力和喜好推荐合适的课后班（25%）",
-          "海报信息完整、有英文活动名称和时间（15%）"
+          "正確使用 Can you play...? 提問並獲得回答（30%）",
+          "正確使用 and / but / or 表達喜好（30%）",
+          "能根據能力和喜好推薦合適的課後班（25%）",
+          "海報信息完整、有英文活動名稱和時間（15%）"
         ],
         "bloom": "create",
         "submission": {
@@ -474,15 +1165,15 @@
           "required": true,
           "maxSeconds": 120
         },
-        "answerModel": "海报示例：After-school classes — Basketball (Mon 3:30), Violin (Tue 3:30), Chinese chess (Fri 3:30)。对话需包含 Can you...? 问答、连词表达喜好、基于信息给出推荐，并上传一段英语口语录音。"
+        "answerModel": "海報示例：After-school classes — Basketball (Mon 3:30), Violin (Tue 3:30), Chinese chess (Fri 3:30)。對話需包含 Can you...? 問答、連詞表達喜好、基於信息給出推薦，並上傳一段英語口語錄音。"
       },
       "remediation": {
         "attributionTypes": [
-          "词汇混淆",
-          "句型结构错误",
-          "冠词遗漏",
-          "连词误用",
-          "阅读定位失败",
+          "詞彙混淆",
+          "句型結構錯誤",
+          "冠詞遺漏",
+          "連詞誤用",
+          "閲讀定位失敗",
           "粗心"
         ],
         "variantSeed": {
@@ -491,46 +1182,46 @@
         },
         "templates": [
           {
-            "attribution": "词汇混淆",
+            "attribution": "詞彙混淆",
             "pattern": "把 badminton 和 table tennis 搞混，或把 recorder 和 violin 搞混",
-            "remedy": "用图片配对：把活动图片和英文词连线，大声跟读三遍。",
+            "remedy": "用圖片配對：把活動圖片和英文詞連線，大聲跟讀三遍。",
             "variant": "v-eng-L1-A1-1"
           },
           {
-            "attribution": "句型结构错误",
-            "pattern": "回答 Can you...? 时说 Yes, I do. / No, I don't.",
-            "remedy": "对比 Do you like...? 和 Can you play...? 的问答，制作 mini 对话卡。",
+            "attribution": "句型結構錯誤",
+            "pattern": "回答 Can you...? 時説 Yes, I do. / No, I don't.",
+            "remedy": "對比 Do you like...? 和 Can you play...? 的問答，製作 mini 對話卡。",
             "variant": "v-eng-L1-A3-1"
           },
           {
-            "attribution": "冠词遗漏",
-            "pattern": "乐器前漏 the，如 play piano；或在球类前加 the，如 play the basketball",
-            "remedy": "口诀强化：『球棋无 the，乐器有 the』，并做分类拖拽练习。",
+            "attribution": "冠詞遺漏",
+            "pattern": "樂器前漏 the，如 play piano；或在球類前加 the，如 play the basketball",
+            "remedy": "口訣強化：『球棋無 the，樂器有 the』，並做分類拖拽練習。",
             "variant": "v-eng-L1-A2-1"
           },
           {
-            "attribution": "连词误用",
+            "attribution": "連詞誤用",
             "pattern": "把 and / but / or 用反，如 I like sports but music.",
-            "remedy": "用表情符号表示肯定/转折/否定，再匹配连词。",
+            "remedy": "用表情符號表示肯定/轉折/否定，再匹配連詞。",
             "variant": "v-eng-L1-B1-1"
           },
           {
-            "attribution": "阅读定位失败",
-            "pattern": "读题后凭记忆选，不回文中找依据",
-            "remedy": "教学生用荧光笔圈出人名和关键活动词，再回段落定位。",
+            "attribution": "閲讀定位失敗",
+            "pattern": "讀題後憑記憶選，不迴文中找依據",
+            "remedy": "教學生用熒光筆圈出人名和關鍵活動詞，再回段落定位。",
             "variant": "v-eng-L1-A5-1"
           },
           {
             "attribution": "粗心",
-            "pattern": "看错选项或漏看 not，把 can't 选成 can",
-            "remedy": "做题前先把 not / can't 圈出来，培养标记习惯。",
+            "pattern": "看錯選項或漏看 not，把 can't 選成 can",
+            "remedy": "做題前先把 not / can't 圈出來，培養標記習慣。",
             "variant": "v-eng-L1-A4-1"
           }
         ]
       },
       "reward": {
         "coins": 30,
-        "title": "校园小记者"
+        "title": "校園小記者"
       },
       "review": {
         "status": "pending",
@@ -544,116 +1235,1156 @@
         "audioStandard": "en-GB (RP)"
       },
       "story": {
-        "intro": "你沿着小径继续前进，第1关「Fun at school」就在前方。把刚才学到的本领用上吧！",
-        "guardian_pre": "🌊『海妖·词海之灵』挡住了去路：「哼，第1关「Fun at school」的奥秘，你真的懂了吗？放马过来！」",
-        "guardian_post": "『海妖·词海之灵』化作点点星光：「不错嘛，「Fun at school」的力量归你了！」"
+        "intro": "你沿着小徑繼續前進，第1關「Fun at school」就在前方。把剛才學到的本領用上吧！",
+        "guardian_pre": "🌊『海妖·詞海之靈』擋住了去路：「哼，第1關「Fun at school」的奧秘，你真的懂了嗎？放馬過來！」",
+        "guardian_post": "『海妖·詞海之靈』化作點點星光：「不錯嘛，「Fun at school」的力量歸你了！」"
       }
     },
     {
       "level": 2,
-      "title": "Colours around us",
+      "title": "My school calendar",
       "reviewed": true,
+      "id": "english-L2",
+      "kpId": "kp-eng-school-calendar",
+      "subject": "english",
+      "phaseConfig": {
+        "learn": {
+          "mode": "listen-then-repeat",
+          "cpa": [
+            "concrete",
+            "pictorial",
+            "abstract"
+          ],
+          "priorCheck": true,
+          "microQuiz": true
+        },
+        "practice": {
+          "interleave": true,
+          "zpd": true,
+          "scaffold": [
+            "hint",
+            "eliminate",
+            "reveal",
+            "example"
+          ]
+        },
+        "test": {
+          "type": "far-transfer",
+          "bloom": [
+            "apply",
+            "create"
+          ]
+        },
+        "remediate": {
+          "attribution": true,
+          "variantMatrix": true
+        },
+        "transfer": {
+          "expedition": "hk-school-calendar"
+        }
+      },
       "knowledge": {
-        "emoji": "🌈",
-        "fragment": "我们用颜色词描述事物。问颜色用『What colour is it?』，回答『It's red.』。red 红色、blue 蓝色、yellow 黄色、green 绿色、orange 橙色。",
-        "metaphor": "",
+        "emoji": "📅",
+        "fragment": "歡迎來到香港小三英文第二課！這一課叫“My school calendar”（我的校園日曆）。我們要學會問日期：“What's the date?” 和問活動時間：“When's the school picnic?”，還要用正確的介詞回答：具體日期用 on（on the first of October），月份用 in（in October），一段時間用 from...to（from 17th October to 21st October）。另外要認識 1st–31st 的序數詞，以及學校裏常見的活動：Sports Day、Open Day、Parents' Day、Test Week、Exam Week、the school picnic、English Camp。",
+        "metaphor": "校園日曆就像一張藏寶圖，每個活動都是一個時間關卡；“on”是精準定位某一天，“in”是進入某個月份大門，“from...to”則是從起點走到終點的路線。",
         "points": [
-          "red, blue, yellow, green",
-          "black, white, orange, brown",
-          "What colour is it? — It's ..."
+          "What's the date? 回答：It's the first of October.",
+          "When's the school picnic? 回答：It's on the thirteenth of October.",
+          "具體日期用 on，月份用 in，一段時間用 from...to",
+          "序數詞：1st=first, 2nd=second, 3rd=third, 21st=twenty-first, 31st=thirty-first",
+          "學校活動詞彙：Sports Day, Open Day, Parents' Day, Test Week, Exam Week, the school picnic, English Camp"
+        ],
+        "cards": [
+          {
+            "title": "① 問日期 What's the date?",
+            "body": "用 “What's the date?” 問今天幾號，回答用 THE + 序數詞 + OF + 月份，例如 It's the first of October.",
+            "tip": "日期的公式是 the + 序數 + of + 月份。",
+            "example": "— What's the date?\n— It's the first of October.",
+            "video": "videos/eng_L2_card1_yue.mp4",
+            "points": [
+              "問句：What's the date?",
+              "回答：THE + 序數詞 + OF + 月份",
+              "例：It's the first of October."
+            ],
+            "kpId": "kp-date",
+            "practice": [
+              {
+                "id": "eng-L2-A3",
+                "q": "What's the date? The picture shows January 1st. How do you answer?",
+                "options": [
+                  "It's the first of January.",
+                  "It's one of January.",
+                  "It's January one.",
+                  "It's on first January."
+                ],
+                "answer": "It's the first of January.",
+                "explain": "The standard way to say a date is 'It's the + ordinal + of + month', so 'It's the first of January'.",
+                "distractorType": "surface",
+                "bloom": "remember",
+                "zpd": 1,
+                "kpId": "kp-date"
+              }
+            ]
+          },
+          {
+            "title": "② 時間介詞 on / in / from...to",
+            "body": "具體的一天用 on（on the first of October）；月份或年份用 in（in October / in 2026）；一段時間用 from...to（from 17th October to 21st October）。",
+            "tip": "記口訣：日 on、月 in、段 from...to。",
+            "example": "on the 1st of May / in May / from 1st May to 7th May",
+            "video": "videos/eng_L2_card2_yue.mp4",
+            "points": [
+              "具體一天 → on（on the 1st of May）",
+              "月份 / 年份 → in（in May / in 2026）",
+              "一段時間 → from...to",
+              "口訣：日 on、月 in、段 from...to"
+            ],
+            "kpId": "kp-preposition",
+            "practice": [
+              {
+                "id": "eng-L2-A1",
+                "q": "Look at the calendar. National Day is 1st October. How do you say it?",
+                "options": [
+                  "It's on the first of October.",
+                  "It's in the first of October.",
+                  "It's from the first of October.",
+                  "It's at the first of October."
+                ],
+                "answer": "It's on the first of October.",
+                "explain": "We use 'on' for a specific date, e.g. 'on the first of October'. We use 'in' only for a month.",
+                "distractorType": "conceptual",
+                "bloom": "remember",
+                "zpd": 1,
+                "kpId": "kp-preposition"
+              },
+              {
+                "id": "eng-L2-A2",
+                "q": "Book Week is from 27th February to 3rd March. Which sentence is correct?",
+                "options": [
+                  "It's in 27th February to 3rd March.",
+                  "It's from 27th February to 3rd March.",
+                  "It's on 27th February to 3rd March.",
+                  "It's at 27th February."
+                ],
+                "answer": "It's from 27th February to 3rd March.",
+                "explain": "To talk about a period from one date to another, we use 'from ... to ...'.",
+                "distractorType": "conceptual",
+                "bloom": "remember",
+                "zpd": 1,
+                "kpId": "kp-preposition"
+              },
+              {
+                "id": "eng-L2-A4",
+                "q": "The school picnic is _____ 13th October.",
+                "options": [
+                  "on",
+                  "in",
+                  "from",
+                  "at"
+                ],
+                "answer": "on",
+                "explain": "We use 'on' before a specific date.",
+                "distractorType": "surface",
+                "bloom": "remember",
+                "zpd": 1,
+                "kpId": "kp-preposition"
+              },
+              {
+                "id": "eng-L2-A5",
+                "q": "My birthday is _____ May.",
+                "options": [
+                  "in",
+                  "on",
+                  "from",
+                  "at"
+                ],
+                "answer": "in",
+                "explain": "We use 'in' before a month.",
+                "distractorType": "surface",
+                "bloom": "remember",
+                "zpd": 1,
+                "kpId": "kp-preposition"
+              },
+              {
+                "id": "eng-L2-A6",
+                "q": "The holiday is _____ 1st July _____ 7th July.",
+                "options": [
+                  "from ... to",
+                  "on ... on",
+                  "in ... in",
+                  "at ... to"
+                ],
+                "answer": "from ... to",
+                "explain": "We use 'from ... to' for a period of time between two dates.",
+                "distractorType": "conceptual",
+                "bloom": "understand",
+                "zpd": 1,
+                "kpId": "kp-preposition"
+              },
+              {
+                "id": "eng-L2-B3",
+                "q": "Open Day is _____ 15th September.",
+                "options": [
+                  "on",
+                  "in",
+                  "from",
+                  "at"
+                ],
+                "answer": "on",
+                "explain": "A specific date uses 'on'.",
+                "distractorType": "surface",
+                "bloom": "apply",
+                "zpd": 2,
+                "kpId": "kp-preposition"
+              },
+              {
+                "id": "eng-L2-B4",
+                "q": "Test Week is _____ 10th November _____ 14th November.",
+                "options": [
+                  "from ... to",
+                  "on ... to",
+                  "in ... to",
+                  "at ... at"
+                ],
+                "answer": "from ... to",
+                "explain": "A period of days uses 'from ... to'.",
+                "distractorType": "conceptual",
+                "bloom": "apply",
+                "zpd": 2,
+                "kpId": "kp-preposition"
+              }
+            ]
+          },
+          {
+            "title": "③ 序數詞 Ordinal numbers",
+            "body": "1st=first, 2nd=second, 3rd=third, 4th=fourth … 21st=twenty-first, 31st=thirty-first。日期裏要用序數詞，不是基數詞。",
+            "tip": "日期裏 1 不説 one 要説 first；21 説 twenty-first（有連字符）。",
+            "example": "1st → first, 3rd → third, 23rd → twenty-third",
+            "video": "videos/eng_L2_card3_yue.mp4",
+            "points": [
+              "1st=first, 2nd=second, 3rd=third",
+              "21st=twenty-first, 31st=thirty-first",
+              "日期用序數詞，不用基數詞"
+            ],
+            "kpId": "kp-ordinal",
+            "practice": [
+              {
+                "id": "eng-L2-C3",
+                "q": "What is the ordinal word for the number 3?",
+                "options": [
+                  "third",
+                  "three",
+                  "threeth",
+                  "thirds"
+                ],
+                "answer": "third",
+                "explain": "The number 3 is written '3rd' and said 'third'.",
+                "distractorType": "surface",
+                "bloom": "remember",
+                "zpd": 3,
+                "kpId": "kp-ordinal"
+              }
+            ]
+          },
+          {
+            "title": "④ 月份 Months of the year",
+            "body": "一年 12 個月：January, February, March, April, May, June, July, August, September, October, November, December。講月份用 in。",
+            "tip": "月份開頭大寫；講月份用 in，例如 in September。",
+            "example": "The school year starts in September.",
+            "video": "videos/eng_L2_card4_yue.mp4",
+            "points": [
+              "12 個月：Jan, Feb, Mar, Apr, May, Jun",
+              "Jul, Aug, Sep, Oct, Nov, Dec",
+              "講月份用 in（in September）"
+            ],
+            "kpId": "kp-months",
+            "practice": [
+              {
+                "id": "eng-L2-A7",
+                "q": "「九月」的英語是？",
+                "options": [
+                  "September",
+                  "October",
+                  "November",
+                  "December"
+                ],
+                "answer": "September",
+                "explain": "九月 = September。",
+                "hint": "月份前用 in。",
+                "distractorType": "surface",
+                "bloom": "remember",
+                "zpd": 1,
+                "kpId": "kp-months"
+              },
+              {
+                "id": "eng-L2-A8",
+                "q": "Which month comes after March?",
+                "options": [
+                  "April",
+                  "May",
+                  "February",
+                  "June"
+                ],
+                "answer": "April",
+                "explain": "三月之後是四月（April）。",
+                "hint": "月份順序：Mar to Apr。",
+                "distractorType": "surface",
+                "bloom": "remember",
+                "zpd": 1,
+                "kpId": "kp-months"
+              }
+            ]
+          },
+          {
+            "title": "⑤ 學校活動 School events",
+            "body": "學校裏常見的特別日子：Sports Day, Open Day, Parents' Day, Test Week, Exam Week, the school picnic, English Camp。講活動日期用 on。",
+            "tip": "這些活動名稱常大寫；活動在具體的某天，用 on。",
+            "example": "Sports Day is on the 14th of November.",
+            "video": "videos/eng_L2_card5_yue.mp4",
+            "points": [
+              "Sports Day, Open Day, Parents' Day",
+              "Test Week, Exam Week",
+              "the school picnic, English Camp",
+              "活動日期用 on"
+            ],
+            "kpId": "kp-school-events",
+            "practice": [
+              {
+                "id": "eng-L2-B1",
+                "q": "According to Emma's webpage, when is Book Week?",
+                "options": [
+                  "on 27th February",
+                  "from 27th February to 3rd March",
+                  "in March",
+                  "on 3rd March"
+                ],
+                "answer": "from 27th February to 3rd March",
+                "explain": "Emma says 'This year it is from 27th February to 3rd March.', so it lasts for a period.",
+                "distractorType": "near-miss",
+                "bloom": "understand",
+                "zpd": 2,
+                "kpId": "kp-school-events"
+              },
+              {
+                "id": "eng-L2-B2",
+                "q": "Look at the yearly calendar on page 21. When is Sports Day?",
+                "options": [
+                  "on the twenty-third of February",
+                  "in February",
+                  "from 1st to 23rd February",
+                  "at February"
+                ],
+                "answer": "on the twenty-third of February",
+                "explain": "On the calendar, Sports Day is circled on 23rd February. For a specific date we use 'on', and 23rd is read 'twenty-third'.",
+                "distractorType": "near-miss",
+                "bloom": "understand",
+                "zpd": 2,
+                "kpId": "kp-school-events"
+              },
+              {
+                "id": "eng-L2-C1",
+                "q": "According to the Skill Practice model text, why do we celebrate Teachers' Day?",
+                "options": [
+                  "Because students want to thank their teachers.",
+                  "Because students want to play games.",
+                  "Because students want to win books.",
+                  "Because students want to have races."
+                ],
+                "answer": "Because students want to thank their teachers.",
+                "explain": "The model text says 'We have this event because we want to thank our teachers.'",
+                "distractorType": "conceptual",
+                "bloom": "analyze",
+                "zpd": 3,
+                "kpId": "kp-school-events"
+              },
+              {
+                "id": "eng-L2-C2",
+                "q": "Which event is a day for parents to visit the school?",
+                "options": [
+                  "Parents' Day",
+                  "Sports Day",
+                  "Exam Week",
+                  "Book Week"
+                ],
+                "answer": "Parents' Day",
+                "explain": "Parents' Day is the event when parents come to visit the school.",
+                "distractorType": "surface",
+                "bloom": "analyze",
+                "zpd": 3,
+                "kpId": "kp-school-events"
+              }
+            ]
+          }
+        ]
+      },
+      "items": {
+        "A": [
+          {
+            "id": "eng-L2-A1",
+            "q": "Look at the calendar. National Day is 1st October. How do you say it?",
+            "options": [
+              "It's on the first of October.",
+              "It's in the first of October.",
+              "It's from the first of October.",
+              "It's at the first of October."
+            ],
+            "answer": "It's on the first of October.",
+            "explain": "We use 'on' for a specific date, e.g. 'on the first of October'. We use 'in' only for a month.",
+            "distractorType": "conceptual",
+            "bloom": "remember",
+            "zpd": 1,
+            "kpId": "kp-preposition"
+          },
+          {
+            "id": "eng-L2-A2",
+            "q": "Book Week is from 27th February to 3rd March. Which sentence is correct?",
+            "options": [
+              "It's in 27th February to 3rd March.",
+              "It's from 27th February to 3rd March.",
+              "It's on 27th February to 3rd March.",
+              "It's at 27th February."
+            ],
+            "answer": "It's from 27th February to 3rd March.",
+            "explain": "To talk about a period from one date to another, we use 'from ... to ...'.",
+            "distractorType": "conceptual",
+            "bloom": "remember",
+            "zpd": 1,
+            "kpId": "kp-preposition"
+          },
+          {
+            "id": "eng-L2-A3",
+            "q": "What's the date? The picture shows January 1st. How do you answer?",
+            "options": [
+              "It's the first of January.",
+              "It's one of January.",
+              "It's January one.",
+              "It's on first January."
+            ],
+            "answer": "It's the first of January.",
+            "explain": "The standard way to say a date is 'It's the + ordinal + of + month', so 'It's the first of January'.",
+            "distractorType": "surface",
+            "bloom": "remember",
+            "zpd": 1,
+            "kpId": "kp-date"
+          },
+          {
+            "id": "eng-L2-A4",
+            "q": "The school picnic is _____ 13th October.",
+            "options": [
+              "on",
+              "in",
+              "from",
+              "at"
+            ],
+            "answer": "on",
+            "explain": "We use 'on' before a specific date.",
+            "distractorType": "surface",
+            "bloom": "remember",
+            "zpd": 1,
+            "kpId": "kp-preposition"
+          },
+          {
+            "id": "eng-L2-A5",
+            "q": "My birthday is _____ May.",
+            "options": [
+              "in",
+              "on",
+              "from",
+              "at"
+            ],
+            "answer": "in",
+            "explain": "We use 'in' before a month.",
+            "distractorType": "surface",
+            "bloom": "remember",
+            "zpd": 1,
+            "kpId": "kp-preposition"
+          },
+          {
+            "id": "eng-L2-A6",
+            "q": "The holiday is _____ 1st July _____ 7th July.",
+            "options": [
+              "from ... to",
+              "on ... on",
+              "in ... in",
+              "at ... to"
+            ],
+            "answer": "from ... to",
+            "explain": "We use 'from ... to' for a period of time between two dates.",
+            "distractorType": "conceptual",
+            "bloom": "understand",
+            "zpd": 1,
+            "kpId": "kp-preposition"
+          },
+          {
+            "id": "eng-L2-A7",
+            "q": "「九月」的英語是？",
+            "options": [
+              "September",
+              "October",
+              "November",
+              "December"
+            ],
+            "answer": "September",
+            "explain": "九月 = September。",
+            "hint": "月份前用 in。",
+            "distractorType": "surface",
+            "bloom": "remember",
+            "zpd": 1,
+            "kpId": "kp-months"
+          },
+          {
+            "id": "eng-L2-A8",
+            "q": "Which month comes after March?",
+            "options": [
+              "April",
+              "May",
+              "February",
+              "June"
+            ],
+            "answer": "April",
+            "explain": "三月之後是四月（April）。",
+            "hint": "月份順序：Mar to Apr。",
+            "distractorType": "surface",
+            "bloom": "remember",
+            "zpd": 1,
+            "kpId": "kp-months"
+          },
+          {
+            "q": "Which month comes before May?",
+            "options": [
+              "April",
+              "March",
+              "June",
+              "February"
+            ],
+            "answer": "April",
+            "bloom": "Remember",
+            "zpd": "A",
+            "id": "eng-L2-A9",
+            "kpId": "kp-eng-school-calendar"
+          },
+          {
+            "q": "Which month comes after August?",
+            "options": [
+              "September",
+              "July",
+              "October",
+              "November"
+            ],
+            "answer": "September",
+            "bloom": "Remember",
+            "zpd": "A",
+            "id": "eng-L2-A10",
+            "kpId": "kp-eng-school-calendar"
+          },
+          {
+            "q": "Which school event is for running races?",
+            "options": [
+              "Sports Day",
+              "Book Week",
+              "Open Day",
+              "Parents' Day"
+            ],
+            "answer": "Sports Day",
+            "bloom": "Remember",
+            "zpd": "A",
+            "id": "eng-L2-A11",
+            "kpId": "kp-eng-school-calendar"
+          },
+          {
+            "q": "Which event is for showing our work to guests?",
+            "options": [
+              "Open Day",
+              "Sports Day",
+              "Test Week",
+              "Parents' Day"
+            ],
+            "answer": "Open Day",
+            "bloom": "Remember",
+            "zpd": "A",
+            "id": "eng-L2-A12",
+            "kpId": "kp-eng-school-calendar"
+          },
+          {
+            "q": "At which event do we eat picnic food with friends?",
+            "options": [
+              "the school picnic",
+              "English Camp",
+              "Sports Day",
+              "the Christmas party"
+            ],
+            "answer": "the school picnic",
+            "bloom": "Remember",
+            "zpd": "A",
+            "id": "eng-L2-A13",
+            "kpId": "kp-eng-school-calendar"
+          },
+          {
+            "q": "Which event do we have to thank our teachers?",
+            "options": [
+              "Teachers' Day",
+              "Parents' Day",
+              "Sports Day",
+              "Open Day"
+            ],
+            "answer": "Teachers' Day",
+            "bloom": "Remember",
+            "zpd": "A",
+            "id": "eng-L2-A14",
+            "kpId": "kp-eng-school-calendar"
+          },
+          {
+            "q": "What is the ordinal word for 20?",
+            "options": [
+              "twentieth",
+              "twenty",
+              "twentyth",
+              "twentyeth"
+            ],
+            "answer": "twentieth",
+            "bloom": "Remember",
+            "zpd": "A",
+            "id": "eng-L2-A15",
+            "kpId": "kp-eng-school-calendar"
+          },
+          {
+            "q": "What is the ordinal word for 21?",
+            "options": [
+              "twenty-first",
+              "twenty-one",
+              "twenty-oneth",
+              "twentieth-first"
+            ],
+            "answer": "twenty-first",
+            "bloom": "Remember",
+            "zpd": "A",
+            "id": "eng-L2-A16",
+            "kpId": "kp-eng-school-calendar"
+          }
+        ],
+        "B": [
+          {
+            "id": "eng-L2-B1",
+            "q": "According to Emma's webpage, when is Book Week?",
+            "options": [
+              "on 27th February",
+              "from 27th February to 3rd March",
+              "in March",
+              "on 3rd March"
+            ],
+            "answer": "from 27th February to 3rd March",
+            "explain": "Emma says 'This year it is from 27th February to 3rd March.', so it lasts for a period.",
+            "distractorType": "near-miss",
+            "bloom": "understand",
+            "zpd": 2,
+            "kpId": "kp-school-events"
+          },
+          {
+            "id": "eng-L2-B2",
+            "q": "Look at the yearly calendar on page 21. When is Sports Day?",
+            "options": [
+              "on the twenty-third of February",
+              "in February",
+              "from 1st to 23rd February",
+              "at February"
+            ],
+            "answer": "on the twenty-third of February",
+            "explain": "On the calendar, Sports Day is circled on 23rd February. For a specific date we use 'on', and 23rd is read 'twenty-third'.",
+            "distractorType": "near-miss",
+            "bloom": "understand",
+            "zpd": 2,
+            "kpId": "kp-school-events"
+          },
+          {
+            "id": "eng-L2-B3",
+            "q": "Open Day is _____ 15th September.",
+            "options": [
+              "on",
+              "in",
+              "from",
+              "at"
+            ],
+            "answer": "on",
+            "explain": "A specific date uses 'on'.",
+            "distractorType": "surface",
+            "bloom": "apply",
+            "zpd": 2,
+            "kpId": "kp-preposition"
+          },
+          {
+            "id": "eng-L2-B4",
+            "q": "Test Week is _____ 10th November _____ 14th November.",
+            "options": [
+              "from ... to",
+              "on ... to",
+              "in ... to",
+              "at ... at"
+            ],
+            "answer": "from ... to",
+            "explain": "A period of days uses 'from ... to'.",
+            "distractorType": "conceptual",
+            "bloom": "apply",
+            "zpd": 2,
+            "kpId": "kp-preposition"
+          },
+          {
+            "q": "According to Emma, what do pupils dress up as during Book Week?",
+            "options": [
+              "their favourite book characters",
+              "their teachers",
+              "sports players",
+              "animals"
+            ],
+            "answer": "their favourite book characters",
+            "bloom": "Understand",
+            "zpd": "B",
+            "id": "eng-L2-B5",
+            "kpId": "kp-eng-school-calendar"
+          },
+          {
+            "q": "What can pupils win at Book Week?",
+            "options": [
+              "books",
+              "toys",
+              "food",
+              "medals"
+            ],
+            "answer": "books",
+            "bloom": "Understand",
+            "zpd": "B",
+            "id": "eng-L2-B6",
+            "kpId": "kp-eng-school-calendar"
+          },
+          {
+            "q": "When is Sports Day this year?",
+            "options": [
+              "on 10th June",
+              "on 23rd February",
+              "on 27th February",
+              "on 30th June"
+            ],
+            "answer": "on 10th June",
+            "bloom": "Understand",
+            "zpd": "B",
+            "id": "eng-L2-B7",
+            "kpId": "kp-eng-school-calendar"
+          },
+          {
+            "q": "Who takes part in Sports Day races?",
+            "options": [
+              "pupils, teachers and parents",
+              "pupils only",
+              "teachers only",
+              "parents only"
+            ],
+            "answer": "pupils, teachers and parents",
+            "bloom": "Understand",
+            "zpd": "B",
+            "id": "eng-L2-B8",
+            "kpId": "kp-eng-school-calendar"
+          },
+          {
+            "q": "Which funny race does Ivan mention?",
+            "options": [
+              "the three-legged race",
+              "the egg-and-spoon race",
+              "the sack race",
+              "the relay race"
+            ],
+            "answer": "the three-legged race",
+            "bloom": "Understand",
+            "zpd": "B",
+            "id": "eng-L2-B9",
+            "kpId": "kp-eng-school-calendar"
+          },
+          {
+            "q": "Look at the Sunshine Primary School poster. When is the school picnic?",
+            "options": [
+              "on the thirteenth of October",
+              "on the thirtieth of November",
+              "on the first of October",
+              "on the tenth of June"
+            ],
+            "answer": "on the thirteenth of October",
+            "bloom": "Understand",
+            "zpd": "B",
+            "id": "eng-L2-B10",
+            "kpId": "kp-eng-school-calendar"
+          },
+          {
+            "q": "What can we do at the Christmas party?",
+            "options": [
+              "eat party food and exchange presents",
+              "run in races and cheer",
+              "play English games and watch cartoons",
+              "show our work to guests"
+            ],
+            "answer": "eat party food and exchange presents",
+            "bloom": "Understand",
+            "zpd": "B",
+            "id": "eng-L2-B11",
+            "kpId": "kp-eng-school-calendar"
+          },
+          {
+            "q": "What do we do at English Camp?",
+            "options": [
+              "play English games and watch English cartoons",
+              "eat picnic food with friends",
+              "run in races and win prizes",
+              "sing songs for our teachers"
+            ],
+            "answer": "play English games and watch English cartoons",
+            "bloom": "Understand",
+            "zpd": "B",
+            "id": "eng-L2-B12",
+            "kpId": "kp-eng-school-calendar"
+          }
+        ],
+        "C": [
+          {
+            "id": "eng-L2-C1",
+            "q": "According to the Skill Practice model text, why do we celebrate Teachers' Day?",
+            "options": [
+              "Because students want to thank their teachers.",
+              "Because students want to play games.",
+              "Because students want to win books.",
+              "Because students want to have races."
+            ],
+            "answer": "Because students want to thank their teachers.",
+            "explain": "The model text says 'We have this event because we want to thank our teachers.'",
+            "distractorType": "conceptual",
+            "bloom": "analyze",
+            "zpd": 3,
+            "kpId": "kp-school-events"
+          },
+          {
+            "id": "eng-L2-C2",
+            "q": "Which event is a day for parents to visit the school?",
+            "options": [
+              "Parents' Day",
+              "Sports Day",
+              "Exam Week",
+              "Book Week"
+            ],
+            "answer": "Parents' Day",
+            "explain": "Parents' Day is the event when parents come to visit the school.",
+            "distractorType": "surface",
+            "bloom": "analyze",
+            "zpd": 3,
+            "kpId": "kp-school-events"
+          },
+          {
+            "id": "eng-L2-C3",
+            "q": "What is the ordinal word for the number 3?",
+            "options": [
+              "third",
+              "three",
+              "threeth",
+              "thirds"
+            ],
+            "answer": "third",
+            "explain": "The number 3 is written '3rd' and said 'third'.",
+            "distractorType": "surface",
+            "bloom": "remember",
+            "zpd": 3,
+            "kpId": "kp-ordinal"
+          },
+          {
+            "q": "Why does Ivan like Sports Day?",
+            "options": [
+              "Because everyone can relax and have fun after Exam Week.",
+              "Because he can win lots of books.",
+              "Because it is before the exams.",
+              "Because pupils dress up as book characters."
+            ],
+            "answer": "Because everyone can relax and have fun after Exam Week.",
+            "bloom": "Analyze",
+            "zpd": "C",
+            "id": "eng-L2-C4",
+            "kpId": "kp-eng-school-calendar"
+          },
+          {
+            "q": "What do pupils do on Teachers' Day according to the model text?",
+            "options": [
+              "They put cards on the noticeboard, sing songs and perform plays.",
+              "They run in races and play games.",
+              "They exchange presents and eat party food.",
+              "They watch English cartoons."
+            ],
+            "answer": "They put cards on the noticeboard, sing songs and perform plays.",
+            "bloom": "Analyze",
+            "zpd": "C",
+            "id": "eng-L2-C5",
+            "kpId": "kp-eng-school-calendar"
+          },
+          {
+            "q": "Which of the following is TRUE about Book Week?",
+            "options": [
+              "Pupils dress up as book characters and can win books.",
+              "Pupils run races with their parents.",
+              "Pupils eat fish balls and candy floss.",
+              "Pupils watch English cartoons."
+            ],
+            "answer": "Pupils dress up as book characters and can win books.",
+            "bloom": "Analyze",
+            "zpd": "C",
+            "id": "eng-L2-C6",
+            "kpId": "kp-eng-school-calendar"
+          },
+          {
+            "q": "When is Teachers' Day this year in the model text?",
+            "options": [
+              "on 30th June",
+              "on 10th June",
+              "on 1st October",
+              "on 12th July"
+            ],
+            "answer": "on 30th June",
+            "bloom": "Understand",
+            "zpd": "C",
+            "id": "eng-L2-C7",
+            "kpId": "kp-eng-school-calendar"
+          }
         ]
       },
       "trial": {
         "A": [
           {
-            "q": "『红色』用英语怎么说？",
+            "q": "Look at the calendar. National Day is 1st October. How do you say it?",
             "options": [
-              "blue",
-              "green",
-              "yellow",
-              "red"
+              "It's on the first of October.",
+              "It's in the first of October.",
+              "It's from the first of October.",
+              "It's at the first of October."
             ],
-            "answer": "red",
-            "explain": "red = 红色。"
+            "answer": "It's on the first of October.",
+            "explain": "We use 'on' for a specific date, e.g. 'on the first of October'. We use 'in' only for a month."
           },
           {
-            "q": "— What colour is the sky? — It's ____.",
+            "q": "Book Week is from 27th February to 3rd March. Which sentence is correct?",
             "options": [
-              "red",
-              "black",
-              "blue",
-              "yellow"
+              "It's in 27th February to 3rd March.",
+              "It's from 27th February to 3rd March.",
+              "It's on 27th February to 3rd March.",
+              "It's at 27th February."
             ],
-            "answer": "blue",
-            "explain": "天空是蓝色的 blue。"
+            "answer": "It's from 27th February to 3rd March.",
+            "explain": "To talk about a period from one date to another, we use 'from ... to ...'."
           },
           {
-            "q": "『黄色』的英语是？",
+            "q": "What's the date? The picture shows January 1st. How do you answer?",
             "options": [
-              "brown",
-              "white",
-              "orange",
-              "yellow"
+              "It's the first of January.",
+              "It's one of January.",
+              "It's January one.",
+              "It's on first January."
             ],
-            "answer": "yellow",
-            "explain": "yellow = 黄色。"
+            "answer": "It's the first of January.",
+            "explain": "The standard way to say a date is 'It's the + ordinal + of + month', so 'It's the first of January'."
+          },
+          {
+            "q": "The school picnic is _____ 13th October.",
+            "options": [
+              "on",
+              "in",
+              "from",
+              "at"
+            ],
+            "answer": "on",
+            "explain": "We use 'on' before a specific date."
+          },
+          {
+            "q": "My birthday is _____ May.",
+            "options": [
+              "in",
+              "on",
+              "from",
+              "at"
+            ],
+            "answer": "in",
+            "explain": "We use 'in' before a month."
+          },
+          {
+            "q": "The holiday is _____ 1st July _____ 7th July.",
+            "options": [
+              "from ... to",
+              "on ... on",
+              "in ... in",
+              "at ... to"
+            ],
+            "answer": "from ... to",
+            "explain": "We use 'from ... to' for a period of time between two dates."
           }
         ],
         "B": [
           {
-            "q": "— What colour is the tree? — It's ____.",
+            "q": "According to Emma's webpage, when is Book Week?",
             "options": [
-              "blue",
-              "green",
-              "red",
-              "pink"
+              "on 27th February",
+              "from 27th February to 3rd March",
+              "in March",
+              "on 3rd March"
             ],
-            "answer": "green",
-            "explain": "树是绿色的 green。"
+            "answer": "from 27th February to 3rd March",
+            "explain": "Emma says 'This year it is from 27th February to 3rd March.', so it lasts for a period."
           },
           {
-            "q": "『黑色』的英语是？",
+            "q": "Look at the yearly calendar on page 21. When is Sports Day?",
             "options": [
-              "orange",
-              "black",
-              "brown",
-              "white"
+              "on the twenty-third of February",
+              "in February",
+              "from 1st to 23rd February",
+              "at February"
             ],
-            "answer": "black",
-            "explain": "black = 黑色。"
+            "answer": "on the twenty-third of February",
+            "explain": "On the calendar, Sports Day is circled on 23rd February. For a specific date we use 'on', and 23rd is read 'twenty-third'."
+          },
+          {
+            "q": "Open Day is _____ 15th September.",
+            "options": [
+              "on",
+              "in",
+              "from",
+              "at"
+            ],
+            "answer": "on",
+            "explain": "A specific date uses 'on'."
+          },
+          {
+            "q": "Test Week is _____ 10th November _____ 14th November.",
+            "options": [
+              "from ... to",
+              "on ... to",
+              "in ... to",
+              "at ... at"
+            ],
+            "answer": "from ... to",
+            "explain": "A period of days uses 'from ... to'."
           }
         ],
         "C": [
           {
-            "q": "红色和黄色混在一起得到哪种颜色？",
+            "q": "According to the Skill Practice model text, why do we celebrate Teachers' Day?",
             "options": [
-              "orange",
-              "brown",
-              "green",
-              "purple"
+              "Because students want to thank their teachers.",
+              "Because students want to play games.",
+              "Because students want to win books.",
+              "Because students want to have races."
             ],
-            "answer": "orange",
-            "explain": "红+黄=橙(orange)。"
+            "answer": "Because students want to thank their teachers.",
+            "explain": "The model text says 'We have this event because we want to thank our teachers.'"
+          },
+          {
+            "q": "Which event is a day for parents to visit the school?",
+            "options": [
+              "Parents' Day",
+              "Sports Day",
+              "Exam Week",
+              "Book Week"
+            ],
+            "answer": "Parents' Day",
+            "explain": "Parents' Day is the event when parents come to visit the school."
+          },
+          {
+            "q": "What is the ordinal word for the number 3?",
+            "options": [
+              "third",
+              "three",
+              "threeth",
+              "thirds"
+            ],
+            "answer": "third",
+            "explain": "The number 3 is written '3rd' and said 'third'."
           }
         ]
       },
       "guardian": {
-        "type": "oral",
-        "prompt": "🐲 守护兽挑战：请用今天学的「Colours around us」知识，举一个生活中的例子讲给家人听，并说说你的思路。",
+        "type": "far-transfer",
+        "prompt": "Write about your favourite school event. Use at least 4 of the 5W1H questions (What, Where, When, Who, Why, How). Use the simple present tense, correct prepositions (in / on / from ... to), and linking words (and, because, too). Write at least 50 words.",
         "rubric": [
-          "能说出与「red, blue, yellow, green」相关的内容",
-          "能结合例子说明（如用到「What colour is it? — It's ...」）",
-          "表达清楚、有逻辑，例子合理"
+          "Answered at least 4 of What/Where/When/Who/Why/How",
+          "Used on / in / from...to correctly at least once each",
+          "Used and or because to link sentences",
+          "At least 50 words with correct spelling and grammar"
+        ],
+        "bloom": "create",
+        "submission": {
+          "type": "audio-upload",
+          "required": true,
+          "maxSeconds": 120
+        },
+        "answerModel": "示例：My favourite school event is Sports Day. It is on the 14th of November. We go to the playground and play games. I like running and jumping because they are fun. My friends come too. We are happy."
+      },
+      "remediation": {
+        "attributionTypes": [
+          "介詞混淆",
+          "序數詞錯誤",
+          "月份大小寫",
+          "活動詞彙混淆",
+          "閲讀定位失敗",
+          "粗心"
+        ],
+        "variantSeed": {
+          "kpId": "kp-eng-school-calendar",
+          "surfaceVariants": 3
+        },
+        "templates": [
+          {
+            "attribution": "介詞混淆",
+            "pattern": "把 on/in/from...to 用反，如 in the first of October",
+            "remedy": "用口訣『日 on、月 in、段 from...to』配合日曆圖練習。",
+            "variant": "v-eng-L2-A1-1"
+          },
+          {
+            "attribution": "序數詞錯誤",
+            "pattern": "日期裏用基數詞，如 1st 説成 one",
+            "remedy": "列出 1st–31st 序數詞表，跟讀並配對日期。",
+            "variant": "v-eng-L2-A3-1"
+          },
+          {
+            "attribution": "月份大小寫",
+            "pattern": "月份開頭沒大寫，如 in september",
+            "remedy": "提醒月份是專有名詞，首字母必大寫。",
+            "variant": "v-eng-L2-A5-1"
+          },
+          {
+            "attribution": "活動詞彙混淆",
+            "pattern": "把 Sports Day 和 Parents' Day 搞混",
+            "remedy": "用學校年曆圖把活動與日期連線。",
+            "variant": "v-eng-L2-B2-1"
+          },
+          {
+            "attribution": "閲讀定位失敗",
+            "pattern": "讀題後憑記憶選，不回網頁/日曆找依據",
+            "remedy": "教學生圈出活動名與日期，再回原文定位。",
+            "variant": "v-eng-L2-B1-1"
+          },
+          {
+            "attribution": "粗心",
+            "pattern": "看錯 on/in 或漏看 from...to",
+            "remedy": "做題前先把介詞圈出來，培養標記習慣。",
+            "variant": "v-eng-L2-A6-1"
+          }
         ]
       },
       "reward": {
         "coins": 35,
-        "title": "色彩小画家"
+        "title": "校園日曆小管家"
+      },
+      "review": {
+        "status": "pending",
+        "reviewer": "",
+        "ts": 0
+      },
+      "meta": {
+        "version": 2,
+        "checksum": "",
+        "source": "hk-p3-english-unit2",
+        "audioStandard": "en-GB (RP)"
       },
       "story": {
-        "intro": "前方飘来淡淡的光，第2关「Colours around us」的大门缓缓打开，深吸一口气……",
-        "guardian_pre": "守护兽🌊『海妖·词海之灵』咧嘴一笑：「想过去？先过了「Colours around us」这一关！」",
-        "guardian_post": "🌊『海妖·词海之灵』哈哈大笑：「这一关你赢啦，宝藏拿去吧！」"
+        "intro": "你沿着海流繼續前進，第2關「My school calendar」的鐘聲在遠處迴盪。把日曆的秘密帶上吧！",
+        "guardian_pre": "🌊『海妖·詞海之靈』指着一本發光的校歷：「哼，第2關「My school calendar」的時間魔法，你懂嗎？報上日期，放你過去！」",
+        "guardian_post": "『海妖·詞海之靈』合上校歷，化作一串浪花：「不錯嘛，時間的鑰匙歸你了！」"
       }
     },
     {
@@ -662,7 +2393,7 @@
       "reviewed": true,
       "knowledge": {
         "emoji": "🐾",
-        "fragment": "我们用『It's a cat.』介绍动物。cat 猫、dog 狗、bird 鸟、tiger 老虎、panda 熊猫、elephant 大象。喜欢动物说『I like pandas.』",
+        "fragment": "我們用『It's a cat.』介紹動物。cat 貓、dog 狗、bird 鳥、tiger 老虎、panda 熊貓、elephant 大象。喜歡動物説『I like pandas.』",
         "metaphor": "",
         "points": [
           "cat, dog, bird, tiger, panda",
@@ -673,7 +2404,7 @@
       "trial": {
         "A": [
           {
-            "q": "『猫』用英语怎么说？",
+            "q": "『貓』用英語怎麼説？",
             "options": [
               "pig",
               "dog",
@@ -681,10 +2412,10 @@
               "duck"
             ],
             "answer": "cat",
-            "explain": "cat = 猫。"
+            "explain": "cat = 貓。"
           },
           {
-            "q": "『老虎』的英语是？",
+            "q": "『老虎』的英語是？",
             "options": [
               "tiger",
               "bear",
@@ -695,7 +2426,7 @@
             "explain": "tiger = 老虎。"
           },
           {
-            "q": "『大象』的英语是？",
+            "q": "『大象』的英語是？",
             "options": [
               "monkey",
               "elephant",
@@ -716,10 +2447,10 @@
               "Yes, I am."
             ],
             "answer": "Yes, I do.",
-            "explain": "用 Do you like...? 提问，用 Yes/No, I do/don't. 回答。"
+            "explain": "用 Do you like...? 提問，用 Yes/No, I do/don't. 回答。"
           },
           {
-            "q": "『熊猫』的英语是？",
+            "q": "『熊貓』的英語是？",
             "options": [
               "dog",
               "panda",
@@ -727,12 +2458,12 @@
               "cat"
             ],
             "answer": "panda",
-            "explain": "panda = 熊猫。"
+            "explain": "panda = 熊貓。"
           }
         ],
         "C": [
           {
-            "q": "哪种动物体型最大、长着长鼻子？",
+            "q": "哪種動物體型最大、長着長鼻子？",
             "options": [
               "monkey",
               "bird",
@@ -740,27 +2471,27 @@
               "tiger"
             ],
             "answer": "elephant",
-            "explain": "大象 elephant 有长鼻子。"
+            "explain": "大象 elephant 有長鼻子。"
           }
         ]
       },
       "guardian": {
         "type": "oral",
-        "prompt": "🐲 守护兽挑战：请用今天学的「Lovely animals」知识，举一个生活中的例子讲给家人听，并说说你的思路。",
+        "prompt": "🐲 守護獸挑戰：請用今天學的「Lovely animals」知識，舉一個生活中的例子講給家人聽，並説説你的思路。",
         "rubric": [
-          "能说出与「cat, dog, bird, tiger, panda」相关的内容",
-          "能结合例子说明（如用到「I like ... / It's a ...」）",
-          "表达清楚、有逻辑，例子合理"
+          "能説出與「cat, dog, bird, tiger, panda」相關的內容",
+          "能結合例子説明（如用到「I like ... / It's a ...」）",
+          "表達清楚、有邏輯，例子合理"
         ]
       },
       "reward": {
         "coins": 40,
-        "title": "动物朋友"
+        "title": "動物朋友"
       },
       "story": {
-        "intro": "一阵微风拂过，第3关「Lovely animals」的挑战正在等你。准备好了吗，小勇士？",
-        "guardian_pre": "一股咸咸的浪花词语的气息袭来，『海妖·词海之灵』低吼：「让我看看你的真本事——Lovely animals！」",
-        "guardian_post": "守护兽心服口服：「Lovely animals 的奥秘你已掌握，继续向前吧！」"
+        "intro": "一陣微風拂過，第3關「Lovely animals」的挑戰正在等你。準備好了嗎，小勇士？",
+        "guardian_pre": "一股鹹鹹的浪花詞語的氣息襲來，『海妖·詞海之靈』低吼：「讓我看看你的真本事——Lovely animals！」",
+        "guardian_post": "守護獸心服口服：「Lovely animals 的奧秘你已掌握，繼續向前吧！」"
       }
     },
     {
@@ -769,7 +2500,7 @@
       "reviewed": true,
       "knowledge": {
         "emoji": "🍎",
-        "fragment": "食物单词：apple 苹果、banana 香蕉、orange 橙子、egg 蛋、milk 牛奶、bread 面包。请客说『Have some bread.』，接受说『Thank you.』",
+        "fragment": "食物單詞：apple 蘋果、banana 香蕉、orange 橙子、egg 蛋、milk 牛奶、bread 麪包。請客説『Have some bread.』，接受説『Thank you.』",
         "metaphor": "",
         "points": [
           "apple, banana, orange, egg",
@@ -780,7 +2511,7 @@
       "trial": {
         "A": [
           {
-            "q": "『苹果』用英语怎么说？",
+            "q": "『蘋果』用英語怎麼説？",
             "options": [
               "pear",
               "banana",
@@ -788,10 +2519,10 @@
               "orange"
             ],
             "answer": "apple",
-            "explain": "apple = 苹果。"
+            "explain": "apple = 蘋果。"
           },
           {
-            "q": "『牛奶』的英语是？",
+            "q": "『牛奶』的英語是？",
             "options": [
               "water",
               "tea",
@@ -810,7 +2541,7 @@
               "bread"
             ],
             "answer": "bread",
-            "explain": "饿了吃点面包 bread。"
+            "explain": "餓了吃點麪包 bread。"
           }
         ],
         "B": [
@@ -823,10 +2554,10 @@
               "Thank you."
             ],
             "answer": "Thank you.",
-            "explain": "别人请你吃东西，接受说 Thank you."
+            "explain": "別人請你吃東西，接受説 Thank you."
           },
           {
-            "q": "『香蕉』的英语是？",
+            "q": "『香蕉』的英語是？",
             "options": [
               "egg",
               "orange",
@@ -839,7 +2570,7 @@
         ],
         "C": [
           {
-            "q": "下面哪一种是水果（fruit）？",
+            "q": "下面哪一種是水果（fruit）？",
             "options": [
               "orange",
               "egg",
@@ -853,11 +2584,11 @@
       },
       "guardian": {
         "type": "oral",
-        "prompt": "🐲 守护兽挑战：请用今天学的「Yummy food」知识，举一个生活中的例子讲给家人听，并说说你的思路。",
+        "prompt": "🐲 守護獸挑戰：請用今天學的「Yummy food」知識，舉一個生活中的例子講給家人聽，並説説你的思路。",
         "rubric": [
-          "能说出与「apple, banana, orange, egg」相关的内容",
-          "能结合例子说明（如用到「Have some ... / Thank you.」）",
-          "表达清楚、有逻辑，例子合理"
+          "能説出與「apple, banana, orange, egg」相關的內容",
+          "能結合例子説明（如用到「Have some ... / Thank you.」）",
+          "表達清楚、有邏輯，例子合理"
         ]
       },
       "reward": {
@@ -865,9 +2596,9 @@
         "title": "美食家"
       },
       "story": {
-        "intro": "你沿着小径继续前进，第4关「Yummy food」就在前方。把刚才学到的本领用上吧！",
-        "guardian_pre": "🌊『海妖·词海之灵』挡住了去路：「哼，第4关「Yummy food」的奥秘，你真的懂了吗？放马过来！」",
-        "guardian_post": "『海妖·词海之灵』化作点点星光：「不错嘛，「Yummy food」的力量归你了！」"
+        "intro": "你沿着小徑繼續前進，第4關「Yummy food」就在前方。把剛才學到的本領用上吧！",
+        "guardian_pre": "🌊『海妖·詞海之靈』擋住了去路：「哼，第4關「Yummy food」的奧秘，你真的懂了嗎？放馬過來！」",
+        "guardian_post": "『海妖·詞海之靈』化作點點星光：「不錯嘛，「Yummy food」的力量歸你了！」"
       }
     },
     {
@@ -876,18 +2607,18 @@
       "reviewed": true,
       "knowledge": {
         "emoji": "🔢",
-        "fragment": "数字 one(1) two(2) three(3) four(4) five(5) six(6) seven(7) eight(8) nine(9) ten(10)。问数量用『How many...?』，用数字回答。",
+        "fragment": "數字 one(1) two(2) three(3) four(4) five(5) six(6) seven(7) eight(8) nine(9) ten(10)。問數量用『How many...?』，用數字回答。",
         "metaphor": "",
         "points": [
           "one~ten",
           "How many ...?",
-          "数字与数量回答"
+          "數字與數量回答"
         ]
       },
       "trial": {
         "A": [
           {
-            "q": "『七』用英语怎么说？",
+            "q": "『七』用英語怎麼説？",
             "options": [
               "seven",
               "eight",
@@ -898,7 +2629,7 @@
             "explain": "seven = 7。"
           },
           {
-            "q": "『十』的英语是？",
+            "q": "『十』的英語是？",
             "options": [
               "nine",
               "two",
@@ -917,12 +2648,12 @@
               "Red."
             ],
             "answer": "Three.",
-            "explain": "How many 问数量，用数字 Three. 回答。"
+            "explain": "How many 問數量，用數字 Three. 回答。"
           }
         ],
         "B": [
           {
-            "q": "『五』的英语是？",
+            "q": "『五』的英語是？",
             "options": [
               "nine",
               "six",
@@ -933,7 +2664,7 @@
             "explain": "five = 5。"
           },
           {
-            "q": "— How many pencils?（图中有 8 支）— ____",
+            "q": "— How many pencils?（圖中有 8 支）— ____",
             "options": [
               "Eight.",
               "Six.",
@@ -946,7 +2677,7 @@
         ],
         "C": [
           {
-            "q": "『三』加『四』等于几？用英语说。",
+            "q": "『三』加『四』等於幾？用英語説。",
             "options": [
               "six",
               "eight",
@@ -960,21 +2691,21 @@
       },
       "guardian": {
         "type": "oral",
-        "prompt": "🐲 守护兽挑战：请用今天学的「Numbers 1-10」知识，举一个生活中的例子讲给家人听，并说说你的思路。",
+        "prompt": "🐲 守護獸挑戰：請用今天學的「Numbers 1-10」知識，舉一個生活中的例子講給家人聽，並説説你的思路。",
         "rubric": [
-          "能说出与「one~ten」相关的内容",
-          "能结合例子说明（如用到「数字与数量回答」）",
-          "表达清楚、有逻辑，例子合理"
+          "能説出與「one~ten」相關的內容",
+          "能結合例子説明（如用到「數字與數量回答」）",
+          "表達清楚、有邏輯，例子合理"
         ]
       },
       "reward": {
         "coins": 50,
-        "title": "数字宝宝"
+        "title": "數字寶寶"
       },
       "story": {
-        "intro": "前方飘来淡淡的光，第5关「Numbers 1-10」的大门缓缓打开，深吸一口气……",
-        "guardian_pre": "守护兽🌊『海妖·词海之灵』咧嘴一笑：「想过去？先过了「Numbers 1-10」这一关！」",
-        "guardian_post": "🌊『海妖·词海之灵』哈哈大笑：「这一关你赢啦，宝藏拿去吧！」"
+        "intro": "前方飄來淡淡的光，第5關「Numbers 1-10」的大門緩緩打開，深吸一口氣……",
+        "guardian_pre": "守護獸🌊『海妖·詞海之靈』咧嘴一笑：「想過去？先過了「Numbers 1-10」這一關！」",
+        "guardian_post": "🌊『海妖·詞海之靈』哈哈大笑：「這一關你贏啦，寶藏拿去吧！」"
       }
     },
     {
@@ -983,7 +2714,7 @@
       "reviewed": true,
       "knowledge": {
         "emoji": "👋",
-        "fragment": "见面说 Hello! 或 Hi! 介绍自己用『I'm Tom.』，问名字『What's your name?』回答『My name is Lily.』。早上好 Good morning，下午好 Good afternoon。",
+        "fragment": "見面説 Hello! 或 Hi! 介紹自己用『I'm Tom.』，問名字『What's your name?』回答『My name is Lily.』。早上好 Good morning，下午好 Good afternoon。",
         "metaphor": "",
         "points": [
           "Hello / Hi",
@@ -994,7 +2725,7 @@
       "trial": {
         "A": [
           {
-            "q": "『你好！』用英语怎么说？",
+            "q": "『你好！』用英語怎麼説？",
             "options": [
               "Sorry.",
               "Hello!",
@@ -1005,7 +2736,7 @@
             "explain": "Hello! = 你好！"
           },
           {
-            "q": "介绍自己『我是汤姆』，应该说？",
+            "q": "介紹自己『我是湯姆』，應該説？",
             "options": [
               "Tom I am.",
               "You are Tom.",
@@ -1013,10 +2744,10 @@
               "I am Tom?"
             ],
             "answer": "I'm Tom.",
-            "explain": "I'm = I am，介绍自己用 I'm Tom."
+            "explain": "I'm = I am，介紹自己用 I'm Tom."
           },
           {
-            "q": "问别人名字，怎么说？",
+            "q": "問別人名字，怎麼説？",
             "options": [
               "Who are you?",
               "Your name what?",
@@ -1024,7 +2755,7 @@
               "What's your name?"
             ],
             "answer": "What's your name?",
-            "explain": "What's your name? = 你叫什么名字？"
+            "explain": "What's your name? = 你叫什麼名字？"
           }
         ],
         "B": [
@@ -1040,7 +2771,7 @@
             "explain": "回答名字用 My name is ...。"
           },
           {
-            "q": "『早上好』用英语怎么说？",
+            "q": "『早上好』用英語怎麼説？",
             "options": [
               "Good afternoon.",
               "Good night.",
@@ -1053,7 +2784,7 @@
         ],
         "C": [
           {
-            "q": "下午见到老师，应该说？",
+            "q": "下午見到老師，應該説？",
             "options": [
               "Good morning.",
               "Good night.",
@@ -1067,21 +2798,21 @@
       },
       "guardian": {
         "type": "oral",
-        "prompt": "🐲 守护兽挑战：请用今天学的「Hello, friends!」知识，举一个生活中的例子讲给家人听，并说说你的思路。",
+        "prompt": "🐲 守護獸挑戰：請用今天學的「Hello, friends!」知識，舉一個生活中的例子講給家人聽，並説説你的思路。",
         "rubric": [
-          "能说出与「Hello / Hi」相关的内容",
-          "能结合例子说明（如用到「Good morning / afternoon」）",
-          "表达清楚、有逻辑，例子合理"
+          "能説出與「Hello / Hi」相關的內容",
+          "能結合例子説明（如用到「Good morning / afternoon」）",
+          "表達清楚、有邏輯，例子合理"
         ]
       },
       "reward": {
         "coins": 55,
-        "title": "问候之星"
+        "title": "問候之星"
       },
       "story": {
-        "intro": "一阵微风拂过，第6关「Hello, friends!」的挑战正在等你。准备好了吗，小勇士？",
-        "guardian_pre": "一股咸咸的浪花词语的气息袭来，『海妖·词海之灵』低吼：「让我看看你的真本事——Hello, friends!！」",
-        "guardian_post": "守护兽心服口服：「Hello, friends! 的奥秘你已掌握，继续向前吧！」"
+        "intro": "一陣微風拂過，第6關「Hello, friends!」的挑戰正在等你。準備好了嗎，小勇士？",
+        "guardian_pre": "一股鹹鹹的浪花詞語的氣息襲來，『海妖·詞海之靈』低吼：「讓我看看你的真本事——Hello, friends!！」",
+        "guardian_post": "守護獸心服口服：「Hello, friends! 的奧秘你已掌握，繼續向前吧！」"
       }
     },
     {
@@ -1090,7 +2821,7 @@
       "reviewed": true,
       "knowledge": {
         "emoji": "🧍",
-        "fragment": "身体部位：head 头、eye 眼睛、ear 耳朵、nose 鼻子、mouth 嘴、hand 手、foot 脚。介绍身体『This is my head.』，指令『Touch your nose.』",
+        "fragment": "身體部位：head 頭、eye 眼睛、ear 耳朵、nose 鼻子、mouth 嘴、hand 手、foot 腳。介紹身體『This is my head.』，指令『Touch your nose.』",
         "metaphor": "",
         "points": [
           "head, eye, ear, nose, mouth",
@@ -1101,7 +2832,7 @@
       "trial": {
         "A": [
           {
-            "q": "『眼睛』用英语怎么说？",
+            "q": "『眼睛』用英語怎麼説？",
             "options": [
               "eye",
               "nose",
@@ -1112,7 +2843,7 @@
             "explain": "eye = 眼睛。"
           },
           {
-            "q": "『手』的英语是？",
+            "q": "『手』的英語是？",
             "options": [
               "arm",
               "foot",
@@ -1147,7 +2878,7 @@
             "explain": "ear = 耳朵。"
           },
           {
-            "q": "『脚』的英语是？",
+            "q": "『腳』的英語是？",
             "options": [
               "hand",
               "foot",
@@ -1155,12 +2886,12 @@
               "nose"
             ],
             "answer": "foot",
-            "explain": "foot = 脚。"
+            "explain": "foot = 腳。"
           }
         ],
         "C": [
           {
-            "q": "『嘴巴』用英语怎么说？",
+            "q": "『嘴巴』用英語怎麼説？",
             "options": [
               "eye",
               "nose",
@@ -1174,21 +2905,21 @@
       },
       "guardian": {
         "type": "oral",
-        "prompt": "🐲 守护兽挑战：请用今天学的「My body」知识，举一个生活中的例子讲给家人听，并说说你的思路。",
+        "prompt": "🐲 守護獸挑戰：請用今天學的「My body」知識，舉一個生活中的例子講給家人聽，並説説你的思路。",
         "rubric": [
-          "能说出与「head, eye, ear, nose, mouth」相关的内容",
-          "能结合例子说明（如用到「This is my ... / Touch your ...」）",
-          "表达清楚、有逻辑，例子合理"
+          "能説出與「head, eye, ear, nose, mouth」相關的內容",
+          "能結合例子説明（如用到「This is my ... / Touch your ...」）",
+          "表達清楚、有邏輯，例子合理"
         ]
       },
       "reward": {
         "coins": 60,
-        "title": "身体认知家"
+        "title": "身體認知家"
       },
       "story": {
-        "intro": "你沿着小径继续前进，第7关「My body」就在前方。把刚才学到的本领用上吧！",
-        "guardian_pre": "🌊『海妖·词海之灵』挡住了去路：「哼，第7关「My body」的奥秘，你真的懂了吗？放马过来！」",
-        "guardian_post": "『海妖·词海之灵』化作点点星光：「不错嘛，「My body」的力量归你了！」"
+        "intro": "你沿着小徑繼續前進，第7關「My body」就在前方。把剛才學到的本領用上吧！",
+        "guardian_pre": "🌊『海妖·詞海之靈』擋住了去路：「哼，第7關「My body」的奧秘，你真的懂了嗎？放馬過來！」",
+        "guardian_post": "『海妖·詞海之靈』化作點點星光：「不錯嘛，「My body」的力量歸你了！」"
       }
     },
     {
@@ -1197,7 +2928,7 @@
       "reviewed": true,
       "knowledge": {
         "emoji": "🧸",
-        "fragment": "学习用品与玩具：book 书、pen 钢笔、pencil 铅笔、ruler 尺子、ball 球、kite 风筝、car 小汽车、boat 小船。介绍『I have a book.』，问远处『What's that?』",
+        "fragment": "學習用品與玩具：book 書、pen 鋼筆、pencil 鉛筆、ruler 尺子、ball 球、kite 風箏、car 小汽車、boat 小船。介紹『I have a book.』，問遠處『What's that?』",
         "metaphor": "",
         "points": [
           "book, pen, pencil, ruler",
@@ -1208,7 +2939,7 @@
       "trial": {
         "A": [
           {
-            "q": "『书』用英语怎么说？",
+            "q": "『書』用英語怎麼説？",
             "options": [
               "book",
               "pen",
@@ -1216,10 +2947,10 @@
               "bag"
             ],
             "answer": "book",
-            "explain": "book = 书。"
+            "explain": "book = 書。"
           },
           {
-            "q": "『铅笔』的英语是？",
+            "q": "『鉛筆』的英語是？",
             "options": [
               "ruler",
               "pencil",
@@ -1227,10 +2958,10 @@
               "eraser"
             ],
             "answer": "pencil",
-            "explain": "pencil = 铅笔。"
+            "explain": "pencil = 鉛筆。"
           },
           {
-            "q": "— What's that? — It's a ____.（远处一个风筝）",
+            "q": "— What's that? — It's a ____.（遠處一個風箏）",
             "options": [
               "kite",
               "ball",
@@ -1238,7 +2969,7 @@
               "car"
             ],
             "answer": "kite",
-            "explain": "kite = 风筝。"
+            "explain": "kite = 風箏。"
           }
         ],
         "B": [
@@ -1254,7 +2985,7 @@
             "explain": "ruler = 尺子。"
           },
           {
-            "q": "『小汽车』的英语是？",
+            "q": "『小汽車』的英語是？",
             "options": [
               "bus",
               "car",
@@ -1262,12 +2993,12 @@
               "boat"
             ],
             "answer": "car",
-            "explain": "car = 小汽车。"
+            "explain": "car = 小汽車。"
           }
         ],
         "C": [
           {
-            "q": "哪种是可以在水里漂的玩具？",
+            "q": "哪種是可以在水裏漂的玩具？",
             "options": [
               "car",
               "pen",
@@ -1275,17 +3006,17 @@
               "kite"
             ],
             "answer": "boat",
-            "explain": "boat = 小船，能在水里漂。"
+            "explain": "boat = 小船，能在水裏漂。"
           }
         ]
       },
       "guardian": {
         "type": "oral",
-        "prompt": "🐲 守护兽挑战：请用今天学的「Toys & school things」知识，举一个生活中的例子讲给家人听，并说说你的思路。",
+        "prompt": "🐲 守護獸挑戰：請用今天學的「Toys & school things」知識，舉一個生活中的例子講給家人聽，並説説你的思路。",
         "rubric": [
-          "能说出与「book, pen, pencil, ruler」相关的内容",
-          "能结合例子说明（如用到「I have a ... / What's that?」）",
-          "表达清楚、有逻辑，例子合理"
+          "能説出與「book, pen, pencil, ruler」相關的內容",
+          "能結合例子説明（如用到「I have a ... / What's that?」）",
+          "表達清楚、有邏輯，例子合理"
         ]
       },
       "reward": {
@@ -1293,9 +3024,9 @@
         "title": "玩具收藏家"
       },
       "story": {
-        "intro": "前方飘来淡淡的光，第8关「Toys & school things」的大门缓缓打开，深吸一口气……",
-        "guardian_pre": "守护兽🌊『海妖·词海之灵』咧嘴一笑：「想过去？先过了「Toys & school things」这一关！」",
-        "guardian_post": "🌊『海妖·词海之灵』哈哈大笑：「这一关你赢啦，宝藏拿去吧！」"
+        "intro": "前方飄來淡淡的光，第8關「Toys & school things」的大門緩緩打開，深吸一口氣……",
+        "guardian_pre": "守護獸🌊『海妖·詞海之靈』咧嘴一笑：「想過去？先過了「Toys & school things」這一關！」",
+        "guardian_post": "🌊『海妖·詞海之靈』哈哈大笑：「這一關你贏啦，寶藏拿去吧！」"
       }
     },
     {
@@ -1304,7 +3035,7 @@
       "reviewed": true,
       "knowledge": {
         "emoji": "👨‍👩‍👧",
-        "fragment": "家庭成员：father 爸爸、mother 妈妈、grandfather 爷爷、grandmother 奶奶、brother 哥哥/弟弟、sister 姐姐/妹妹。介绍『This is my father.』",
+        "fragment": "家庭成員：father 爸爸、mother 媽媽、grandfather 爺爺、grandmother 奶奶、brother 哥哥/弟弟、sister 姐姐/妹妹。介紹『This is my father.』",
         "metaphor": "",
         "points": [
           "father, mother",
@@ -1315,7 +3046,7 @@
       "trial": {
         "A": [
           {
-            "q": "『爸爸』用英语怎么说？",
+            "q": "『爸爸』用英語怎麼説？",
             "options": [
               "mother",
               "sister",
@@ -1326,7 +3057,7 @@
             "explain": "father = 爸爸。"
           },
           {
-            "q": "『奶奶』的英语是？",
+            "q": "『奶奶』的英語是？",
             "options": [
               "grandmother",
               "sister",
@@ -1337,7 +3068,7 @@
             "explain": "grandmother = 奶奶/外婆。"
           },
           {
-            "q": "— This is my ____.（介绍弟弟）",
+            "q": "— This is my ____.（介紹弟弟）",
             "options": [
               "mother",
               "father",
@@ -1350,7 +3081,7 @@
         ],
         "B": [
           {
-            "q": "『姐姐/妹妹』用英语怎么说？",
+            "q": "『姐姐/妹妹』用英語怎麼説？",
             "options": [
               "grandmother",
               "sister",
@@ -1361,7 +3092,7 @@
             "explain": "sister = 姐妹。"
           },
           {
-            "q": "『爷爷』的英语是？",
+            "q": "『爺爺』的英語是？",
             "options": [
               "grandmother",
               "grandfather",
@@ -1369,12 +3100,12 @@
               "father"
             ],
             "answer": "grandfather",
-            "explain": "grandfather = 爷爷/外公。"
+            "explain": "grandfather = 爺爺/外公。"
           }
         ],
         "C": [
           {
-            "q": "『家庭』用英语怎么说？",
+            "q": "『家庭』用英語怎麼説？",
             "options": [
               "family",
               "friend",
@@ -1388,21 +3119,21 @@
       },
       "guardian": {
         "type": "oral",
-        "prompt": "🐲 守护兽挑战：请用今天学的「My family」知识，举一个生活中的例子讲给家人听，并说说你的思路。",
+        "prompt": "🐲 守護獸挑戰：請用今天學的「My family」知識，舉一個生活中的例子講給家人聽，並説説你的思路。",
         "rubric": [
-          "能说出与「father, mother」相关的内容",
-          "能结合例子说明（如用到「brother, sister」）",
-          "表达清楚、有逻辑，例子合理"
+          "能説出與「father, mother」相關的內容",
+          "能結合例子説明（如用到「brother, sister」）",
+          "表達清楚、有邏輯，例子合理"
         ]
       },
       "reward": {
         "coins": 70,
-        "title": "家庭小帮手"
+        "title": "家庭小幫手"
       },
       "story": {
-        "intro": "一阵微风拂过，第9关「My family」的挑战正在等你。准备好了吗，小勇士？",
-        "guardian_pre": "一股咸咸的浪花词语的气息袭来，『海妖·词海之灵』低吼：「让我看看你的真本事——My family！」",
-        "guardian_post": "守护兽心服口服：「My family 的奥秘你已掌握，继续向前吧！」"
+        "intro": "一陣微風拂過，第9關「My family」的挑戰正在等你。準備好了嗎，小勇士？",
+        "guardian_pre": "一股鹹鹹的浪花詞語的氣息襲來，『海妖·詞海之靈』低吼：「讓我看看你的真本事——My family！」",
+        "guardian_post": "守護獸心服口服：「My family 的奧秘你已掌握，繼續向前吧！」"
       }
     },
     {
@@ -1411,7 +3142,7 @@
       "reviewed": true,
       "knowledge": {
         "emoji": "👕",
-        "fragment": "衣物：shirt 衬衫、T-shirt T 恤、skirt 短裙、dress 连衣裙、shoes 鞋、hat 帽子。表达喜好『I like my red shirt.』，指令『Put on your shoes.』",
+        "fragment": "衣物：shirt 襯衫、T-shirt T 恤、skirt 短裙、dress 連衣裙、shoes 鞋、hat 帽子。表達喜好『I like my red shirt.』，指令『Put on your shoes.』",
         "metaphor": "",
         "points": [
           "shirt, T-shirt, skirt",
@@ -1422,7 +3153,7 @@
       "trial": {
         "A": [
           {
-            "q": "『衬衫』用英语怎么说？",
+            "q": "『襯衫』用英語怎麼説？",
             "options": [
               "hat",
               "shoes",
@@ -1430,10 +3161,10 @@
               "skirt"
             ],
             "answer": "shirt",
-            "explain": "shirt = 衬衫。"
+            "explain": "shirt = 襯衫。"
           },
           {
-            "q": "『连衣裙』的英语是？",
+            "q": "『連衣裙』的英語是？",
             "options": [
               "skirt",
               "dress",
@@ -1441,7 +3172,7 @@
               "shirt"
             ],
             "answer": "dress",
-            "explain": "dress = 连衣裙。"
+            "explain": "dress = 連衣裙。"
           },
           {
             "q": "— Put on your ____.（穿上鞋）",
@@ -1457,7 +3188,7 @@
         ],
         "B": [
           {
-            "q": "『T恤』用英语怎么说？",
+            "q": "『T恤』用英語怎麼説？",
             "options": [
               "shirt",
               "dress",
@@ -1468,7 +3199,7 @@
             "explain": "T-shirt = T 恤。"
           },
           {
-            "q": "『帽子』的英语是？",
+            "q": "『帽子』的英語是？",
             "options": [
               "shirt",
               "skirt",
@@ -1481,7 +3212,7 @@
         ],
         "C": [
           {
-            "q": "『短裙』用英语怎么说？",
+            "q": "『短裙』用英語怎麼説？",
             "options": [
               "dress",
               "skirt",
@@ -1495,21 +3226,21 @@
       },
       "guardian": {
         "type": "oral",
-        "prompt": "🐲 守护兽挑战：请用今天学的「My clothes」知识，举一个生活中的例子讲给家人听，并说说你的思路。",
+        "prompt": "🐲 守護獸挑戰：請用今天學的「My clothes」知識，舉一個生活中的例子講給家人聽，並説説你的思路。",
         "rubric": [
-          "能说出与「shirt, T-shirt, skirt」相关的内容",
-          "能结合例子说明（如用到「I like my ... / Put on your ...」）",
-          "表达清楚、有逻辑，例子合理"
+          "能説出與「shirt, T-shirt, skirt」相關的內容",
+          "能結合例子説明（如用到「I like my ... / Put on your ...」）",
+          "表達清楚、有邏輯，例子合理"
         ]
       },
       "reward": {
         "coins": 75,
-        "title": "穿衣搭配师"
+        "title": "穿衣搭配師"
       },
       "story": {
-        "intro": "你沿着小径继续前进，第10关「My clothes」就在前方。把刚才学到的本领用上吧！",
-        "guardian_pre": "🌊『海妖·词海之灵』挡住了去路：「哼，第10关「My clothes」的奥秘，你真的懂了吗？放马过来！」",
-        "guardian_post": "『海妖·词海之灵』化作点点星光：「不错嘛，「My clothes」的力量归你了！」"
+        "intro": "你沿着小徑繼續前進，第10關「My clothes」就在前方。把剛才學到的本領用上吧！",
+        "guardian_pre": "🌊『海妖·詞海之靈』擋住了去路：「哼，第10關「My clothes」的奧秘，你真的懂了嗎？放馬過來！」",
+        "guardian_post": "『海妖·詞海之靈』化作點點星光：「不錯嘛，「My clothes」的力量歸你了！」"
       }
     },
     {
@@ -1518,7 +3249,7 @@
       "reviewed": true,
       "knowledge": {
         "emoji": "🤸",
-        "fragment": "动作词：run 跑、jump 跳、walk 走、swim 游泳、fly 飞、sing 唱、dance 跳舞。说能力『I can swim.』，问『What can you do?』",
+        "fragment": "動作詞：run 跑、jump 跳、walk 走、swim 游泳、fly 飛、sing 唱、dance 跳舞。説能力『I can swim.』，問『What can you do?』",
         "metaphor": "",
         "points": [
           "run, jump, walk, swim",
@@ -1529,7 +3260,7 @@
       "trial": {
         "A": [
           {
-            "q": "『跑』用英语怎么说？",
+            "q": "『跑』用英語怎麼説？",
             "options": [
               "jump",
               "swim",
@@ -1540,7 +3271,7 @@
             "explain": "run = 跑。"
           },
           {
-            "q": "『游泳』的英语是？",
+            "q": "『游泳』的英語是？",
             "options": [
               "dance",
               "sing",
@@ -1551,7 +3282,7 @@
             "explain": "swim = 游泳。"
           },
           {
-            "q": "— What can you do? — I can ____.（我会唱歌）",
+            "q": "— What can you do? — I can ____.（我會唱歌）",
             "options": [
               "dance",
               "jump",
@@ -1564,7 +3295,7 @@
         ],
         "B": [
           {
-            "q": "『跳』的英语是？",
+            "q": "『跳』的英語是？",
             "options": [
               "fly",
               "run",
@@ -1575,7 +3306,7 @@
             "explain": "jump = 跳。"
           },
           {
-            "q": "『飞』用英语怎么说？",
+            "q": "『飛』用英語怎麼説？",
             "options": [
               "swim",
               "run",
@@ -1583,12 +3314,12 @@
               "fly"
             ],
             "answer": "fly",
-            "explain": "fly = 飞。"
+            "explain": "fly = 飛。"
           }
         ],
         "C": [
           {
-            "q": "小鸟会做的动作是？",
+            "q": "小鳥會做的動作是？",
             "options": [
               "fly",
               "walk",
@@ -1596,27 +3327,27 @@
               "swim"
             ],
             "answer": "fly",
-            "explain": "小鸟会 fly 飞。"
+            "explain": "小鳥會 fly 飛。"
           }
         ]
       },
       "guardian": {
         "type": "oral",
-        "prompt": "🐲 守护兽挑战：请用今天学的「I can do it!」知识，举一个生活中的例子讲给家人听，并说说你的思路。",
+        "prompt": "🐲 守護獸挑戰：請用今天學的「I can do it!」知識，舉一個生活中的例子講給家人聽，並説説你的思路。",
         "rubric": [
-          "能说出与「run, jump, walk, swim」相关的内容",
-          "能结合例子说明（如用到「I can ... / What can you do?」）",
-          "表达清楚、有逻辑，例子合理"
+          "能説出與「run, jump, walk, swim」相關的內容",
+          "能結合例子説明（如用到「I can ... / What can you do?」）",
+          "表達清楚、有邏輯，例子合理"
         ]
       },
       "reward": {
         "coins": 80,
-        "title": "动作小将"
+        "title": "動作小將"
       },
       "story": {
-        "intro": "前方飘来淡淡的光，第11关「I can do it!」的大门缓缓打开，深吸一口气……",
-        "guardian_pre": "守护兽🌊『海妖·词海之灵』咧嘴一笑：「想过去？先过了「I can do it!」这一关！」",
-        "guardian_post": "🌊『海妖·词海之灵』哈哈大笑：「这一关你赢啦，宝藏拿去吧！」"
+        "intro": "前方飄來淡淡的光，第11關「I can do it!」的大門緩緩打開，深吸一口氣……",
+        "guardian_pre": "守護獸🌊『海妖·詞海之靈』咧嘴一笑：「想過去？先過了「I can do it!」這一關！」",
+        "guardian_post": "🌊『海妖·詞海之靈』哈哈大笑：「這一關你贏啦，寶藏拿去吧！」"
       }
     },
     {
@@ -1625,12 +3356,12 @@
       "reviewed": true,
       "knowledge": {
         "emoji": "🌟",
-        "fragment": "复习时间！把学过的问候、颜色、动物、数字、身体、家庭串起来做个小综合，看看自己掌握得怎么样。",
+        "fragment": "複習時間！把學過的問候、顏色、動物、數字、身體、家庭串起來做個小綜合，看看自己掌握得怎麼樣。",
         "metaphor": "",
         "points": [
-          "综合：问候、颜色、动物、数字",
-          "身体、家庭",
-          "句子综合运用"
+          "綜合：問候、顏色、動物、數字",
+          "身體、家庭",
+          "句子綜合運用"
         ]
       },
       "trial": {
@@ -1644,10 +3375,10 @@
               "Goodbye!"
             ],
             "answer": "Good morning!",
-            "explain": "别人说早上好，也回早上好。"
+            "explain": "別人説早上好，也回早上好。"
           },
           {
-            "q": "『狗』用英语怎么说？",
+            "q": "『狗』用英語怎麼説？",
             "options": [
               "cat",
               "dog",
@@ -1658,7 +3389,7 @@
             "explain": "dog = 狗。"
           },
           {
-            "q": "— How many dogs?（图中有 6 只）— ____",
+            "q": "— How many dogs?（圖中有 6 只）— ____",
             "options": [
               "Ten.",
               "Seven.",
@@ -1679,10 +3410,10 @@
               "red"
             ],
             "answer": "black and white",
-            "explain": "熊猫是黑白色的。"
+            "explain": "熊貓是黑白色的。"
           },
           {
-            "q": "— This is my ____.（介绍妈妈）",
+            "q": "— This is my ____.（介紹媽媽）",
             "options": [
               "sister",
               "father",
@@ -1690,12 +3421,12 @@
               "mother"
             ],
             "answer": "mother",
-            "explain": "mother = 妈妈。"
+            "explain": "mother = 媽媽。"
           }
         ],
         "C": [
           {
-            "q": "综合：『我有三只猫』用英语怎么说？",
+            "q": "綜合：『我有三隻貓』用英語怎麼説？",
             "options": [
               "Cats three I have.",
               "Three cats I have.",
@@ -1709,23 +3440,23 @@
       },
       "guardian": {
         "type": "oral",
-        "prompt": "🐲 守护兽挑战：请用今天学的「Daily life review」知识，举一个生活中的例子讲给家人听，并说说你的思路。",
+        "prompt": "🐲 守護獸挑戰：請用今天學的「Daily life review」知識，舉一個生活中的例子講給家人聽，並説説你的思路。",
         "rubric": [
-          "能说出与「综合：问候、颜色、动物、数字」相关的内容",
-          "能结合例子说明（如用到「句子综合运用」）",
-          "表达清楚、有逻辑，例子合理"
+          "能説出與「綜合：問候、顏色、動物、數字」相關的內容",
+          "能結合例子説明（如用到「句子綜合運用」）",
+          "表達清楚、有邏輯，例子合理"
         ]
       },
       "reward": {
         "coins": 85,
-        "title": "综合小能手"
+        "title": "綜合小能手"
       },
       "story": {
-        "intro": "一阵微风拂过，第12关「Daily life review」的挑战正在等你。准备好了吗，小勇士？",
-        "guardian_pre": "一股咸咸的浪花词语的气息袭来，『海妖·词海之灵』低吼：「让我看看你的真本事——Daily life review！」",
-        "guardian_post": "守护兽心服口服：「Daily life review 的奥秘你已掌握，继续向前吧！」"
+        "intro": "一陣微風拂過，第12關「Daily life review」的挑戰正在等你。準備好了嗎，小勇士？",
+        "guardian_pre": "一股鹹鹹的浪花詞語的氣息襲來，『海妖·詞海之靈』低吼：「讓我看看你的真本事——Daily life review！」",
+        "guardian_post": "守護獸心服口服：「Daily life review 的奧秘你已掌握，繼續向前吧！」"
       }
     }
   ],
-  "opening": "🌊 一阵海风带着咸咸的味道，你潜入了闪闪发亮的【英文海洋】。海底的『海妖·词海之灵』守着会说话的珍珠，想拿到它，得先学会用英语和它交流哦！"
+  "opening": "🌊 一陣海風帶着鹹鹹的味道，你潛入了閃閃發亮的【英文海洋】。海底的『海妖·詞海之靈』守着會説話的珍珠，想拿到它，得先學會用英語和它交流哦！"
 }

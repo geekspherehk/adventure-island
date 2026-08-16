@@ -51,3 +51,20 @@ app/static/store/events/
 deploy/hostinger-public_html/store/*.json
 deploy/hostinger-public_html/store/users/
 deploy/hostinger-public_html/store/events/
+
+# 依赖（本地中间产物，无 package.json，禁止入库）
+node_modules/
+
+# 本地部署工具链（含 PHP 运行时二进制与凭据，禁止入库；仅保留于本地磁盘）
+.tools/
+
+# 内容管线临时转图产物目录（_ 前缀或 *_pages）
+content_pipeline/pdfs/_*/
+content_pipeline/pdfs/*_pages/
+
+# 内容管线临时校对图与评审产物
+content_pipeline/proof_card_*.png
+content_pipeline/review_english.html
+
+# 一次性上传日志（本地临时）
+deploy_upload.log

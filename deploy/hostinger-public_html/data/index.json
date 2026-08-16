@@ -70,7 +70,7 @@
             "file": "english.json",
             "levels": [
                 {"level": 1, "title": "Fun at school", "reviewed": true, "locked": false},
-                {"level": 2, "title": "Colours around us", "reviewed": true, "locked": true},
+                {"level": 2, "title": "Colours around us", "reviewed": true, "locked": false},
                 {"level": 3, "title": "Lovely animals", "reviewed": true, "locked": true},
                 {"level": 4, "title": "Yummy food", "reviewed": true, "locked": true},
                 {"level": 5, "title": "Numbers 1-10", "reviewed": true, "locked": true},

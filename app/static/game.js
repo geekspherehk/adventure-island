@@ -17,7 +17,7 @@
     if (!sessionStore || !current || !current.subject) return;
     const map = sessionStore.get() || {};
     map[sessionKey(current.subject, current.level)] = {
-      step: current.step, trialTier: current.trialTier,
+      step: current.step, maxStep: current.maxStep || 0, trialTier: current.trialTier,
       trialCorrect: current.trialCorrect, trialTotal: current.trialTotal,
       trialShown: current.trialShown, trialDone: current.trialDone,
       savedAt: Date.now()
@@ -148,12 +148,44 @@
   // index.json 王国 subject 与数据文件/守护兽 key 的兼容映射（math/common 为旧别名）
   const SUBJECT_ALIAS = { math: "math_volcano", common: "common_sense", english: "english", chinese: "chinese" };
   // 資源版本號：每次更新數據或靜態檔時遞增，強制瀏覽器刷新快取
-  const ASSET_VERSION = "20260812-review-gate";
+  const ASSET_VERSION = "20260816-guardianpraise";
   function gkey(subject) { return SUBJECT_ALIAS[subject] || subject; }
   const ENCOURAGE = [
     "别灰心，看解析就懂啦～", "错一次没关系，怪兽已经被记下了！",
     "聪明的小脑瓜，下题一定行！", "复习一下，下次轻松拿下！",
   ];
+  // 试炼之地答对时的语音表扬词（预生成粤语儿童音，取代撒花）
+  const PRAISE = [
+    { t: "叻叻！過關喇！", f: "audio/praise_yue_1.mp3" },
+    { t: "你好叻呀，繼續衝！", f: "audio/praise_yue_2.mp3" },
+    { t: "嘩，你係遊戲小高手！", f: "audio/praise_yue_3.mp3" },
+    { t: "完美！呢一關俾你拿下啦！", f: "audio/praise_yue_4.mp3" },
+    { t: "犀利呀，再下一城！", f: "audio/praise_yue_5.mp3" },
+    { t: "好嘢！你係冒險小英雄！", f: "audio/praise_yue_6.mp3" },
+    { t: "勁喎，升級啦！", f: "audio/praise_yue_7.mp3" },
+    { t: "棒棒嘅，越玩越叻！", f: "audio/praise_yue_8.mp3" },
+  ];
+  // 播放预生成表扬语音；若音频缺失则退回浏览器朗读，避免静音
+  function playPraise() {
+    const p = PRAISE[(Math.random() * PRAISE.length) | 0];
+    try {
+      const a = new Audio(p.f + "?v=" + ASSET_VERSION);
+      a.volume = 1;
+      const done = a.play();
+      if (done && done.catch) done.catch(() => speak(p.t));
+    } catch (e) { speak(p.t); }
+  }
+
+  // D3 图标字典：语义 → emoji 单一来源（权威见《图标字典.md》，禁止渲染处硬编码 emoji）
+  const ICONS = {
+    island: "🏝️", play: "▶", done: "✅", lock: "🔒", unreviewed: "🚧",
+    star: "⭐", master: "🌟", coin: "🪙", level: "🎚️", title: "🏅",
+    pro: "🔓", cloud: "☁️", cloudSync: "🔄", card: "🎴", pet: "🐾",
+    cave: "🕳️", rank: "🏆", home: "🏠", report: "👨‍👩‍👧", guide: "❓",
+    win: "🎉", right: "✅", wrong: "❌", hint: "💡",
+    download: "📥", copy: "📋", heart: "❤️",
+  };
+  function icon(name) { return ICONS[name] || "•"; }
 
   async function fetchState() {
     try {
@@ -353,15 +385,6 @@
   function isMastered(subject, level) {
     return ((save.stars[subject] || {})[level] || 0) >= MASTERY_STARS;
   }
-  function maxUnlocked(subject) {
-    // 已掌握关卡的最大编号 + 1；没有任何掌握关时第一关开放
-    let maxM = 0;
-    const starsMap = save.stars[subject] || {};
-    Object.keys(starsMap).forEach((lv) => {
-      if (starsMap[lv] >= MASTERY_STARS) maxM = Math.max(maxM, parseInt(lv, 10));
-    });
-    return maxM + 1;
-  }
   // A2 解锁图：基于知识点依赖(prereq)判定解锁，而非仅线性序号
   function prereqOf(subject, level) {
     const kd = apiData.kingdoms.find((x) => x.subject === subject);
@@ -378,7 +401,7 @@
     const lv = kd && (kd.levels || []).find((l) => l.level === level);
     if (!lv || lv.locked || lv.reviewed === false) return false;
     const pr = prereqOf(subject, level);
-    if (!pr.length) return level <= 1 || isMastered(subject, level - 1); // 无显式依赖则回退线性上一关
+    if (!pr.length) return level <= 2 || isMastered(subject, level - 1); // 无显式依赖则回退线性：开发预览放开前两关，生产可改回 <=1
     return pr.every((p) => isMastered(p.subject, p.level)); // 所有前置知识点均达到掌握
   }
   function isAllCleared() {
@@ -434,25 +457,25 @@
         const isUnreviewed = lv.reviewed === false;
         const isLocked = !!lv.locked || isUnreviewed;
         const isDone = cleared.includes(i);
-        const isOpen = !isLocked && i <= unlockedTo;
+        const isOpen = isUnlocked(kd.subject, i);
         let cls = "lv-tile", icon = "", label = "", stars = "";
         if (isLocked) {
           cls += " locked";
-          icon = isUnreviewed ? "🚧" : "🔒";
+          icon = isUnreviewed ? ICONS.unreviewed : ICONS.lock;
           label = isUnreviewed ? "待审·暂未开放" : "即将开放";
         }
         else if (isDone) {
           const st = (save.stars[kd.subject] || {})[i] || 0;
           stars = st ? "★".repeat(st) : "";
           if (st >= MASTERY_STARS) {
-            cls += " done"; icon = "✅"; label = lv.title;
+            cls += " done"; icon = ICONS.done; label = lv.title;
           } else {
-            cls += " done weak"; icon = "✅"; label = lv.title + " · 待巩固";
+            cls += " done weak"; icon = ICONS.done; label = lv.title + " · 待巩固";
           }
         }
-        else if (isOpen) { cls += " open"; icon = "▶"; label = lv.title; if (!isDone && !curMarked) { cls += " cur"; curMarked = true; } }
+        else if (isOpen) { cls += " open"; icon = ICONS.play; label = lv.title; if (!isDone && !curMarked) { cls += " cur"; curMarked = true; } }
         else {
-          cls += " plock"; icon = "🔒";
+          cls += " plock"; icon = ICONS.lock;
           const missing = prereqOf(kd.subject, i).filter((p) => !isMastered(p.subject, p.level));
           label = missing.length ? "需先掌握：" + missing.map((p) => titleOf(p.subject, p.level)).join("、") : "需先掌握上一关 ⭐⭐";
         }
@@ -468,9 +491,10 @@
           '</button>';
       });
       grid += '</div>';
+      const kEmoji = kd.emoji || (GUARDIANS[gkey(kd.subject)] || {}).emoji || "🏰";
       card.innerHTML =
         '<div class="k-head">' +
-        '<div class="k-emoji">' + kd.emoji + '</div>' +
+        '<div class="k-emoji">' + kEmoji + '</div>' +
         '<div class="k-info">' +
         '<div class="k-name">' + escapeHtml(kd.kingdom) + '</div>' +
         '<div class="k-desc">' + escapeHtml(kd.desc || "") + '</div>' +
@@ -496,7 +520,7 @@
     const lvMeta = k && (k.levels || []).find((l) => l.level === level);
     if (lvMeta && lvMeta.locked) { toast("该关卡暂未开放，敬请期待 🔒"); return; }
     if (lvMeta && lvMeta.reviewed === false) { toast("该关卡待审核，暂未开放 🚧"); return; }
-    current = { subject, level, data: null, gen: null, step: 0, trialTier: 0, trialCorrect: 0, trialTotal: 0, opening: "" };
+    current = { subject, level, data: null, gen: null, step: 0, maxStep: 0, trialTier: 0, trialCorrect: 0, trialTotal: 0, opening: "" };
     Cloud.track("level_enter", { subject, level });   // B6 埋点
     showScreen("level");
     $("#level-title").textContent = `第${level}关 · 加载中…`;
@@ -523,6 +547,7 @@
       lvObj = kb.levels.find((l) => l.level === level);
       gen = demoVariant(lvObj);
     }
+    if (current.subject !== subject || current.level !== level) return; // 旧请求：快速切换关卡时丢弃，避免覆盖新关卡
     current.data = lvObj;
     current.gen = gen;
     current.opening = (kb && kb.opening) || "";
@@ -533,8 +558,9 @@
       renderStep();
       return;
     }
+    const subjEmoji = meta.emoji || (GUARDIANS[gkey(subject)] || {}).emoji || "📘";
     $("#level-title").textContent =
-      `${meta.emoji} ${meta.kingdom} · 第${level}关：${lvObj.title}`;
+      `${subjEmoji} ${meta.kingdom} · 第${level}关：${lvObj.title}`;
     // 关卡串场剧情（intro）
     const st = (lvObj && lvObj.story) || {};
     let introText = st.intro || `${meta.kingdom} 第${level}关：${lvObj.title}。把学到的本领用上吧！`;
@@ -567,11 +593,33 @@
     const steps = (window.AdventureState && window.AdventureState.PhaseMachine.STEPS || [
       { label: "① 知识碎片" }, { label: "② 试炼之地" }, { label: "③ 守护兽" }, { label: "④ 通关奖励" }
     ]).map((s, i) => [s.label, i]);
-    $("#step-bar").innerHTML = steps.map(([n, i]) =>
-      `<span class="step ${current.step === i ? "active" : current.step > i ? "done" : ""}">${n}</span>`).join("");
+    const bar = $("#step-bar");
+    const maxStep = current.maxStep || 0;
+    // 已解锁（到达过，含当前）的阶段可点回；未到达（更靠后）的阶段灰显禁用
+    // 概念同关卡标签：一旦到达即解锁，返回前面的阶段不会重新锁住后面的阶段
+    bar.innerHTML = steps.map(([n, i]) => {
+      const isActive = current.step === i;
+      const isReached = i <= maxStep;
+      const clickable = !isActive && isReached;
+      const cls = "step " + (isActive ? "active" : isReached ? "done" : "future") + (clickable ? " clickable" : "");
+      return `<span class="${cls}"${clickable ? ` data-step="${i}" role="button" tabindex="0"` : ""}>${n}</span>`;
+    }).join("");
+    // 绑定点击：跳回已解锁的对应阶段（无需重做前置阶段）
+    bar.querySelectorAll(".step[data-step]").forEach((el) => {
+      const go = () => {
+        const target = parseInt(el.getAttribute("data-step"), 10);
+        if (isNaN(target) || target > maxStep) return;
+        playSfx("click");
+        current.step = target;
+        renderStep();
+      };
+      el.addEventListener("click", go);
+      el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+    });
   }
 
   function renderStep() {
+    current.maxStep = Math.max(current.maxStep || 0, current.step); // 记录已到达的最远阶段，作为「解锁」边界
     updateStepBar();
     saveLevelSession();
     const b = $("#level-body");
@@ -581,107 +629,217 @@
     else if (current.step === 3) renderReward(b);
   }
 
-  function renderFragment(b) {
+  // 兩級結構：單元=章，知識卡=站。每站 = 學知識 → 看該卡視頻 → 做該卡練習。
+  // 僅當每張知識卡都自帶 practice 時啟用（見 renderFragment 開頭委派）。
+  // 渲染單張知識卡的視頻：本地 mp4/webm/ogg 用 <video>，外鏈（如 B 站）用 <iframe>
+  function cardVideoHtml(c) {
+    const src = c.video || "";
+    const isFile = /\.(mp4|webm|ogg)($|\?)/i.test(src);
+    if (isFile) {
+      const busted = src + (src.indexOf("?") === -1 ? "?" : "&") + "v=" + ASSET_VERSION;
+      return '<div class="kcard-video"><video class="kcard-video-el" src="' + escapeHtml(busted) + '" controls preload="metadata"></video></div>' +
+        '<div class="kcard-video-note">本視頻由 AI 根據知識點生成，自托管可離線觀看。</div>';
+    }
+    return '<div class="kcard-video"><div class="kcard-iframe-wrap">' +
+      '<iframe class="kcard-iframe" src="' + escapeHtml(src) + '" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>' +
+      '</div></div>' +
+      '<div class="kcard-video-note">視頻來自 B 站，需聯網觀看。</div>';
+  }
+
+  function renderStations(b) {
     const k = current.data.knowledge || {};
-    const cards = k.cards || [];
-    let step = 0; // 已顯示的講解卡片數量
+    const cards = (k.cards || []).filter((c) => c && (c.title || c.body));
+    const total = cards.length;
 
-    // 本關所有知識卡片的去重視頻：統一放在前面，每段只嵌入一次
-    const vids = [];
-    cards.forEach((c) => { if (c.video && !vids.includes(c.video)) vids.push(c.video); });
+    // 線性步驟序列：章導入 → 各站[學知識 → (看視頻) → 逐題練習] → 守護獸
+    // 單元總視頻已取消（與卡片視頻重複），章導入屏直接承擔情境鉤子。
+    // 每一項都單獨一屏顯示，做完才進下一項，不在同一頁面追加。
+    const seq = [];
+    seq.push({ kind: "intro" });
+    cards.forEach((c, ci) => {
+      seq.push({ kind: "knowledge", c, ci });
+      if (c.video) seq.push({ kind: "video", c, ci });
+      (c.practice || []).forEach((q, qi) => seq.push({ kind: "quiz", c, ci, q, qi }));
+    });
+    let idx = 0;
 
-    function videoBlock() {
-      const v = k.videos; // {yue, cmn} 本地 AI 自製視頻（優先）
-      if (v && (v.yue || v.cmn)) {
-        const hasBoth = v.yue && v.cmn;
-        const src = v.yue || v.cmn;
-        let h = `<div class="kvideo-block">` +
-          `<div class="kvideo-head">🎬 AI 講解視頻（自製 · 可切換語言）</div>`;
-        if (hasBoth) {
-          h += `<div class="kvideo-lang">` +
-            `<button class="lang-btn ${v.yue ? "active" : ""}" data-lang="yue">粵語</button>` +
-            `<button class="lang-btn ${v.cmn ? "active" : ""}" data-lang="cmn">普通話</button>` +
-            `</div>`;
-        }
-        h += `<div class="kcard-video"><video class="kcard-video-el" src="${escapeHtml(src)}" controls preload="metadata"></video></div>`;
-        h += `<div class="kcard-video-note">本視頻由 AI 根據知識點生成，自托管可離線觀看。</div>`;
-        h += `</div>`;
-        return h;
-      }
-      // 舊邏輯：卡片內 B 站 iframe 去重
-      if (!vids.length) return "";
-      let h = `<div class="kvideo-block">` +
-        `<div class="kvideo-head">🎬 配套讲解视频（共 ${vids.length} 段，建议先看视频，再学下面的知识点）</div>`;
-      vids.forEach((vv, i) => {
-        h += `<div class="kcard-video">` +
-          `<div class="kcard-video-lab">视频 ${i + 1}</div>` +
-          `<div class="kcard-iframe-wrap">` +
-          `<iframe class="kcard-iframe" src="${escapeHtml(vv)}" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>` +
-          `</div></div>`;
-      });
-      h += `<div class="kcard-video-note">视频来自 B 站，需联网观看；若无法加载，可先看下方文字讲解。</div>`;
-      h += `</div>`;
-      return h;
+    function nextBtn(label, onClick) {
+      const nx = document.createElement("button");
+      nx.className = "btn-next";
+      nx.textContent = label;
+      nx.addEventListener("click", () => { playSfx("click"); onClick(); });
+      return nx;
+    }
+
+    function renderGuardian() {
+      const gi = GUARDIANS[gkey(current.subject)] || { emoji: "🐲", name: "守护兽" };
+      const st = (current.data && current.data.story) || {};
+      const preText = st.guardian_pre || (gi.emoji + "『" + gi.name + "』挡住了去路，用你学到的本领击败它！");
+      renderCutscene(b, { icon: gi.emoji, title: "⚔️ 守护兽降临", text: preText, cta: "应战！⚔️", onCta: () => { current.step = 2; renderStep(); } });
     }
 
     function draw() {
-      const plot = k.plot ? `<p class="fragment-plot">${escapeHtml(k.plot)}</p>` : "";
-      let html = `<div class="fragment-bubble">` +
-        `<div class="fragment-emoji">${escapeHtml(k.emoji || "📖")}</div>` +
-        plot +
-        `<p class="fragment-lead">${escapeHtml(k.fragment || "")}</p>`;
+      if (idx >= seq.length) { renderGuardian(); return; }
+      const st = seq[idx];
 
-      if (cards.length) {
-        // 視頻整體放前面（已去重，只放一次）
-        html += videoBlock();
-        // 知識點卡片放在後面，逐步展開
-        html += `<div class="kcards-intro">📚 下面逐節學習知識點：</div>`;
-        html += `<div class="kcards">`;
-        cards.forEach((c, i) => {
-          if (i < step) {
-            html += `<div class="kcard" style="animation-delay:${(i % 6) * 0.06}s">` +
-              `<div class="kcard-title">${escapeHtml(c.title || ("第 " + (i + 1) + " 節"))}</div>` +
-              `<div class="kcard-body">${escapeHtml(c.body || "")}</div>` +
-              (c.tip ? `<div class="kcard-tip">提示：${escapeHtml(c.tip)}</div>` : "") +
-              (c.example ? `<div class="kcard-example"><div class="kcard-example-lab">例子</div><div class="kcard-example-body">${escapeHtml(c.example)}</div></div>` : "") +
-              `</div>`;
-          }
-        });
-        html += `</div>`;
-        html += `<div class="kprogress"><span>${step}</span> / ${cards.length} 節</div>`;
-        if (step < cards.length) {
-          html += `<button class="btn-next" id="k-next">${step === 0 ? "開始學習 📚" : "下一節 ▶"}</button>`;
-        } else {
-          html += `<button class="btn-next" id="frag-next">進入試煉之地 ⚔️</button>`;
-        }
-      } else {
-        // 舊結構：直接顯示要點
-        html += `<div class="points">${(k.points || []).map((p, i) =>
-          `<span class="point-chip" style="animation-delay:${i * 0.08}s">${escapeHtml(p)}</span>`).join("")}</div>`;
-        html += `<button class="btn-next" id="frag-next">進入試煉之地 ⚔️</button>`;
-      }
-      html += `</div>`;
-      b.innerHTML = html;
-
-      // 語言切換（AI 自製視頻：粵語 / 普通話）
-      if (k.videos && k.videos.yue && k.videos.cmn) {
-        b.querySelectorAll(".lang-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const lang = btn.getAttribute("data-lang");
-            const vid = b.querySelector(".kcard-video-el");
-            if (vid) { vid.src = k.videos[lang]; vid.load(); }
-            b.querySelectorAll(".lang-btn").forEach((x) => x.classList.remove("active"));
-            btn.classList.add("active");
-            playSfx("click");
-          });
-        });
+      // 章導入
+      if (st.kind === "intro") {
+        const plot = k.plot ? '<p class="fragment-plot">' + escapeHtml(k.plot) + "</p>" : "";
+        const html = '<div class="fragment-bubble">' +
+          '<div class="fragment-emoji">' + escapeHtml(k.emoji || "📖") + "</div>" + plot +
+          '<p class="fragment-lead">' + escapeHtml(k.fragment || "") + "</p>" +
+          '<div class="kcards-intro">📚 本關共 ' + total + ' 站，逐屏學知識 → 看視頻 → 做練習：</div>' +
+          "</div>";
+        b.innerHTML = html;
+        b.querySelector(".fragment-bubble").appendChild(
+          nextBtn("開始闖關 🚀", () => { idx++; draw(); })
+        );
+        return;
       }
 
-      if (step < cards.length) {
-        $("#k-next").addEventListener("click", () => { playSfx("click"); step++; draw(); });
-      } else {
-        $("#frag-next").addEventListener("click", () => { playSfx("click"); current.step = 1; renderStep(); });
+      const c = st.c;
+      const ci = st.ci;
+
+      // ① 學知識（單獨一屏）
+      if (st.kind === "knowledge") {
+        const html = '<div class="station">' +
+          '<div class="station-head">📍 第 ' + (ci + 1) + " / " + total + " 站 · " + escapeHtml(c.title || ("第 " + (ci + 1) + " 節")) + "</div>" +
+          '<div class="kcard">' +
+            '<div class="kcard-title">' + escapeHtml(c.title || "") + "</div>" +
+            '<div class="kcard-body">' + escapeHtml(c.body || "") + "</div>" +
+            (c.tip ? '<div class="kcard-tip">提示：' + escapeHtml(c.tip) + "</div>" : "") +
+            (c.example ? '<div class="kcard-example"><div class="kcard-example-lab">例子</div><div class="kcard-example-body">' + escapeHtml(c.example) + "</div></div>" : "") +
+          "</div></div>";
+        b.innerHTML = html;
+        let label;
+        if (c.video) label = "看視頻 ▶";
+        else if (c.practice && c.practice.length) label = "做練習 ▶";
+        else label = (ci + 1 === total) ? "前往守護獸 🐲" : "下一站 ▶";
+        b.querySelector(".station").appendChild(nextBtn(label, () => { idx++; draw(); }));
+        return;
       }
+
+      // ② 看視頻（單獨一屏）
+      if (st.kind === "video") {
+        b.innerHTML = '<div class="station">' +
+          '<div class="station-head">🎬 第 ' + (ci + 1) + " 站 · 看視頻學習</div>" +
+          cardVideoHtml(c) +
+          "</div>";
+        const label = (c.practice && c.practice.length) ? "做練習 ▶" : ((ci + 1 === total) ? "前往守護獸 🐲" : "下一站 ▶");
+        b.querySelector(".station").appendChild(nextBtn(label, () => { idx++; draw(); }));
+        return;
+      }
+
+      // ③ 逐題練習（每題單獨一屏，不追加）
+      const q = st.q;
+      const pq = (c.practice || []);
+      b.innerHTML = '<div class="station">' +
+        '<div class="station-head">🎯 第 ' + (ci + 1) + " 站 · 練習 " + (st.qi + 1) + " / " + pq.length + "</div>" +
+        '<div id="station-quiz"></div></div>';
+      const box = b.querySelector("#station-quiz");
+      const el = renderQuestionCard(q, () => {
+        if (st.qi + 1 >= pq.length) { idx++; draw(); }   // 本站最後一題答完 → 進下一項
+        else { el.appendChild(nextBtn("下一題 ▶", () => { idx++; draw(); })); }
+      }, true);
+      box.appendChild(el);
+    }
+
+    draw();
+  }
+
+  function renderFragment(b) {
+    const k = current.data.knowledge || {};
+    const cards = (k.cards || []).filter((c) => c && (c.title || c.body));
+    // 統一兩級流程：所有科目（含英文）在「知識碎片」只學知識 + 看視頻，
+    // 練習集中到「試煉之地」(step 1)，再由試煉之地前往守護獸(step 2)。
+    // 即使知識卡自帶 practice，也不在知識碎片內出題，避免與試煉之地混淆、並確保試煉之地必經。
+    if (cards.length) { renderLinearKnowledge(b); return; }
+
+    // 無知識卡：舊結構（直接顯示要點）
+    const plot = k.plot ? `<p class="fragment-plot">${escapeHtml(k.plot)}</p>` : "";
+    let html = `<div class="fragment-bubble">` +
+      `<div class="fragment-emoji">${escapeHtml(k.emoji || "📖")}</div>` + plot +
+      `<p class="fragment-lead">${escapeHtml(k.fragment || "")}</p>` +
+      `<div class="points">${(k.points || []).map((p, i) =>
+        `<span class="point-chip" style="animation-delay:${i * 0.08}s">${escapeHtml(p)}</span>`).join("")}</div>` +
+      `<button class="btn-next" id="frag-next">進入試煉之地 ⚔️</button></div>`;
+    b.innerHTML = html;
+    $("#frag-next").addEventListener("click", () => { playSfx("click"); current.step = 1; renderStep(); });
+  }
+
+  // 數/中/常識：知識卡逐屏展示，每張卡可含獨立視頻，看完再進入試煉之地（不單頁展開）
+  function renderLinearKnowledge(b) {
+    const k = current.data.knowledge || {};
+    const cards = (k.cards || []).filter((c) => c && (c.title || c.body));
+    const total = cards.length;
+
+    function nextBtn(label, onClick) {
+      const nx = document.createElement("button");
+      nx.className = "btn-next";
+      nx.textContent = label;
+      nx.addEventListener("click", () => { playSfx("click"); onClick(); });
+      return nx;
+    }
+
+    // 線性步驟序列：章導入 → 各卡[學知識 → (看視頻)] → 試煉之地
+    // 單元總視頻已取消（與卡片視頻重複），章導入屏直接承擔情境鉤子。
+    // 每一項都單獨一屏顯示，做完才進下一項，不在同一頁面追加。
+    const seq = [];
+    seq.push({ kind: "intro" });
+    cards.forEach((c, ci) => {
+      seq.push({ kind: "knowledge", c, ci });
+      if (c.video) seq.push({ kind: "video", c, ci });
+    });
+    let idx = 0;
+
+    function draw() {
+      if (idx >= seq.length) { current.step = 1; renderStep(); return; }
+      const st = seq[idx];
+
+      if (st.kind === "intro") {
+        const plot = k.plot ? '<p class="fragment-plot">' + escapeHtml(k.plot) + "</p>" : "";
+        const html = '<div class="fragment-bubble">' +
+          '<div class="fragment-emoji">' + escapeHtml(k.emoji || "📖") + "</div>" + plot +
+          '<p class="fragment-lead">' + escapeHtml(k.fragment || "") + "</p>" +
+          '<div class="kcards-intro">📚 本關共 ' + total + ' 節知識，逐屏學習：</div>' +
+          "</div>";
+        b.innerHTML = html;
+        b.querySelector(".fragment-bubble").appendChild(
+          nextBtn("開始學習 📚", () => { idx++; draw(); })
+        );
+        return;
+      }
+
+      const c = st.c;
+      const ci = st.ci;
+
+      if (st.kind === "knowledge") {
+        const html = '<div class="station">' +
+          '<div class="station-head">📍 第 ' + (ci + 1) + " / " + total + " 節 · " + escapeHtml(c.title || ("第 " + (ci + 1) + " 節")) + "</div>" +
+          '<div class="kcard">' +
+            '<div class="kcard-title">' + escapeHtml(c.title || "") + "</div>" +
+            '<div class="kcard-body">' + escapeHtml(c.body || "") + "</div>" +
+            (c.tip ? '<div class="kcard-tip">提示：' + escapeHtml(c.tip) + "</div>" : "") +
+            (c.example ? '<div class="kcard-example"><div class="kcard-example-lab">例子</div><div class="kcard-example-body">' + escapeHtml(c.example) + "</div></div>" : "") +
+          "</div></div>";
+        b.innerHTML = html;
+        const label = c.video ? "看視頻 ▶" : ((ci + 1 === total) ? "進入試煉之地 ⚔️" : "下一節 ▶");
+        const last = (ci + 1 === total);
+        b.querySelector(".station").appendChild(nextBtn(label, () => {
+          if (last) { current.step = 1; renderStep(); } else { idx++; draw(); }
+        }));
+        return;
+      }
+
+      // video
+      b.innerHTML = '<div class="station">' +
+        '<div class="station-head">🎬 第 ' + (ci + 1) + " 節 · 看視頻學習</div>" +
+        cardVideoHtml(c) +
+        "</div>";
+      const last = (ci + 1 === total);
+      b.querySelector(".station").appendChild(nextBtn(last ? "進入試煉之地 ⚔️" : "下一節 ▶", () => {
+        if (last) { current.step = 1; renderStep(); } else { idx++; draw(); }
+      }));
     }
     draw();
   }
@@ -732,7 +890,8 @@
         card.querySelectorAll(".opt").forEach((x) => (x.disabled = true));
         card.classList.remove("shake");
         card.classList.add("bounce");
-        playSfx("right"); confetti(16);
+        playSfx("right");
+        playPraise();
         showRes("✅ 答对了！", "var(--green)");
         showExplain();
         if (earnCoins) addCoins(TRIAL_COIN, card);
@@ -781,81 +940,137 @@
     return card;
   }
 
-  // 试炼之地：分批放出题目。默认先放出 TRIAL_BATCH_DEFAULT 题，之后可逐步放出更多。
-  const TRIAL_BATCH_DEFAULT = 3;   // 进入试炼之地默认放出的题数
-  const TRIAL_BATCH_MORE = 5;      // 之后每次「继续挑战」放出的题数
+  // 试炼之地：每场固定题量 + 难度配比（无论题库大小，体验一致）
+  const TRIAL_SESSION_SIZE = 8;    // 每场固定题数
+  const TRIAL_MIX = { A: 3, B: 3, C: 2 }; // 难度配比：易3 + 中3 + 难2
 
+  // 按难度配比从题库随机抽一组固定题量的小测；某层题不够配额时从其余层补足。
+  // 同一场内部不重复；每场（或「再来一组」）重新随机 → 题不同但长度/形状一致。
+  function buildTrialSession(gen) {
+    const banks = {};
+    ["A", "B", "C"].forEach((t) => {
+      banks[t] = (gen && gen.trial && gen.trial[t] || []).slice();
+      banks[t].forEach((q) => { q.tier = t; });
+      for (let i = banks[t].length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = banks[t][i]; banks[t][i] = banks[t][j]; banks[t][j] = tmp;
+      }
+    });
+    const session = [];
+    ["A", "B", "C"].forEach((t) => {
+      const want = TRIAL_MIX[t] || 0, bank = banks[t];
+      let got = 0;
+      while (got < want && bank.length) { session.push(bank.pop()); got++; }
+    });
+    // 某层题不够配额时，从其余层剩余题中补足，确保每场题量一致（除非题库本身更少）
+    const remain = [];
+    ["A", "B", "C"].forEach((t) => banks[t].forEach((q) => remain.push(q)));
+    for (let i = remain.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = remain[i]; remain[i] = remain[j]; remain[j] = tmp;
+    }
+    let r = 0;
+    while (session.length < TRIAL_SESSION_SIZE && r < remain.length) session.push(remain[r++]);
+    for (let i = session.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = session[i]; session[i] = session[j]; session[j] = tmp;
+    }
+    return session;
+  }
+
+  // 试炼之地：每題單獨一屏（不追加），做完才進下一題；本批結束可繼續挑戰或前往守護獸
   function renderTrial(b) {
     current.trialBody = b;
-    // 依難度 A->B->C 合併去重成題庫池
-    const pool = [];
-    ["A", "B", "C"].forEach((t) => (current.gen.trial && current.gen.trial[t] || []).forEach((q) => pool.push(q)));
-    current.trialPool = pool;
-    current.trialShown = 0;
-    current.trialDone = 0;
-    b.innerHTML =
-      `<div class="tier-h">② 试炼之地 · 闯关练习</div>` +
-      `<div class="trial-intro">本题库共 <b>${pool.length}</b> 题，先挑战 <b>${Math.min(TRIAL_BATCH_DEFAULT, pool.length)}</b> 题；答完可继续放出更多，练得越多金币越多 🪙</div>` +
-      `<div id="trial-box"></div>` +
-      `<div class="trial-end-actions" id="trial-actions"></div>`;
-    trialReveal(TRIAL_BATCH_DEFAULT);
-  }
+    // 每场按难度配比抽一组固定题量的小测（题库大小不影响体验）
+    current.trialSession = buildTrialSession(current.gen);
 
-  // 放出下一批題（追加到 trial-box），並刷新底部動作按鈕
-  function trialReveal(n) {
-    const box = $("#trial-box");
-    if (!box || !current.trialPool) return;
-    const start = current.trialShown;
-    const end = Math.min(current.trialShown + n, current.trialPool.length);
-    for (let i = start; i < end; i++) {
-      const q = current.trialPool[i];
-      const c = renderQuestionCard(q, () => {
-        current.trialDone++;
-        if (current.trialDone >= current.trialShown) trialRefreshActions();
-      }, true);
-      box.appendChild(c);
-    }
-    current.trialShown = end;
-    trialRefreshActions();
-  }
-
-  // 根據作答進度刷新底部按鈕：放出更多 / 無限挑戰 / 前往守護獸
-  function trialRefreshActions() {
-    const actions = $("#trial-actions");
-    if (!actions) return;
-    actions.innerHTML = "";
-    if (current.trialDone < current.trialShown) return; // 本批題目尚未全部答完
-    if (current.trialShown < current.trialPool.length) {
-      const left = current.trialPool.length - current.trialShown;
-      const more = document.createElement("button");
-      more.className = "btn-primary";
-      more.textContent = `🎯 继续挑战（再放出 ${Math.min(TRIAL_BATCH_MORE, left)} 题，练得越多金币越多）`;
-      more.addEventListener("click", () => { playSfx("click"); trialReveal(TRIAL_BATCH_MORE); });
-      actions.appendChild(more);
-    } else {
-      // 題庫已全部放出，提供無限挑戰
-      const more = document.createElement("button");
-      more.className = "btn-primary";
-      more.textContent = "🎯 无限挑战（永久·永不重复）";
-      more.addEventListener("click", () => { playSfx("click"); renderTrialEndless(current.trialBody); });
-      actions.appendChild(more);
-    }
-    // 練完當前批次即可前往守護獸，不必把整個題庫答完
-    const go = document.createElement("button");
-    go.className = "btn-next";
-    go.textContent = "前往守护兽挑战 🐲";
-    go.addEventListener("click", () => {
-      playSfx("click");
+    function goGuardian() {
       const gi = GUARDIANS[gkey(current.subject)] || { emoji: "🐲", name: "守护兽" };
       const st = (current.data && current.data.story) || {};
       const preText = st.guardian_pre || `${gi.emoji}『${gi.name}』挡住了去路，用你学到的本领击败它！`;
-      renderCutscene(current.trialBody, {
-        icon: gi.emoji, title: "⚔️ 守护兽降临",
-        text: preText, cta: "应战！⚔️",
-        onCta: () => { current.step = 2; renderStep(); },
+      renderCutscene(b, { icon: gi.emoji, title: "⚔️ 守护兽降临", text: preText, cta: "应战！⚔️", onCta: () => { current.step = 2; renderStep(); } });
+    }
+
+    if (!current.trialSession.length) { goGuardian(); return; }
+
+    function nextBtn(label, onClick) {
+      const nx = document.createElement("button");
+      nx.className = "btn-next";
+      nx.textContent = label;
+      nx.addEventListener("click", () => { playSfx("click"); onClick(); });
+      return nx;
+    }
+
+    // 返回知識碎片：重新逐屏複習本關知識卡（看完可再進試煉之地）
+    function backToKnowledgeBtn() {
+      const bx = document.createElement("button");
+      bx.className = "btn-ghost";
+      bx.textContent = "← 复习知识碎片";
+      bx.addEventListener("click", () => { playSfx("click"); renderLinearKnowledge(b); });
+      return bx;
+    }
+
+    let qIdx = 0;                                            // 當前題索引
+
+    function drawIntro() {
+      const sc = current.trialSession, tierCnt = { A: 0, B: 0, C: 0 };
+      sc.forEach((q) => { if (q && q.tier) tierCnt[q.tier]++; });
+      const mixTxt = (tierCnt.A + tierCnt.B + tierCnt.C) === sc.length
+        ? `（易${tierCnt.A}·中${tierCnt.B}·难${tierCnt.C}）` : "";
+      b.innerHTML = `<div class="tier-h">② 试炼之地 · 闯关练习</div>` +
+        `<div class="trial-intro">本场共 <b>${sc.length}</b> 题${mixTxt}，每题单独一屏，练得越多金币越多 🪙</div>`;
+      b.appendChild(nextBtn("開始挑戰 ▶", () => { qIdx = 0; drawQ(); }));
+      b.appendChild(backToKnowledgeBtn());
+    }
+
+    // 每題單獨一屏，答完才進下一題（不追加到同一頁）
+    function drawQ() {
+      const total = current.trialSession.length;
+      b.innerHTML = `<div class="station"><div class="station-head">🎯 練習 ${qIdx + 1} / ${total}</div><div id="trial-q"></div></div>`;
+      const box = b.querySelector("#trial-q");
+      const el = renderQuestionCard(current.trialSession[qIdx], () => {
+        if (qIdx + 1 < total) {
+          el.appendChild(nextBtn("下一題 ▶", () => { qIdx++; drawQ(); }));
+        } else {
+          batchEnd();
+        }
+      }, true);
+      box.appendChild(el);
+      b.appendChild(backToKnowledgeBtn());
+    }
+
+    // 本场答完：可换一批题重做 / 前往守护兽（无尽模式仅 PRO 可用）
+    function batchEnd() {
+      b.innerHTML = `<div class="tier-h">🎯 本场练习完成！</div>` +
+        `<div class="trial-intro">换个批次题目再练一次，或去挑战守护兽 🐲</div>`;
+      const again = document.createElement("button");
+      again.className = "btn-primary";
+      again.textContent = "🔁 再来一组（换一批题）";
+      again.addEventListener("click", () => {
+        playSfx("click");
+        // 换一批全新随机题，并重置本场计分（星数按最近一组算）
+        current.trialSession = buildTrialSession(current.gen);
+        current.trialCorrect = 0; current.trialTotal = 0;
+        qIdx = 0;
+        drawQ();
       });
-    });
-    actions.appendChild(go);
+      b.appendChild(again);
+      if (isPaid) {
+        const more = document.createElement("button");
+        more.className = "btn-primary";
+        more.textContent = "🎯 无限挑战（永久·永不重复）";
+        more.addEventListener("click", () => { playSfx("click"); renderTrialEndless(b); });
+        b.appendChild(more);
+      }
+      const go = document.createElement("button");
+      go.className = "btn-next";
+      go.textContent = "前往守护兽挑战 🐲";
+      go.addEventListener("click", () => { playSfx("click"); goGuardian(); });
+      b.appendChild(go);
+      b.appendChild(backToKnowledgeBtn());
+    }
+
+    drawIntro();
   }
 
   // 无限挑战模式：复用本关已校验题库（打乱），答对持续得金币；练得越多积分越多
@@ -915,9 +1130,9 @@
     const skills = GUARDIAN_SKILLS[gkey(current.subject)] || ["攻击", "重击", "突袭"];
     const ch = apiData.characters.find((c) => c.id === save.character) || { emoji: "🧑" };
 
-    // 战斗弹药：本关已校验试炼题库，打乱后取若干回合
-    const pool = [];
-    ["A", "B", "C"].forEach((t) => (current.gen.trial && current.gen.trial[t] || []).forEach((q) => pool.push(q)));
+    // 战斗弹药：优先用本场试炼抽出的同一组题（练什么打什么，长度一致）；
+    // 若未抽到（如直接进守护兽），则按固定题量临时抽一组。
+    const pool = (current.trialSession && current.trialSession.slice()) || buildTrialSession(current.gen);
     for (let i = pool.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       const tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
@@ -1026,7 +1241,7 @@
           combo++;
           const crit = combo >= 3;
           const dmgN = crit ? 2 : 1;
-          gHP -= dmgN; card.classList.add("bounce"); playSfx(crit ? "win" : "right");
+          gHP -= dmgN; card.classList.add("bounce"); playSfx(crit ? "win" : "right"); playPraise();
           flashSkill(crit ? "暴击！致命一击！！" : "你的攻击命中！");
           dmg("mon", "-" + dmgN, crit ? "crit" : "");
           if (crit) bigFlash();
@@ -1276,7 +1491,7 @@
     const card = renderQuestionCard(w, (correct) => {
       if (correct) {
         save.wrong.splice(idx, 1); persist();
-        confetti(20); playSfx("right");
+        playSfx("right"); playPraise();
         toast("🧹 怪物净化成功！");
         setTimeout(renderCave, 700);
       }
