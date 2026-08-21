@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 3 Let's go shopping! 配套学习素材</title>
+  <style>
+    :root {
+      --paper: #fffdf7;
+      --ink: #2c2c2c;
+      --orange: #f4a261;
+      --green: #2a9d8f;
+      --blue: #457b9d;
+      --pink: #e76f51;
+      --yellow: #e9c46a;
+      --line: #e0dcd3;
+      --card: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 0;
+      font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .page {
+      max-width: 210mm;
+      margin: 0 auto;
+      padding: 18mm 16mm;
+    }
+    header {
+      text-align: center;
+      padding-bottom: 12px;
+      border-bottom: 3px dashed var(--orange);
+      margin-bottom: 24px;
+    }
+    h1 { margin: 0; font-size: 28px; color: var(--pink); }
+    h2 {
+      margin: 28px 0 12px;
+      padding: 6px 12px;
+      background: var(--yellow);
+      color: #5c4010;
+      border-radius: 8px;
+      font-size: 20px;
+      page-break-after: avoid;
+    }
+    h3 { margin: 18px 0 8px; color: var(--blue); font-size: 16px; }
+    .subtitle { color: #666; font-size: 14px; margin-top: 4px; }
+
+    /* Vocabulary flashcards */
+    .flash-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 16px 0;
+    }
+    .flash-card {
+      background: var(--card);
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 10px;
+      text-align: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+      page-break-inside: avoid;
+    }
+    .flash-icon { font-size: 34px; margin-bottom: 6px; }
+    .flash-en { font-size: 17px; font-weight: 700; color: var(--ink); }
+    .flash-cn { font-size: 13px; color: #555; margin-top: 2px; }
+    .flash-act { font-size: 12px; color: var(--green); margin-top: 6px; font-style: italic; }
+
+    /* Sentence patterns */
+    .pattern-box {
+      background: #fff;
+      border-left: 5px solid var(--green);
+      padding: 12px 16px;
+      margin: 10px 0;
+      border-radius: 0 10px 10px 0;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .pattern-q { color: var(--blue); font-weight: 700; font-size: 16px; }
+    .pattern-a { color: var(--ink); font-size: 15px; margin-top: 4px; }
+    .example { color: #666; font-size: 13px; margin-top: 4px; }
+
+    /* Worksheets */
+    .worksheet {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+      margin: 14px 0;
+    }
+    .q { margin: 10px 0; padding-left: 6px; }
+    .q-num {
+      display: inline-block;
+      width: 22px; height: 22px;
+      line-height: 22px;
+      text-align: center;
+      background: var(--orange);
+      color: #fff;
+      border-radius: 50%;
+      font-size: 12px;
+      margin-right: 8px;
+    }
+    .blank {
+      display: inline-block;
+      min-width: 80px;
+      border-bottom: 2px solid var(--ink);
+      margin: 0 4px;
+      text-align: center;
+    }
+    .options { margin: 6px 0 6px 34px; }
+    .options label { display: block; margin: 4px 0; font-size: 14px; }
+
+    /* Role play cards */
+    .role-card {
+      background: linear-gradient(135deg, #fff 0%, #fff8e7 100%);
+      border: 2px solid var(--yellow);
+      border-radius: 12px;
+      padding: 14px;
+      margin: 10px 0;
+      page-break-inside: avoid;
+    }
+    .role-title { font-weight: 700; color: var(--pink); margin-bottom: 6px; }
+    .bubble {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin: 6px 0;
+      display: inline-block;
+      max-width: 90%;
+    }
+
+    /* Writing template */
+    .email-template {
+      border: 2px solid var(--blue);
+      border-radius: 12px;
+      padding: 16px;
+      background: #f8fbff;
+    }
+    .email-line {
+      margin: 8px 0;
+      font-size: 14px;
+    }
+    .email-blank {
+      border-bottom: 1px solid var(--blue);
+      min-width: 120px;
+      display: inline-block;
+      margin: 0 4px;
+    }
+    .writing-lines {
+      margin-top: 12px;
+      border-top: 1px dashed var(--line);
+      padding-top: 10px;
+    }
+    .line { border-bottom: 1px dashed var(--line); height: 28px; }
+
+    /* Mini quiz */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 640px) {
+      .flash-grid { grid-template-columns: repeat(2, 1fr); }
+      .quiz-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Answer key */
+    .answer-key {
+      background: #f4f4f4;
+      border: 2px dotted #999;
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 20px;
+    }
+    .answer-key h2 { background: #999; color: #fff; }
+    .answer-list { column-count: 2; column-gap: 24px; font-size: 13px; }
+    @media (max-width: 640px) { .answer-list { column-count: 1; } }
+
+    /* Print tweaks */
+    @media print {
+      body { background: #fff; }
+      .page { padding: 10mm; max-width: 100%; }
+      h2 { page-break-after: avoid; }
+      .flash-card, .role-card, .worksheet { page-break-inside: avoid; }
+      .no-print { display: none; }
+    }
+
+    .tip {
+      background: #e8f6f3;
+      border-left: 4px solid var(--green);
+      padding: 8px 12px;
+      font-size: 13px;
+      margin: 10px 0;
+      border-radius: 0 8px 8px 0;
+    }
+    .emoji-title { font-size: 22px; margin-right: 6px; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1><span class="emoji-title">🛍️</span>Lesson 3 Let's go shopping!</h1>
+      <div class="subtitle">配套学习素材 · 词汇 · 句型 · 阅读 · 语音 · 写作 · 小测</div>
+    </header>
+
+    <section>
+      <h2>1. 词汇闪卡 Vocabulary Flashcards</h2>
+      <p class="tip">💡 剪下来可以当单词卡用，正面英文，背面中文和活动。</p>
+      <div class="flash-grid">
+        <div class="flash-card">
+          <div class="flash-icon">📚</div>
+          <div class="flash-en">a book shop</div>
+          <div class="flash-cn">书店</div>
+          <div class="flash-act">buy a comic</div>
+        </div>
+        <div class="flash-card">
+          <div class="flash-icon">👕</div>
+          <div class="flash-en">a clothes shop</div>
+          <div class="flash-cn">服装店</div>
+          <div class="flash-act">buy jeans</div>
+        </div>
+        <div class="flash-card">
+          <div class="flash-icon">👟</div>
+          <div class="flash-en">a sportswear shop</div>
+          <div class="flash-cn">运动用品店</div>
+          <div class="flash-act">buy trainers</div>
+        </div>
+        <div class="flash-card">
+          <div class="flash-icon">🎁</div>
+          <div class="flash-en">a gift shop</div>
+          <div class="flash-cn">礼品店</div>
+          <div class="flash-act">buy a card</div>
+        </div>
+        <div class="flash-card">
+          <div class="flash-icon">🍬</div>
+          <div class="flash-en">a sweet shop</div>
+          <div class="flash-cn">糖果店</div>
+          <div class="flash-act">buy sweets and chocolate</div>
+        </div>
+        <div class="flash-card">
+          <div class="flash-icon">🎬</div>
+          <div class="flash-en">a cinema</div>
+          <div class="flash-cn">电影院</div>
+          <div class="flash-act">watch a film</div>
+        </div>
+        <div class="flash-card">
+          <div class="flash-icon">☕</div>
+          <div class="flash-en">a cafe</div>
+          <div class="flash-cn">咖啡馆</div>
+          <div class="flash-act">have afternoon tea</div>
+        </div>
+        <div class="flash-card">
+          <div class="flash-icon">🍜</div>
+          <div class="flash-en">a restaurant</div>
+          <div class="flash-cn">餐厅</div>
+          <div class="flash-act">eat dim sum</div>
+        </div>
+        <div class="flash-card">
+          <div class="flash-icon">🏨</div>
+          <div class="flash-en">a hotel</div>
+          <div class="flash-cn">酒店</div>
+          <div class="flash-act">have a buffet lunch</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. 重点句型 Key Sentence Patterns</h2>
+      <div class="pattern-box">
+        <div class="pattern-q">Where do you want to go?</div>
+        <div class="pattern-a">I want to go to the <span class="blank">cafe</span>.</div>
+        <div class="example">例：— Where do you want to go? — I want to go to the sportswear shop.</div>
+      </div>
+      <div class="pattern-box">
+        <div class="pattern-q">What do you want to buy?</div>
+        <div class="pattern-a">I want to buy <span class="blank">some trainers</span>.</div>
+        <div class="example">例：— What do you want to buy? — I want to buy a comic.</div>
+      </div>
+      <div class="pattern-box">
+        <div class="pattern-q">What do you want to do?</div>
+        <div class="pattern-a">I want to <span class="blank">watch a film</span>.</div>
+        <div class="example">例：— What do you want to do? — I want to eat dim sum.</div>
+      </div>
+      <div class="pattern-box">
+        <div class="pattern-q">What do you want to eat?</div>
+        <div class="pattern-a">I want to eat <span class="blank">some cake</span>.</div>
+        <div class="example">例：— What do you want to eat? — I want to eat sweets and chocolate.</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. 阅读理解 Reading Comprehension</h2>
+      <p class="tip">📖 根据课文故事《Mandy and Carl go shopping》回答问题。</p>
+      <div class="worksheet">
+        <div class="q"><span class="q-num">1</span>Mandy 想去哪一家店？她想买什么？</div>
+        <div class="q"><span class="q-num">2</span>Mum 为什么觉得 Mandy 不需要再买 trainers？</div>
+        <div class="q"><span class="q-num">3</span>Carl 想去几楼？他想去哪一家店？</div>
+        <div class="q"><span class="q-num">4</span>Carl 想买什么样的 robot？为什么 Dad 感到惊讶？</div>
+        <div class="q"><span class="q-num">5</span>在去往商店的路上，Mandy 和 Carl 看到了什么？你觉得他们会怎么做？</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>4. 语音练习 Phonics: /ar/</h2>
+      <p class="tip">🔊 /ar/ 发音像 "啊"，注意口型要张大。star, card, farm 都有 /ar/。</p>
+      <div class="worksheet">
+        <h3>A. 找出含有 /ar/ 音的单词，用 ⭐ 标出</h3>
+        <div class="options">
+          <label>□ cat　□ cart　□ car　□ dog</label>
+          <label>□ part　□ pat　□ park　□ pen</label>
+          <label>□ chart　□ chat　□ star　□ shop</label>
+        </div>
+        <h3>B. 读一读，补全句子</h3>
+        <div class="q">Charlie loves to eat candy b<span class="blank">ars</span>.</div>
+        <div class="q">He puts his goodies in large j<span class="blank">ars</span>.</div>
+        <div class="q">The st<span class="blank">ar</span> is on the c<span class="blank">ard</span>.</div>
+        <h3>C. 辨音小挑战：听老师读，圈出你听到的词</h3>
+        <div class="quiz-grid">
+          <div class="q">1. cat / cart</div>
+          <div class="q">2. chart / chat</div>
+          <div class="q">3. part / pat</div>
+          <div class="q">4. farm / fan</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>5. 情景对话 Role Play Cards</h2>
+      <p class="tip">🎭 两人一组，轮流扮演 A 和 B，讨论周六想去哪个商场、买什么。</p>
+      <div class="role-card">
+        <div class="role-title">Card A：讨论周六计划</div>
+        <div class="bubble">A: I want to <span class="blank">buy some toys</span> this Saturday. How about you? What do you want to do?</div>
+        <div class="bubble">B: I want to <span class="blank">buy some storybooks</span>.</div>
+        <div class="bubble">A: Let's go to <span class="blank">Star</span> Shopping Centre then. There is a toy shop and a book shop there.</div>
+        <div class="bubble">B: Good idea! / OK! / Great!</div>
+      </div>
+      <div class="role-card">
+        <div class="role-title">Card B：根据商场导览图问答</div>
+        <div class="bubble">A: Where do you want to go, Grandma?</div>
+        <div class="bubble">B: I want to go to the <span class="blank">cafe</span>. I want to eat some cake.</div>
+        <div class="bubble">A: What do you want to buy, Peter?</div>
+        <div class="bubble">B: I want to buy some <span class="blank">books</span>. Let's go to the book shop on the 3rd floor.</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>6. 写作任务 Writing: An Invitation E-mail</h2>
+      <p class="tip">✉️ 你的任务是写一封邮件，邀请朋友周六一起出去玩（play date）。</p>
+      <div class="email-template">
+        <div class="email-line"><strong>To:</strong> <span class="email-blank">friend@email.com</span></div>
+        <div class="email-line"><strong>From:</strong> <span class="email-blank">your name</span></div>
+        <div class="email-line"><strong>Subject:</strong> <span class="email-blank">Let's go shopping!</span></div>
+        <hr>
+        <div class="email-line">Dear <span class="email-blank">Tom</span>,</div>
+        <div class="email-line">This Saturday, I want to go to <span class="email-blank">Star Shopping Centre</span>.</div>
+        <div class="email-line">I want to go to the <span class="email-blank">sportswear shop</span>. I want to buy <span class="email-blank">some trainers</span>.</div>
+        <div class="email-line">What do you want to do?</div>
+        <div class="email-line">Let's go together!</div>
+        <div class="email-line">Yours,</div>
+        <div class="email-line"><span class="email-blank">George</span></div>
+        <div class="writing-lines">
+          <div class="line"></div>
+          <div class="line"></div>
+          <div class="line"></div>
+          <div class="line"></div>
+          <div class="line"></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>7. 综合小测 Mini Quiz</h2>
+      <div class="worksheet">
+        <div class="q"><span class="q-num">1</span>— Where do you want to go?<br>— I want to go to the <span class="blank"></span>. (cinema / book / sweet)</div>
+        <div class="q"><span class="q-num">2</span>— What do you want to buy?<br>— I want to buy <span class="blank"></span>. (a film / some jeans / afternoon tea)</div>
+        <div class="q"><span class="q-num">3</span>Carl wants to go to the <span class="blank"></span> shop. He wants to buy a <span class="blank"></span>.</div>
+        <div class="q"><span class="q-num">4</span>Mandy wants to buy trainers with <span class="blank"></span>.</div>
+        <div class="q"><span class="q-num">5</span>判断："You can buy an e-book online and read it on a tablet." （T / F）</div>
+        <div class="q"><span class="q-num">6</span>选出不含 /ar/ 音的单词：A. star  B. card  C. cat  D. farm</div>
+        <div class="q"><span class="q-num">7</span>根据 Queen's Shopping Centre 导览图：Gold Star Hotel 在 <span class="blank"></span> 楼。</div>
+        <div class="q"><span class="q-num">8</span>Online shopping means doing shopping <span class="blank"></span>.</div>
+        <div class="q"><span class="q-num">9</span>写出一个可以在 restaurant 做的事：I want to <span class="blank"></span>.</div>
+        <div class="q"><span class="q-num">10</span>写出一个可以在 hotel 做的事：I want to <span class="blank"></span>.</div>
+      </div>
+    </section>
+
+    <section class="answer-key">
+      <h2>8. 答案 Answer Key</h2>
+      <div class="answer-list">
+        <p><strong>阅读理解：</strong></p>
+        <p>1. Mandy wants to go to the sportswear shop. She wants to buy some trainers.</p>
+        <p>2. Because Mandy already has five pairs of trainers at home.</p>
+        <p>3. Carl wants to go to the second floor. He wants to go to the toy shop.</p>
+        <p>4. Carl wants a talking robot. Dad is surprised because Carl has lots of robots at home.</p>
+        <p>5. They see a photo of poor children asking for money, toys and clothes. （第二问开放）</p>
+        <p><strong>语音 /ar/：</strong></p>
+        <p>A. ⭐ cart, car, part, park, chart, star</p>
+        <p>B. bars, jars, star, card</p>
+        <p>C. 听力题，答案以课堂为准。</p>
+        <p><strong>综合小测：</strong></p>
+        <p>1. cinema　2. some jeans　3. toy; robot　4. wheels</p>
+        <p>5. T　6. C　7. 1/F（first floor）</p>
+        <p>8. on the Internet　9. eat dim sum（合理即可）</p>
+        <p>10. have a buffet lunch</p>
+      </div>
+    </section>
+
+    <footer class="no-print" style="text-align:center; margin-top:30px; color:#999; font-size:12px;">
+      配套学习素材 · 建议打印使用 · 适配 Lesson 3 Let's go shopping!
+    </footer>
+  </div>
+</body>
+</html>

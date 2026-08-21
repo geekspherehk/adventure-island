@@ -8,183 +8,334 @@
       "subject": "english",
       "kingdom": "英文海洋",
       "grade": "香港小三",
-      "title": "校园活动大闯关",
+      "title": "Let's go shopping! 一起去购物",
       "reviewed": true,
       "knowledge": {
-        "emoji": "🏫",
-        "fragment": "欢迎来到香港小三英文第一课！这一课叫“Fun at school”（校园乐）。我们要学会用 “Can you play …?” 来询问别人会不会做某项活动，并用 “Yes, I can.” 或 “No, I can't.” 来回答。还要学会三个小连接词：and（连接同类）、but（转折）、or（选择或否定句中的“和”）。另外，play 后面接运动时不用 the，如 play basketball；接乐器时要加 the，如 play the violin。",
-        "metaphor": "“Can you play …?” 就像一把能力钥匙：会的人回答 “Yes, I can.”，暂时不会的人说 “No, I can't.”。",
+        "emoji": "🛍️",
+        "fragment": "欢迎来到『英文海洋』第 1 关：Let's go shopping!（一起去购物）。我们要学会用 Where do you want to go? 问想去哪里，用 What do you want to buy / do / eat? 问想买 / 做 / 吃什么，并回答 I want to ...。还要认识 9 个购物场所和它们的活动，以及字母组合 /ar/ 的发音。跟着 Mandy 和 Carl 一起逛商场吧！",
+        "metaphor": "购物清单就像一张藏宝图：每个场所是一个关卡，'Where do you want to go?' 是出发口令，'I want to...' 是你找到的宝藏。",
         "points": [
-          "用 “Can you play + 活动?” 询问能力，回答 “Yes, I can.” 或 “No, I can't.”",
-          "and 连接两个都喜欢或都能做的事；but 连接相反的意思；or 用于选择或否定句中",
-          "play + 球类/棋类运动（不加 the）：play football / play Chinese chess",
-          "play + the + 乐器（要加 the）：play the piano / play the violin"
+          "Where do you want to go? → I want to go to the cafe.",
+          "What do you want to buy? → I want to buy some trainers.",
+          "What do you want to do? → I want to watch a film.",
+          "What do you want to eat? → I want to eat dim sum.",
+          "9 个购物场所：book shop, clothes shop, sportswear shop, gift shop, sweet shop, cinema, cafe, restaurant, hotel",
+          "字母组合 /ar/ 读作『啊』：star, card, car, park, farm",
+          "价值观：Think before you buy（买之前先想一想）"
+        ],
+        "vocab": [
+          {
+            "en": "a book shop",
+            "cn": "书店",
+            "act": "buy a comic",
+            "emoji": "📚"
+          },
+          {
+            "en": "a clothes shop",
+            "cn": "服装店",
+            "act": "buy jeans",
+            "emoji": "👕"
+          },
+          {
+            "en": "a sportswear shop",
+            "cn": "运动用品店",
+            "act": "buy trainers",
+            "emoji": "👟"
+          },
+          {
+            "en": "a gift shop",
+            "cn": "礼品店",
+            "act": "buy a card",
+            "emoji": "🎁"
+          },
+          {
+            "en": "a sweet shop",
+            "cn": "糖果店",
+            "act": "buy sweets and chocolate",
+            "emoji": "🍬"
+          },
+          {
+            "en": "a cinema",
+            "cn": "电影院",
+            "act": "watch a film",
+            "emoji": "🎬"
+          },
+          {
+            "en": "a cafe",
+            "cn": "咖啡馆",
+            "act": "have afternoon tea",
+            "emoji": "☕"
+          },
+          {
+            "en": "a restaurant",
+            "cn": "餐厅",
+            "act": "eat dim sum",
+            "emoji": "🍜"
+          },
+          {
+            "en": "a hotel",
+            "cn": "酒店",
+            "act": "have a buffet lunch",
+            "emoji": "🏨"
+          }
+        ],
+        "patterns": [
+          {
+            "q": "Where do you want to go?",
+            "a": "I want to go to the cafe.",
+            "ex": "问想去哪个场所，用 go to + the + 场所"
+          },
+          {
+            "q": "What do you want to buy?",
+            "a": "I want to buy some trainers.",
+            "ex": "问想买什么，用 buy + 物品"
+          },
+          {
+            "q": "What do you want to do?",
+            "a": "I want to watch a film.",
+            "ex": "问想做什么，用动词原形接在 want to 后"
+          },
+          {
+            "q": "What do you want to eat?",
+            "a": "I want to eat some cake.",
+            "ex": "问想吃什么，用 eat + 食物"
+          }
         ]
       },
       "trial": {
         "A": [
           {
-            "q": "Which activity needs 'the' after 'play'?",
+            "q": "Where do you want to go? — I want to go to the ____.",
             "options": [
-              "play basketball",
-              "play football",
-              "play the guitar",
-              "play table tennis"
+              "cafe",
+              "cinema",
+              "book shop",
+              "restaurant"
             ],
-            "answer": "play the guitar",
-            "explain": "Guitar is a musical instrument, so we use 'the' after 'play'. Ball sports like basketball, football and table tennis do not take 'the'."
+            "answer": "cafe",
+            "ex": "问去哪里用 go to the + 场所；cafe 是喝下午茶的地方。",
+            "hint": "想喝下午茶、吃蛋糕，该去哪？"
           },
           {
-            "q": "If your friend asks 'Can you play basketball?', how do you answer?",
+            "q": "What do you want to buy? — I want to buy some ____.",
             "options": [
-              "Yes, I can.",
-              "No, I can.",
-              "I play basketball.",
-              "I like basketball."
+              "trainers",
+              "films",
+              "books",
+              "dim sum"
             ],
-            "answer": "Yes, I can.",
-            "explain": "We answer 'Can you ...?' with 'Yes, I can.' or 'No, I can't.'"
+            "answer": "trainers",
+            "ex": "trainers 是运动鞋，在 sportswear shop 买。",
+            "hint": "在 sportswear shop 能买到什么？"
           },
           {
-            "q": "I like sports _____ music. Fill in the blank.",
+            "q": "We can buy a comic in a ____.",
             "options": [
-              "and",
-              "but",
-              "or",
-              "because"
+              "book shop",
+              "sweet shop",
+              "hotel",
+              "cafe"
             ],
-            "answer": "and",
-            "explain": "Both sports and music are things you like, so we join them with 'and'."
+            "answer": "book shop",
+            "ex": "comic（漫画）在 book shop 买。",
+            "hint": "漫画书该去哪买？"
           },
           {
-            "q": "Which sentence is correct?",
+            "q": "Where do you want to go? — I want to go to the ____ to watch a film.",
             "options": [
-              "I can plays football.",
-              "I can play football.",
-              "I can play the football.",
-              "I playing football."
+              "cinema",
+              "restaurant",
+              "clothes shop",
+              "gift shop"
             ],
-            "answer": "I can play football.",
-            "explain": "After 'can' we use the base form of the verb 'play'. Ball sports do not take 'the'."
+            "answer": "cinema",
+            "ex": "watch a film 看电影在 cinema。",
+            "hint": "看电影去哪？"
           },
           {
-            "q": "My sister can play _____ piano very well.",
+            "q": "What do you want to do? — I want to ____ dim sum.",
             "options": [
-              "the",
-              "a",
-              "an",
-              "some"
+              "eat",
+              "buy",
+              "watch",
+              "go"
             ],
-            "answer": "the",
-            "explain": "We use 'the' before a musical instrument: play the piano."
+            "answer": "eat",
+            "ex": "dim sum（点心）用 eat。",
+            "hint": "点心是用吃还是用看？"
           },
           {
-            "q": "We can swim, _____ we cannot ski.",
+            "q": "We have afternoon tea in a ____.",
             "options": [
-              "and",
-              "but",
-              "or",
-              "because"
+              "cafe",
+              "cinema",
+              "book shop",
+              "sportswear shop"
             ],
-            "answer": "but",
-            "explain": "We can swim but we cannot ski — the two ideas are opposite, so we use 'but'."
+            "answer": "cafe",
+            "ex": "afternoon tea 在 cafe 享用。",
+            "hint": "下午茶在哪喝？"
           }
         ],
         "B": [
           {
-            "q": "According to the 'Meet our new NET' interview, what sports can Mr Walker play?",
+            "q": "According to the story, Mandy wants to buy ____.",
             "options": [
-              "football and rugby",
-              "table tennis and badminton",
-              "the piano and football",
-              "Chinese chess and basketball"
+              "trainers",
+              "a robot",
+              "a comic",
+              "sweets"
             ],
-            "answer": "football and rugby",
-            "explain": "Mr Walker says 'I can play football and rugby.'"
+            "answer": "trainers",
+            "ex": "Mandy 想去 sportswear shop 买 trainers。",
+            "hint": "Mandy 去运动用品店买什么？"
           },
           {
-            "q": "I like sports, _____ I don't like music. Fill in the blank.",
+            "q": "Why does Mum think Mandy doesn't need new trainers?",
             "options": [
-              "and",
-              "but",
-              "or",
-              "because"
+              "Mandy already has five pairs",
+              "Mandy is too young",
+              "The shop is closed",
+              "Trainers are too expensive"
             ],
-            "answer": "but",
-            "explain": "The first part says you like sports, but the second part says you do not like music. The ideas are opposite, so we use 'but'."
+            "answer": "Mandy already has five pairs",
+            "ex": "Mandy 已经有五双运动鞋，所以 Mum 觉得不需要再买。",
+            "hint": "Mandy 有几双鞋了？"
           },
           {
-            "q": "What sports can Mr Walker NOT play?",
+            "q": "Carl wants to go to the ____ on the second floor.",
             "options": [
-              "table tennis and badminton",
-              "football and rugby",
-              "the piano and bagpipes",
-              "basketball and volleyball"
+              "toy shop",
+              "book shop",
+              "cinema",
+              "cafe"
             ],
-            "answer": "table tennis and badminton",
-            "explain": "In the interview, Mr Walker says he cannot play table tennis or badminton."
+            "answer": "toy shop",
+            "ex": "Carl 想上二楼去 toy shop 买 robot。",
+            "hint": "Carl 想买机器人，去哪家店？"
           },
           {
-            "q": "Which word joins two opposite ideas?",
+            "q": "What kind of robot does Carl want?",
             "options": [
-              "and",
-              "but",
-              "or",
-              "too"
+              "a talking robot",
+              "a red robot",
+              "a big robot",
+              "a small robot"
             ],
-            "answer": "but",
-            "explain": "'but' shows a contrast between two opposite ideas."
+            "answer": "a talking robot",
+            "ex": "Carl 想要一个会说话的机器人。",
+            "hint": "Carl 的机器人有什么特别？"
+          },
+          {
+            "q": "On the way, Mandy and Carl see a photo of ____ asking for help.",
+            "options": [
+              "poor children",
+              "their teacher",
+              "a shopkeeper",
+              "a monster"
+            ],
+            "answer": "poor children",
+            "ex": "他们看到贫困儿童的照片，在募集钱、玩具和衣服。",
+            "hint": "照片里是谁需要帮助？"
+          },
+          {
+            "q": "What is the value (价值观) of this lesson?",
+            "options": [
+              "Think before you buy",
+              "Buy everything you like",
+              "Never go shopping",
+              "Only buy toys"
+            ],
+            "answer": "Think before you buy",
+            "ex": "课文传递的价值观是『买之前先想一想』。",
+            "hint": "这一课教我们什么道理？"
           }
         ],
         "C": [
           {
-            "q": "Look at the 'Top five sports in the world' bar chart. Which sport is the most popular?",
+            "q": "Which word has the /ar/ sound?",
             "options": [
-              "basketball",
-              "running",
-              "football",
-              "cricket"
+              "star",
+              "cat",
+              "pen",
+              "dog"
             ],
-            "answer": "football",
-            "explain": "In the bar chart, football has the tallest bar with about 4 billion players, so it is the most popular."
+            "answer": "star",
+            "ex": "/ar/ 读作『啊』，star 含有 /ar/。",
+            "hint": "哪个词里有 a-r 组合？"
           },
           {
-            "q": "Is football more popular than basketball in the chart?",
+            "q": "/ar/ sound: car / ____",
             "options": [
-              "Yes",
-              "No",
-              "We don't know",
-              "None of the above"
+              "card",
+              "cat",
+              "cap",
+              "cup"
             ],
-            "answer": "Yes",
-            "explain": "Football's bar is taller than basketball's, so football is more popular."
+            "answer": "card",
+            "ex": "car 和 card 都有 /ar/ 音。",
+            "hint": "和 car 一样含 /ar/ 的是？"
           },
           {
-            "q": "About how many people play football according to the chart?",
+            "q": "cart has the ____ sound, but cat has /æ/.",
             "options": [
-              "about 4 billion",
-              "about 2 billion",
-              "about 1 billion",
-              "about 5 billion"
+              "/ar/",
+              "/æ/"
             ],
-            "answer": "about 4 billion",
-            "explain": "The football bar reaches about 4 billion people."
+            "answer": "/ar/",
+            "ex": "cart 含 /ar/，cat 含 /æ/。",
+            "hint": "cart 读『卡特』还是『凯特』？"
+          },
+          {
+            "q": "The ____ is on the card. (选含 /ar/ 的词)",
+            "options": [
+              "star",
+              "stop",
+              "sit",
+              "sun"
+            ],
+            "answer": "star",
+            "ex": "star（星星）含 /ar/。",
+            "hint": "哪个词有 /ar/？"
+          },
+          {
+            "q": "Which pair are minimal pairs (最小对立体)?",
+            "options": [
+              "cart / cat",
+              "star / moon",
+              "car / bus",
+              "park / tree"
+            ],
+            "answer": "cart / cat",
+            "ex": "cart 和 cat 只有 /ar/ 与 /æ/ 不同，是最小对立体。",
+            "hint": "哪一对只差一个音？"
           }
         ]
       },
       "guardian": {
         "type": "comprehensive",
-        "prompt": "You are a new student at Sunshine Primary School. Introduce yourself in at least 3 sentences. Say what you can and cannot do after school. Use 'and', 'but' and 'or' at least once each.",
+        "prompt": "Use what you learned about shopping to answer the guardian's questions.",
         "rubric": [
-          "Correctly used 'I can ...' at least twice",
-          "Correctly used 'I can't ...' at least once",
-          "Correctly used and / but / or",
-          "Included at least one activity word from this lesson (e.g. football, basketball, the violin, Chinese chess)"
+          "能用 Where do you want to go? 提问",
+          "能用 I want to go to the ... 回答场所",
+          "能用 What do you want to buy/do/eat? 提问与回答",
+          "认识至少 5 个购物场所及其活动"
+        ]
+      },
+      "transfer": {
+        "type": "writing",
+        "prompt": "现在把学到的句子用起来！给你的朋友写一封邮件，邀请他/她这周六一起去逛街（play date）。用上：Where do you want to go? / I want to go to the ... / What do you want to do? / I want to ...",
+        "example": "Dear Tom,\nThis Saturday, I want to go to Star Shopping Centre. I want to go to the sportswear shop. I want to buy some trainers. What do you want to do? Let's go together!\nYours, George",
+        "rubric": [
+          "用了 I want to go to the + 场所",
+          "用了 I want to + 动词（buy / watch / eat ...）",
+          "邀请了朋友一起（play date）",
+          "邮件格式基本正确（称呼 + 落款）"
         ]
       },
       "reward": {
-        "coins": 30,
-        "title": "校园活动小达人"
+        "coins": 40,
+        "title": "购物小达人"
       }
     },
     {

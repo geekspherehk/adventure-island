@@ -4,20 +4,25 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>三年级冒险岛</title>
-  <link rel="stylesheet" href="style.css?v=20260816-eng-kp" />
+  <link rel="stylesheet" href="style.css?v=20260821-ppt3" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏝️</text></svg>" />
 </head>
 <body>
   <div id="bg-deco"></div>
   <div id="confetti-layer"></div>
+  <!-- ===== 全局常驻骨架：顶栏（位置 + 轻量印记）===== -->
   <header id="topbar" class="hidden">
-    <div class="brand">🏝️ 三年级冒险岛</div>
-    <div class="stats">
-      <span id="stat-char">🧑</span>
-      <span class="coin">🪙 <b id="stat-coins">0</b></span>
-      <span id="stat-level" class="badge lvl-badge">Lv.1</span>
-      <span id="stat-title" class="badge">新手</span>
-      <span id="stat-pro" class="badge pro-badge hidden">PRO</span>
+    <div class="topbar-left">
+      <button id="btn-map" class="tb-map" type="button" title="冒险地图（家）" aria-label="冒险地图">🗺️</button>
+      <div class="tb-loc">
+        <div class="tb-kingdom" id="tb-kingdom">冒险岛</div>
+        <div class="tb-level" id="tb-level">选择你的角色</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <button id="btn-streak" class="tb-imprint" type="button" title="连胜天数">🔥 <b id="stat-streak">0</b></button>
+      <button id="btn-coins" class="tb-imprint" type="button" title="金币">🪙 <b id="stat-coins-top">0</b></button>
+      <button id="btn-bag" class="tb-imprint" type="button" title="背包">🎒</button>
     </div>
   </header>
 
@@ -26,71 +31,66 @@
     <section id="screen-start" class="screen">
       <h1 class="game-title">三年级冒险岛</h1>
       <p class="subtitle">知识库驱动的 AI 闯关学习之旅</p>
-      <h2 class="pick-h">选择你的角色</h2>
-      <div id="char-list" class="char-list"></div>
-      <button id="btn-start" class="btn-primary" disabled>开始冒险 →</button>
-      <div class="pro-box">
-        <span id="pro-status" class="pro-status">免费版 · 已校验题库</span>
-        <button id="btn-activate" class="btn-ghost btn-activate-pro">🔓 激活 Pro（AI 实时出题）</button>
-      </div>
-      <div class="pro-compare hidden" id="pro-compare">
-        <div class="pc-title">🆚 免费版 vs PRO 版</div>
-        <div class="pc-cols">
-          <div class="pc-col free">
-            <div class="pc-h">免费版 · 永久免费</div>
-            <ul>
-              <li>✅ 全部 48 关畅玩</li>
-              <li>✅ 人工校验题库（零错误风险）</li>
-              <li>✅ 守护兽战斗 · 错题洞穴</li>
-              <li>✅ 排行榜 · 称号收集</li>
-            </ul>
-          </div>
-          <div class="pc-col pro">
-            <div class="pc-h">PRO 版 <span class="pc-tag">推荐</span></div>
-            <ul>
-              <li>🌟 云端 AI 实时出新题</li>
-              <li>🌟 练习永不重复 · 难度自适应</li>
-              <li>🌟 同款正确性护栏保障</li>
-              <li>🌟 优先体验新功能</li>
-            </ul>
-          </div>
+      <div class="start-focus">
+        <h2 class="pick-h">选择你的角色</h2>
+        <div id="char-list" class="char-list">
+          <!-- 骨架占位，API 返回前展示 3 个 shimmer 卡片 -->
+          <div class="char-skeleton" aria-hidden="true"><div></div><div></div><div></div></div>
         </div>
-        <button class="btn-primary btn-activate-pro" id="btn-activate2" type="button">🔓 激活 PRO，解锁无限新题</button>
+        <button id="btn-start" class="btn-primary btn-start" disabled>开始冒险 →</button>
+        <p id="start-hint" class="start-hint">👆 先选一位小伙伴，再点开始冒险</p>
       </div>
-      <p class="hint">免费版使用已人工校验的题库（零风险）；激活 Pro 后解锁云端 AI 实时出题（带正确性护栏）。</p>
+
+      <div class="start-footnote">
+        <div class="pro-box">
+          <span id="pro-status" class="pro-status">免费版 · 已校验题库</span>
+          <button id="btn-activate" class="btn-ghost btn-sm" type="button">🔓 激活 Pro</button>
+        </div>
+        <div class="pro-compare hidden" id="pro-compare">
+          <div class="pc-title">🆚 免费版 vs PRO 版</div>
+          <div class="pc-cols">
+            <div class="pc-col free">
+              <div class="pc-h">免费版 · 永久免费</div>
+              <ul>
+                <li>✅ 全部 48 关畅玩</li>
+                <li>✅ 人工校验题库（零错误风险）</li>
+                <li>✅ 守护兽战斗 · 错题熔炉</li>
+                <li>✅ 排行榜 · 称号收集</li>
+              </ul>
+            </div>
+            <div class="pc-col pro">
+              <div class="pc-h">PRO 版 <span class="pc-tag">推荐</span></div>
+              <ul>
+                <li>🌟 云端 AI 实时出新题</li>
+                <li>🌟 练习永不重复 · 难度自适应</li>
+                <li>🌟 同款正确性护栏保障</li>
+                <li>🌟 优先体验新功能</li>
+              </ul>
+            </div>
+          </div>
+          <button class="btn-primary btn-activate-pro" id="btn-activate2" type="button">🔓 激活 PRO，解锁无限新题</button>
+        </div>
+        <p class="hint">免费版使用已人工校验的题库（零风险）；激活 Pro 后解锁云端 AI 实时出题（带正确性护栏）。</p>
+      </div>
     </section>
 
     <!-- 王国地图 -->
     <section id="screen-map" class="screen hidden">
       <h2 class="map-h">选择王国</h2>
       <div id="kingdom-list" class="kingdom-list"></div>
-      <div class="nav-row">
-        <button class="btn-ghost" data-go="cave">🕳️ 错题洞穴</button>
-        <button class="btn-ghost" data-go="pet">🐾 我的神兽</button>
-        <button class="btn-ghost" data-go="collection">🎴 图鉴</button>
-        <button class="btn-ghost" data-go="rank">🏆 排行榜</button>
-        <button class="btn-ghost" data-go="report">👨‍👩‍👧 家长报告</button>
-        <button class="btn-ghost" data-go="home">🏠 首页</button>
-      </div>
     </section>
+
+    <!-- 王国关卡地图 -->
+    <section id="screen-kingdom" class="screen hidden"></section>
 
     <!-- 关卡 -->
     <section id="screen-level" class="screen hidden">
-      <div class="level-top">
-        <button class="btn-ghost" id="btn-back-map">← 返回地图</button>
-      </div>
       <div id="level-title" class="level-title"></div>
       <div id="step-bar" class="step-bar"></div>
       <div id="level-body" class="level-body"></div>
     </section>
 
-    <!-- 错题洞穴 -->
-    <section id="screen-cave" class="screen hidden">
-      <h2>🕳️ 错题洞穴 · 黑化怪物</h2>
-      <p class="hint">把做错的题收进洞穴，定期讨伐重练，直到全部净化！</p>
-      <div id="cave-list" class="cave-list"></div>
-      <button class="btn-ghost" data-go="map">← 返回地图</button>
-    </section>
+    <!-- 错题洞穴已合并进「智慧熔炉」底部浮层，避免双套纠错入口 -->
 
     <!-- 排行榜 -->
     <section id="screen-rank" class="screen hidden">
@@ -114,7 +114,6 @@
       </div>
       <div id="ach-row" class="ach-row"></div>
       <div id="title-wall" class="title-wall"></div>
-      <button class="btn-ghost" data-go="map">← 返回地图</button>
     </section>
 
     <!-- 家长报告 -->
@@ -122,7 +121,6 @@
       <h2>👨‍👩‍👧 家长报告</h2>
       <p class="hint">本页帮助家长了解孩子的学习情况。数据仅存于本设备，可复制或下载分享。</p>
       <div id="report-body" class="report-body"></div>
-      <button class="btn-ghost" data-go="map">← 返回地图</button>
     </section>
 
     <!-- 我的神兽 -->
@@ -155,13 +153,58 @@
           <li>🔒 进度保存在本设备，换设备/清缓存会丢失，建议及时下载报告备份</li>
         </ul>
       </div>
-      <button class="btn-primary" id="guide-start" type="button">开始冒险 🚀</button>
+      <div class="guide-actions">
+        <button class="btn-ghost" id="guide-skip" type="button">跳过，自己逛逛 →</button>
+        <button class="btn-primary" id="guide-start" type="button">开始冒险 🚀</button>
+      </div>
     </div>
   </div>
 
-  <footer class="site-footer"><a href="#" id="link-guide">❓ 怎么玩</a></footer>
+  <!-- 地图即唯一“家”；关卡内 step-bar 为唯一进度条；纠错统一在「智慧熔炉」底部浮层 -->
+
+  <!-- ===== 背包滑入面板（顶栏印记的详情）===== -->
+  <aside id="bag-panel" class="drawer drawer-right hidden" aria-label="背包">
+    <div class="drawer-head">
+      <h2>🎒 背包</h2>
+      <button class="drawer-close" type="button" id="bag-close" aria-label="关闭">✕</button>
+    </div>
+    <div id="bag-body" class="bag-body">
+      <div class="bag-char"><span id="stat-char">🧑</span><span id="bag-char-name" class="bag-char-name">小冒险家</span></div>
+      <div class="bag-row"><span>🪙 金币</span><b id="stat-coins">0</b></div>
+      <div class="bag-row"><span>🎚️ 等级</span><b id="stat-level">Lv.1</b></div>
+      <div class="bag-row"><span>🏅 称号</span><b id="stat-title">新手</b></div>
+      <div class="bag-row"><span>✨ 身份</span><b id="stat-pro-badge">免费版</b></div>
+    </div>
+  </aside>
+
+  <!-- ===== 智慧熔炉：底部叠加层（答错就地炼化，不脱离主旅程）===== -->
+  <div id="forge-mask" class="sheet-mask hidden"></div>
+  <section id="forge-sheet" class="sheet hidden" aria-label="智慧熔炉">
+    <div class="sheet-head">
+      <span>🔥 智慧熔炉</span>
+      <button class="drawer-close" type="button" id="forge-close" aria-label="关闭">✕</button>
+    </div>
+    <div id="forge-body"></div>
+  </section>
+
+  <footer class="site-footer">
+    <a href="#" id="link-guide">❓ 怎么玩</a>
+    <span class="footer-dot">·</span>
+    <a href="#" class="btn-activate-pro">🔓 Pro 版</a>
+  </footer>
+
+  <!-- 全局底部导航：悬浮式图标 Dock，替代全宽底栏 -->
+  <nav id="global-nav" class="global-nav hidden" aria-label="主导航">
+    <button class="gn-btn active" data-go="map" type="button"><span class="gn-ico">🗺️</span><span class="gn-label">地图</span></button>
+    <button class="gn-btn" data-go="forge" type="button"><span class="gn-ico">🔥</span><span class="gn-label">熔炉</span></button>
+    <button class="gn-btn" data-go="pet" type="button"><span class="gn-ico">🐾</span><span class="gn-label">神兽</span></button>
+    <button class="gn-btn" data-go="collection" type="button"><span class="gn-ico">🎴</span><span class="gn-label">图鉴</span></button>
+    <button class="gn-btn" data-go="rank" type="button"><span class="gn-ico">🏆</span><span class="gn-label">排行</span></button>
+    <button class="gn-btn" data-go="report" type="button"><span class="gn-ico">📊</span><span class="gn-label">报告</span></button>
+  </nav>
+
   <div id="toast" class="toast hidden"></div>
   <script src="state-machine.js?v=20260812-review-gate"></script>
-  <script src="game.js?v=20260816-eng-kp"></script>
+  <script src="game.js?v=20260821-ppt3"></script>
 </body>
 </html>

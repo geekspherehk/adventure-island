@@ -40,6 +40,10 @@ videos/
 # 本地临时文件
 app/static/e.txt
 
+# 本地验证截图（历次 UI 迭代留档，勿提交）
+app/static/_*.png
+app/static/tmp_*.png
+
 # 本地环境变量
 .env
 

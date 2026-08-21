@@ -16,12 +16,13 @@
   // 五阶段学习模型（A2 护栏、B2 状态层的语义底座）
   var PHASES = ['learn', 'practice', 'test', 'remediate', 'transfer'];
 
-  // 现有 4 步 UI 与五阶段的映射：remediate 内嵌于 practice/test（答错即兜底）
+  // 五步法 UI 与五阶段的映射（学→练→测→纠→迁），每一步都成为独立一屏
   var STEPS = [
     { label: '① 知识碎片', phases: ['learn'] },
-    { label: '② 试炼之地', phases: ['practice', 'test'] },
-    { label: '③ 守护兽', phases: ['transfer'] },
-    { label: '④ 通关奖励', phases: ['reward'] }
+    { label: '② 试炼之地', phases: ['practice'] },
+    { label: '③ 守护兽测验', phases: ['test'] },
+    { label: '④ 智慧熔炉', phases: ['remediate'] },
+    { label: '⑤ 跨岛迁移', phases: ['transfer'] }
   ];
 
   function phaseForStep(step) {

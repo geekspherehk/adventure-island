@@ -90,8 +90,8 @@
             "desc": "翱翔云端之上，俯瞰科学与大千世界",
             "file": "common_sense.json",
             "levels": [
-                {"level": 1, "title": "植物的一生", "reviewed": true, "locked": true},
-                {"level": 2, "title": "动物的特征", "reviewed": true, "locked": true},
+                {"level": 1, "title": "消化系統", "reviewed": true, "locked": false},
+                {"level": 2, "title": "識飲識食", "reviewed": true, "locked": false},
                 {"level": 3, "title": "天气与季节", "reviewed": true, "locked": true},
                 {"level": 4, "title": "我们的身体", "reviewed": true, "locked": true},
                 {"level": 5, "title": "水与溶解", "reviewed": true, "locked": true},

@@ -100,22 +100,23 @@
   function injectBgDeco() {
     const layer = $("#bg-deco");
     if (!layer || layer.childElementCount) return;
-    const clouds = 5, stars = 14;
+    const clouds = 5, stars = 10;
     for (let i = 0; i < clouds; i++) {
       const c = document.createElement("div");
       c.className = "bg-cloud";
-      const s = 50 + Math.random() * 60;
-      c.style.width = s + "px"; c.style.height = s * 0.6 + "px";
-      c.style.top = 6 + Math.random() * 70 + "vh";
-      c.style.animationDuration = 38 + Math.random() * 30 + "s";
-      c.style.animationDelay = -Math.random() * 40 + "s";
+      const s = 36 + Math.random() * 44;
+      c.style.width = s + "px"; c.style.height = s * 0.55 + "px";
+      // 云朵只在顶部飘，避免遮挡中部内容
+      c.style.top = 2 + Math.random() * 22 + "vh";
+      c.style.animationDuration = 42 + Math.random() * 32 + "s";
+      c.style.animationDelay = -Math.random() * 45 + "s";
       layer.appendChild(c);
     }
     for (let i = 0; i < stars; i++) {
       const s = document.createElement("div");
       s.className = "bg-star"; s.textContent = "✦";
       s.style.left = Math.random() * 100 + "vw";
-      s.style.top = Math.random() * 100 + "vh";
+      s.style.top = Math.random() * 55 + "vh";
       s.style.animationDelay = -Math.random() * 3 + "s";
       layer.appendChild(s);
     }
@@ -148,7 +149,7 @@
   // index.json 王国 subject 与数据文件/守护兽 key 的兼容映射（math/common 为旧别名）
   const SUBJECT_ALIAS = { math: "math_volcano", common: "common_sense", english: "english", chinese: "chinese" };
   // 資源版本號：每次更新數據或靜態檔時遞增，強制瀏覽器刷新快取
-  const ASSET_VERSION = "20260816-eng-kp";
+  const ASSET_VERSION = "20260821-ppt3";
   function gkey(subject) { return SUBJECT_ALIAS[subject] || subject; }
   const ENCOURAGE = [
     "别灰心，看解析就懂啦～", "错一次没关系，怪兽已经被记下了！",
@@ -372,6 +373,8 @@
         document.querySelectorAll(".char-card").forEach((x) => x.classList.remove("sel"));
         card.classList.add("sel");
         $("#btn-start").disabled = false;
+        const sh = $("#start-hint");
+        if (sh) sh.textContent = "准备好了吗？点击开始冒险！";
       });
       list.appendChild(card);
     });
@@ -439,8 +442,59 @@
       donateWrap.classList.toggle("hidden");
     });
   }
-  function renderMap() {
-    const list = $("#kingdom-list");
+  // 关卡 tile 构建（地图预览与王国详情复用）
+  function buildLevelTile(kd, lv, cleared, curState) {
+    const i = lv.level;
+    const isUnreviewed = lv.reviewed === false;
+    const isLocked = !!lv.locked || isUnreviewed;
+    const isDone = cleared.includes(i);
+    const isOpen = isUnlocked(kd.subject, i);
+    let cls = "lv-tile", icon = "", label = "", stars = "";
+    if (isLocked) {
+      cls += " locked";
+      icon = isUnreviewed ? ICONS.unreviewed : ICONS.lock;
+      label = isUnreviewed ? "待审·暂未开放" : "即将开放";
+    }
+    else if (isDone) {
+      const st = (save.stars[kd.subject] || {})[i] || 0;
+      stars = st ? "★".repeat(st) : "";
+      if (st >= MASTERY_STARS) { cls += " done"; icon = ICONS.done; label = lv.title; }
+      else { cls += " done weak"; icon = ICONS.done; label = lv.title + " · 待巩固"; }
+    }
+    else if (isOpen) {
+      cls += " open"; icon = ICONS.play; label = lv.title;
+      if (!isDone && curState && !curState.marked) { cls += " cur"; curState.marked = true; }
+    }
+    else {
+      cls += " plock"; icon = ICONS.lock;
+      const missing = prereqOf(kd.subject, i).filter((p) => !isMastered(p.subject, p.level));
+      label = missing.length ? "需先掌握：" + missing.map((p) => titleOf(p.subject, p.level)).join("、") : "需先掌握上一关 ⭐⭐";
+    }
+    return '<button type="button" class="' + cls + '"' +
+      ' data-subject="' + escapeHtml(kd.subject) + '"' +
+      ' data-level="' + i + '"' +
+      ' data-locked="' + isLocked + '"' +
+      ' data-open="' + isOpen + '">' +
+      '<span class="lv-num">第' + i + '关</span>' +
+      '<span class="lv-icon">' + icon + '</span>' +
+      '<span class="lv-label">' + escapeHtml(label) + '</span>' +
+      '<span class="lv-stars">' + stars + '</span>' +
+      '</button>';
+  }
+
+  function bindLevelTile(btn) {
+    btn.addEventListener("click", () => {
+      const subject = btn.dataset.subject;
+      const level = parseInt(btn.dataset.level, 10);
+      if (btn.dataset.locked === "true") { toast("该关卡暂未开放，敬请期待 🔒"); return; }
+      if (btn.dataset.open !== "true") { toast("先把前面的关卡练到 2★ 掌握，就能解锁啦～"); return; }
+      openLevel(subject, level);
+    });
+  }
+
+  const PREVIEW_LEVELS = 7;
+  function renderMap(targetList) {
+    const list = targetList || $("#kingdom-list");
     list.innerHTML = "";
     if (!isPaid && isAllCleared()) renderClearedBanner(list);
     apiData.kingdoms.forEach((kd) => {
@@ -450,47 +504,6 @@
       const card = document.createElement("div");
       card.className = "kingdom-card";
       card.setAttribute("data-k", kd.subject);
-      let grid = '<div class="lv-grid">';
-      let curMarked = false;
-      allLevels.forEach((lv) => {
-        const i = lv.level;
-        const isUnreviewed = lv.reviewed === false;
-        const isLocked = !!lv.locked || isUnreviewed;
-        const isDone = cleared.includes(i);
-        const isOpen = isUnlocked(kd.subject, i);
-        let cls = "lv-tile", icon = "", label = "", stars = "";
-        if (isLocked) {
-          cls += " locked";
-          icon = isUnreviewed ? ICONS.unreviewed : ICONS.lock;
-          label = isUnreviewed ? "待审·暂未开放" : "即将开放";
-        }
-        else if (isDone) {
-          const st = (save.stars[kd.subject] || {})[i] || 0;
-          stars = st ? "★".repeat(st) : "";
-          if (st >= MASTERY_STARS) {
-            cls += " done"; icon = ICONS.done; label = lv.title;
-          } else {
-            cls += " done weak"; icon = ICONS.done; label = lv.title + " · 待巩固";
-          }
-        }
-        else if (isOpen) { cls += " open"; icon = ICONS.play; label = lv.title; if (!isDone && !curMarked) { cls += " cur"; curMarked = true; } }
-        else {
-          cls += " plock"; icon = ICONS.lock;
-          const missing = prereqOf(kd.subject, i).filter((p) => !isMastered(p.subject, p.level));
-          label = missing.length ? "需先掌握：" + missing.map((p) => titleOf(p.subject, p.level)).join("、") : "需先掌握上一关 ⭐⭐";
-        }
-        grid += '<button type="button" class="' + cls + '"' +
-          ' data-subject="' + escapeHtml(kd.subject) + '"' +
-          ' data-level="' + i + '"' +
-          ' data-locked="' + isLocked + '"' +
-          ' data-open="' + isOpen + '">' +
-          '<span class="lv-num">第' + i + '关</span>' +
-          '<span class="lv-icon">' + icon + '</span>' +
-          '<span class="lv-label">' + escapeHtml(label) + '</span>' +
-          '<span class="lv-stars">' + stars + '</span>' +
-          '</button>';
-      });
-      grid += '</div>';
       const kEmoji = kd.emoji || (GUARDIANS[gkey(kd.subject)] || {}).emoji || "🏰";
       card.innerHTML =
         '<div class="k-head">' +
@@ -499,19 +512,63 @@
         '<div class="k-name">' + escapeHtml(kd.kingdom) + '</div>' +
         '<div class="k-desc">' + escapeHtml(kd.desc || "") + '</div>' +
         '</div>' +
-        '<div class="k-progress">' + openCount + '/12 已开放</div>' +
-        '</div>' + grid;
+        '<div class="k-progress">' + openCount + '/' + allLevels.length + ' 已开放</div>' +
+        '</div>' +
+        '<div class="lv-grid"></div>';
+      const grid = card.querySelector(".lv-grid");
+      const curState = { marked: false };
+      allLevels.slice(0, PREVIEW_LEVELS).forEach((lv) => {
+        grid.insertAdjacentHTML("beforeend", buildLevelTile(kd, lv, cleared, curState));
+      });
+      if (allLevels.length > PREVIEW_LEVELS) {
+        grid.insertAdjacentHTML("beforeend",
+          '<button type="button" class="lv-tile more-tile" data-subject="' + escapeHtml(kd.subject) + '">' +
+          '<span class="lv-num">关卡</span>' +
+          '<span class="lv-icon">➡️</span>' +
+          '<span class="lv-label">更多关卡</span>' +
+          '<span class="lv-stars"></span>' +
+          '</button>');
+      }
       list.appendChild(card);
     });
-    list.querySelectorAll(".lv-tile").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const subject = btn.dataset.subject;
-        const level = parseInt(btn.dataset.level, 10);
-        if (btn.dataset.locked === "true") { toast("该关卡暂未开放，敬请期待 🔒"); return; }
-        if (btn.dataset.open !== "true") { toast("先把前面的关卡练到 2★ 掌握，就能解锁啦～"); return; }
-        openLevel(subject, level);
-      });
+    list.querySelectorAll(".lv-tile:not(.more-tile)").forEach(bindLevelTile);
+    list.querySelectorAll(".more-tile").forEach((btn) => {
+      btn.addEventListener("click", () => openKingdom(btn.dataset.subject));
     });
+  }
+
+  let pendingKingdom = null;
+  function openKingdom(subject) {
+    pendingKingdom = subject;
+    showScreen("kingdom");
+  }
+
+  function renderKingdom(subject) {
+    const kd = apiData.kingdoms.find((x) => x.subject === subject);
+    const screen = $("#screen-kingdom");
+    if (!kd) { screen.innerHTML = '<p class="hint">王国不存在</p>'; return; }
+    const allLevels = kd.levels || [];
+    const cleared = save.cleared[kd.subject] || [];
+    const openCount = allLevels.filter((l) => !l.locked && l.reviewed !== false).length;
+    const kEmoji = kd.emoji || (GUARDIANS[gkey(kd.subject)] || {}).emoji || "🏰";
+    screen.innerHTML =
+      '<div class="kdetail-head">' +
+      '<button class="btn-ghost" id="kdetail-back" type="button">← 返回地图</button>' +
+      '<div class="kdetail-title">' +
+      '<span class="kdetail-emoji">' + kEmoji + '</span>' +
+      '<div><div class="kdetail-name">' + escapeHtml(kd.kingdom) + '</div>' +
+      '<div class="kdetail-desc">' + escapeHtml(kd.desc || "") + '</div></div>' +
+      '</div>' +
+      '<div class="kdetail-progress">' + openCount + '/' + allLevels.length + ' 已开放</div>' +
+      '</div>' +
+      '<div class="lv-grid kdetail-grid"></div>';
+    const grid = screen.querySelector(".kdetail-grid");
+    const curState = { marked: false };
+    allLevels.forEach((lv) => {
+      grid.insertAdjacentHTML("beforeend", buildLevelTile(kd, lv, cleared, curState));
+    });
+    screen.querySelector("#kdetail-back").addEventListener("click", () => showScreen("map"));
+    grid.querySelectorAll(".lv-tile").forEach(bindLevelTile);
   }
 
   // ---------------- 关卡 ----------------
@@ -520,9 +577,10 @@
     const lvMeta = k && (k.levels || []).find((l) => l.level === level);
     if (lvMeta && lvMeta.locked) { toast("该关卡暂未开放，敬请期待 🔒"); return; }
     if (lvMeta && lvMeta.reviewed === false) { toast("该关卡待审核，暂未开放 🚧"); return; }
-    current = { subject, level, data: null, gen: null, step: 0, maxStep: 0, trialTier: 0, trialCorrect: 0, trialTotal: 0, opening: "" };
+    current = { subject, level, data: null, gen: null, step: 0, maxStep: 0, trialTier: 0, trialCorrect: 0, trialTotal: 0, opening: "", levelWrong: [] };
     Cloud.track("level_enter", { subject, level });   // B6 埋点
     showScreen("level");
+    closeDrawers();
     $("#level-title").textContent = `第${level}关 · 加载中…`;
     $("#level-body").innerHTML = '<div class="loading-wrap"><div class="spinner"></div><div class="loading-text">正在加载关卡，马上就好 ⏳</div></div>';
     let meta = { emoji: "", kingdom: "" }, lvObj = null, gen = null, kb = null;
@@ -551,16 +609,18 @@
     current.data = lvObj;
     current.gen = gen;
     current.opening = (kb && kb.opening) || "";
+    setLocation(meta.kingdom, `第${level}关 · ${lvObj.title}`);
     // B2 断点续学：本关有进行中的会话且尚未通关 → 直接恢复到原阶段，跳过串场剧情
-    const sess = getLevelSession(subject, level);
-    if (sess && !(save.cleared[subject] || []).includes(level)) {
-      Object.assign(current, sess);
-      renderStep();
-      return;
-    }
     const subjEmoji = meta.emoji || (GUARDIANS[gkey(subject)] || {}).emoji || "📘";
     $("#level-title").textContent =
       `${subjEmoji} ${meta.kingdom} · 第${level}关：${lvObj.title}`;
+    const sess = getLevelSession(subject, level);
+    if (sess && !(save.cleared[subject] || []).includes(level)) {
+      Object.assign(current, sess);
+      setLocation(kingdomName(subject), titleOf(subject, level));
+      renderStep();
+      return;
+    }
     // 关卡串场剧情（intro）
     const st = (lvObj && lvObj.story) || {};
     let introText = st.intro || `${meta.kingdom} 第${level}关：${lvObj.title}。把学到的本领用上吧！`;
@@ -626,7 +686,8 @@
     if (current.step === 0) renderFragment(b);
     else if (current.step === 1) { current.trialTier = 0; renderTrial(b); }
     else if (current.step === 2) renderGuardianBattle(b);
-    else if (current.step === 3) renderReward(b);
+    else if (current.step === 3) renderRemediate(b);
+    else if (current.step === 4) renderTransfer(b);
   }
 
   // 兩級結構：單元=章，知識卡=站。每站 = 學知識 → 看該卡視頻 → 做該卡練習。
@@ -684,10 +745,10 @@
 
       // 章導入
       if (st.kind === "intro") {
-        const plot = k.plot ? '<p class="fragment-plot">' + escapeHtml(k.plot) + "</p>" : "";
+        const plot = k.plot ? '<p class="fragment-plot">' + kcRich(k.plot) + "</p>" : "";
         const html = '<div class="fragment-bubble">' +
           '<div class="fragment-emoji">' + escapeHtml(k.emoji || "📖") + "</div>" + plot +
-          '<p class="fragment-lead">' + escapeHtml(k.fragment || "") + "</p>" +
+          '<p class="fragment-lead">' + kcRich(k.fragment || "") + "</p>" +
           '<div class="kcards-intro">📚 本關共 ' + total + ' 站，逐屏學知識 → 看視頻 → 做練習：</div>' +
           "</div>";
         b.innerHTML = html;
@@ -706,9 +767,9 @@
           '<div class="station-head">📍 第 ' + (ci + 1) + " / " + total + " 站 · " + escapeHtml(c.title || ("第 " + (ci + 1) + " 節")) + "</div>" +
           '<div class="kcard">' +
             '<div class="kcard-title">' + escapeHtml(c.title || "") + "</div>" +
-            '<div class="kcard-body">' + escapeHtml(c.body || "") + "</div>" +
-            (c.tip ? '<div class="kcard-tip">提示：' + escapeHtml(c.tip) + "</div>" : "") +
-            (c.example ? '<div class="kcard-example"><div class="kcard-example-lab">例子</div><div class="kcard-example-body">' + escapeHtml(c.example) + "</div></div>" : "") +
+            '<div class="kcard-body">' + kcRich(c.body) + "</div>" +
+            (c.tip ? '<div class="kcard-tip">提示：' + kcRich(c.tip) + "</div>" : "") +
+            (c.example ? '<div class="kcard-example"><div class="kcard-example-lab">例子</div><div class="kcard-example-body">' + kcRich(c.example) + "</div></div>" : "") +
           "</div></div>";
         b.innerHTML = html;
         let label;
@@ -747,6 +808,17 @@
     draw();
   }
 
+  // 講解文字富文本：把 **重點** 標記為高亮（加粗+醒目色），
+  // 把換行變成 PPT 式逐行段落。用於「知識碎片」的講解頁。
+  function kcRich(text) {
+    const lines = String(text || "").split("\n");
+    return lines.map((line) => {
+      const safe = escapeHtml(line);
+      const hl = safe.replace(/\*\*(.+?)\*\*/g, '<span class="kc-key">$1</span>');
+      return '<p class="kc-line">' + hl + "</p>";
+    }).join("");
+  }
+
   function renderFragment(b) {
     const k = current.data.knowledge || {};
     const cards = (k.cards || []).filter((c) => c && (c.title || c.body));
@@ -755,13 +827,34 @@
     // 即使知識卡自帶 practice，也不在知識碎片內出題，避免與試煉之地混淆、並確保試煉之地必經。
     if (cards.length) { renderLinearKnowledge(b); return; }
 
-    // 無知識卡：舊結構（直接顯示要點）
+    // 無知識卡：舊結構（直接顯示要點）+ Lesson 3 風格詞彙卡 / 句型
     const plot = k.plot ? `<p class="fragment-plot">${escapeHtml(k.plot)}</p>` : "";
+    const vocabHtml = (k.vocab && k.vocab.length) ? (
+      `<div class="vocab-section"><div class="sub-h">🛒 本课词汇卡 · Vocabulary</div>` +
+      `<div class="vocab-grid">` +
+      k.vocab.map((v) =>
+        `<div class="vocab-card"><div class="vocab-emoji">${escapeHtml(v.emoji || "📘")}</div>` +
+        `<div class="vocab-en">${escapeHtml(v.en)}</div>` +
+        `<div class="vocab-cn">${escapeHtml(v.cn || "")}</div>` +
+        (v.act ? `<div class="vocab-act">${escapeHtml(v.act)}</div>` : "") +
+        `</div>`).join("") +
+      `</div></div>`
+    ) : "";
+    const patHtml = (k.patterns && k.patterns.length) ? (
+      `<div class="pat-section"><div class="sub-h">💬 重点句型 · Key Patterns</div>` +
+      k.patterns.map((p) =>
+        `<div class="pat-card"><div class="pat-q">${escapeHtml(p.q)}</div>` +
+        `<div class="pat-a">${escapeHtml(p.a)}</div>` +
+        (p.ex ? `<div class="pat-ex">${escapeHtml(p.ex)}</div>` : "") +
+        `</div>`).join("") +
+      `</div>`
+    ) : "";
     let html = `<div class="fragment-bubble">` +
       `<div class="fragment-emoji">${escapeHtml(k.emoji || "📖")}</div>` + plot +
       `<p class="fragment-lead">${escapeHtml(k.fragment || "")}</p>` +
       `<div class="points">${(k.points || []).map((p, i) =>
         `<span class="point-chip" style="animation-delay:${i * 0.08}s">${escapeHtml(p)}</span>`).join("")}</div>` +
+      vocabHtml + patHtml +
       `<button class="btn-next" id="frag-next">進入試煉之地 ⚔️</button></div>`;
     b.innerHTML = html;
     $("#frag-next").addEventListener("click", () => { playSfx("click"); current.step = 1; renderStep(); });
@@ -797,10 +890,10 @@
       const st = seq[idx];
 
       if (st.kind === "intro") {
-        const plot = k.plot ? '<p class="fragment-plot">' + escapeHtml(k.plot) + "</p>" : "";
+        const plot = k.plot ? '<p class="fragment-plot">' + kcRich(k.plot) + "</p>" : "";
         const html = '<div class="fragment-bubble">' +
           '<div class="fragment-emoji">' + escapeHtml(k.emoji || "📖") + "</div>" + plot +
-          '<p class="fragment-lead">' + escapeHtml(k.fragment || "") + "</p>" +
+          '<p class="fragment-lead">' + kcRich(k.fragment || "") + "</p>" +
           '<div class="kcards-intro">📚 本關共 ' + total + ' 節知識，逐屏學習：</div>' +
           "</div>";
         b.innerHTML = html;
@@ -818,9 +911,9 @@
           '<div class="station-head">📍 第 ' + (ci + 1) + " / " + total + " 節 · " + escapeHtml(c.title || ("第 " + (ci + 1) + " 節")) + "</div>" +
           '<div class="kcard">' +
             '<div class="kcard-title">' + escapeHtml(c.title || "") + "</div>" +
-            '<div class="kcard-body">' + escapeHtml(c.body || "") + "</div>" +
-            (c.tip ? '<div class="kcard-tip">提示：' + escapeHtml(c.tip) + "</div>" : "") +
-            (c.example ? '<div class="kcard-example"><div class="kcard-example-lab">例子</div><div class="kcard-example-body">' + escapeHtml(c.example) + "</div></div>" : "") +
+            '<div class="kcard-body">' + kcRich(c.body) + "</div>" +
+            (c.tip ? '<div class="kcard-tip">提示：' + kcRich(c.tip) + "</div>" : "") +
+            (c.example ? '<div class="kcard-example"><div class="kcard-example-lab">例子</div><div class="kcard-example-body">' + kcRich(c.example) + "</div></div>" : "") +
           "</div></div>";
         b.innerHTML = html;
         const label = c.video ? "看視頻 ▶" : ((ci + 1 === total) ? "進入試煉之地 ⚔️" : "下一節 ▶");
@@ -844,7 +937,7 @@
     draw();
   }
 
-  function renderQuestionCard(q, onAnswered, earnCoins) {
+  function renderQuestionCard(q, onAnswered, earnCoins, countStats) {
     const card = document.createElement("div");
     card.className = "q-card";
     const t = document.createElement("div"); t.className = "q-text"; t.textContent = q.q;
@@ -895,8 +988,8 @@
         showRes("✅ 答对了！", "var(--green)");
         showExplain();
         if (earnCoins) addCoins(TRIAL_COIN, card);
-        if (attempts === 0) current.trialCorrect++;
-        current.trialTotal++;
+        if (attempts === 0 && countStats !== false) current.trialCorrect++;
+        if (countStats !== false) current.trialTotal++;
         onAnswered(true);
         return;
       }
@@ -925,6 +1018,7 @@
         showExplain();
         showEncourage();
         addWrong(q);
+        openForgeForWrong(q); // 答错就地滑入熔炉，不脱离主旅程
         current.trialTotal++;
         onAnswered(false);
       }
@@ -1310,10 +1404,10 @@
       $("#b-reward").addEventListener("click", () => {
         playSfx("click");
         const st = (current.data && current.data.story) || {};
-        const postText = st.guardian_post || `${gi.emoji}『${gi.name}』心服口服，把宝藏交给了你！`;
+        const postText = st.guardian_post || `${gi.emoji}『${gi.name}』心服口服，把宝藏交给了你！接下来进入『智慧熔炉』，把刚才答错的题炼透。`;
         renderCutscene(b, {
-          icon: gi.emoji, title: "🏆 守护兽臣服",
-          text: postText, cta: "领取奖励 🎁",
+          icon: gi.emoji, title: "🏆 守护兽被击败！",
+          text: postText, cta: "进入智慧熔炉 🔥",
           onCta: () => { current.step = 3; renderStep(); },
         });
       });
@@ -1434,6 +1528,89 @@
     toast("通关奖励已入账！");
   }
 
+  // ---------------- ④ 智慧熔炉（纠 / remediate）----------------
+  // 把本关答错的题集中重练，答对即移出「本关错题」；全部清空即掌握。
+  function renderRemediate(b) {
+    const wrong = (current.levelWrong || []).slice();
+    if (!wrong.length) {
+      b.innerHTML =
+        `<div class="remediate-box all-master">` +
+        `<div class="rem-emoji">🎉</div>` +
+        `<div class="rem-title">本关全部做对，无需补救！</div>` +
+        `<p class="rem-sub">你的薄弱点已经清零，直接进入「跨岛迁移」挑战吧。</p>` +
+        `<button class="btn-next" id="rem-next">前往跨岛迁移 🧭</button>` +
+        `</div>`;
+      $("#rem-next").addEventListener("click", () => { playSfx("click"); current.step = 4; renderStep(); });
+      return;
+    }
+    let idx = 0;
+    function draw() {
+      const total = wrong.length;
+      b.innerHTML = `<div class="tier-h">④ 智慧熔炉 · 纠偏补漏</div>` +
+        `<div class="rem-intro">本关有 <b>${total}</b> 道题需要再练，把薄弱点炼透就掌握啦 🔥</div>`;
+      const box = document.createElement("div"); box.id = "rem-q"; b.appendChild(box);
+      const el = renderQuestionCard(wrong[idx], (correct) => {
+        if (correct) {
+          current.levelWrong = (current.levelWrong || []).filter((w) => w.q !== wrong[idx].q);
+          // 同步从全局错题（地图「熔炉」）移除，避免重复
+          save.wrong = (save.wrong || []).filter((w) =>
+            !(w.subject === current.subject && w.level === current.level && w.q === wrong[idx].q));
+          persist(); saveLevelSession();
+        }
+        if (idx + 1 < total) { idx++; draw(); } else { batchEnd(); }
+      }, false, false);
+      box.appendChild(el);
+    }
+    function batchEnd() {
+      b.innerHTML = `<div class="tier-h">🔥 熔炉炼成！</div>` +
+        `<div class="rem-intro">薄弱点已清空，你已经掌握本关重点。</div>`;
+      const go = document.createElement("button");
+      go.className = "btn-next"; go.textContent = "前往跨岛迁移 🧭";
+      go.addEventListener("click", () => { playSfx("click"); current.step = 4; renderStep(); });
+      b.appendChild(go);
+    }
+    draw();
+  }
+
+  // ---------------- ⑤ 跨岛迁移（迁 / transfer）----------------
+  // 把本课本领用到一个新场景；有 transfer 字段按类型渲染，否则通用兜底（兼容旧关卡）。
+  function renderTransfer(b) {
+    const t = (current.data && current.data.transfer) || null;
+    const host = b;
+    function toReward() { playSfx("click"); renderReward(host); }
+    if (!t) {
+      const pts = (current.data.knowledge && current.data.knowledge.points) || [];
+      b.innerHTML =
+        `<div class="transfer-box">` +
+        `<div class="tier-h">⑤ 跨岛迁移 · 学以致用</div>` +
+        `<div class="transfer-intro">太棒了！最后一步：把刚才学到的本领，用到一个新场景里。</div>` +
+        `<div class="transfer-task">🧭 迁移挑战：请用本课学到的内容，造 2–3 个句子描述「你周末想去哪里、想做什么」。</div>` +
+        (pts.length ? `<div class="transfer-hint">💡 提示：可参考本课要点 —— ${pts.slice(0, 3).map((x) => escapeHtml(x)).join("；")}</div>` : "") +
+        `<textarea class="transfer-area" id="transfer-area" placeholder="例如：I want to go to the book shop. I want to buy a comic. ..."></textarea>` +
+        `<button class="btn-next" id="tr-go">完成，领取奖励 🎁</button>` +
+        `</div>`;
+      $("#tr-go").addEventListener("click", toReward);
+      return;
+    }
+    const type = t.type || "writing";
+    const rubricHtml = (t.rubric && t.rubric.length) ?
+      `<div class="self-check"><b>📝 对照要点，勾选你做到了的：</b>` +
+      `<ul class="check-list">` +
+      t.rubric.map((r) => `<li><label class="sc-item"><input type="checkbox" class="sc-box"> <span>${escapeHtml(r)}</span></label></li>`).join("") +
+      `</ul><div class="self-check-tip" id="sc-tip">✅ 全部勾上，就说明你真正掌握啦！</div></div>` : "";
+    b.innerHTML =
+      `<div class="transfer-box">` +
+      `<div class="tier-h">⑤ 跨岛迁移 · 学以致用</div>` +
+      `<div class="transfer-intro">${escapeHtml(t.prompt || "把学到的本领用到一个新场景里。")}</div>` +
+      (t.example ? `<div class="transfer-example"><div class="kcard-example-lab">参考示例</div><div class="kcard-example-body">${escapeHtml(t.example).replace(/\n/g, "<br>")}</div></div>` : "") +
+      (type === "writing" ? `<textarea class="transfer-area" id="transfer-area" placeholder="在这里写一写吧～"></textarea>` : "") +
+      rubricHtml +
+      `<button class="btn-next" id="tr-go">完成，领取奖励 🎁</button>` +
+      `</div>`;
+    $("#tr-go").addEventListener("click", toReward);
+    if (rubricHtml) b.querySelectorAll(".sc-box").forEach((c) => c.addEventListener("change", updateSelfCheck));
+  }
+
   function addWrong(q) {
     const item = {
       subject: current.subject, level: current.level,
@@ -1441,6 +1618,12 @@
     };
     const dup = save.wrong.find((w) => w.subject === item.subject && w.level === item.level && w.q === item.q);
     if (!dup) save.wrong.push(item);
+    // 同时收集到「本关错题」，供 ④ 智慧熔炉（纠）步骤重练
+    if (!current) { persist(); return; }
+    current.levelWrong = current.levelWrong || [];
+    if (!current.levelWrong.some((w) => w.q === q.q)) {
+      current.levelWrong.push({ q: q.q, options: q.options, answer: q.answer, explain: q.explain });
+    }
     persist();
   }
   // 击败守护兽首次通关：解锁该科神兽收藏卡，返回是否本次新解锁
@@ -1458,58 +1641,9 @@
   }
 
   // ---------------- 错题洞穴 ----------------
-  function renderCave() {
-    const list = $("#cave-list");
-    if (!save.wrong.length) {
-      list.innerHTML = '<div class="empty-tip">洞穴空空如也，没有黑化怪物～保持战绩！' +
-        (isPaid ? '' : '<br><span class="cave-pro">想要更多挑战？激活 <b>PRO</b> 解锁 AI 实时新题 🌟</span>') +
-        '</div>';
-      return;
-    }
-    list.innerHTML = "";
-    save.wrong.forEach((w, idx) => {
-      const item = document.createElement("div");
-      item.className = "cave-item";
-      item.innerHTML =
-        `<div class="cave-q">${escapeHtml(w.q)}</div>` +
-        `<div class="cave-meta">${escapeHtml(kingdomName(w.subject))} · 第${w.level}关</div>`;
-      const btn = document.createElement("button");
-      btn.className = "btn-fight"; btn.textContent = "⚔️ 讨伐";
-      btn.addEventListener("click", () => fightWrong(w, idx));
-      item.appendChild(btn);
-      list.appendChild(item);
-    });
-  }
+  // renderCave 已移除：错题洞穴整页合并进「智慧熔炉」底部浮层（见 renderForgeIndex/forgeFight）
 
-  function fightWrong(w, idx) {
-    const list = $("#cave-list");
-    list.innerHTML = "";
-    const back = document.createElement("button");
-    back.className = "btn-ghost"; back.textContent = "← 返回洞穴";
-    back.addEventListener("click", renderCave);
-    list.appendChild(back);
-    const card = renderQuestionCard(w, (correct) => {
-      if (correct) {
-        save.wrong.splice(idx, 1); persist();
-        playSfx("right"); playPraise();
-        toast("🧹 怪物净化成功！");
-        setTimeout(renderCave, 700);
-      }
-    });
-    list.appendChild(card);
-    if (!isPaid) {
-      const note = document.createElement("div");
-      note.className = "cave-pro-practice";
-      note.innerHTML =
-        '<span class="cpp-emoji">🌟</span>' +
-        '<div class="cpp-body">' +
-        '<div class="cpp-title">想彻底掌握这个知识点？</div>' +
-        '<div class="cpp-sub">激活 <b>PRO</b>，AI 会生成 <b>更多同类题</b> 帮你反复巩固，真正确认是否已掌握。</div>' +
-        '</div>' +
-        '<button type="button" class="btn-primary btn-activate-pro">🔓 激活 PRO</button>';
-      list.appendChild(note);
-    }
-  }
+  // fightWrong 已移除：整页洞穴战斗合并进熔炉叠加层（见 forgeFight）
 
   // ---------------- 排行榜 ----------------
   function renderRank() {
@@ -1538,32 +1672,35 @@
 
   // ---------------- 通用 ----------------
   function updateTopbar() {
-    $("#topbar").classList.remove("hidden");
     const ch = apiData.characters.find((c) => c.id === save.character);
     $("#stat-char").textContent = ch ? ch.emoji : "🧑";
+    $("#bag-char-name").textContent = (ch && ch.name) || "小冒险家";
     $("#stat-coins").textContent = save.coins || 0;
+    if ($("#stat-coins-top")) $("#stat-coins-top").textContent = save.coins || 0;
     const lastTitle = save.titles[save.titles.length - 1];
     $("#stat-title").textContent = lastTitle || "新手";
-    const lvl = $("#stat-level");
-    if (lvl) lvl.textContent = "Lv." + (save.level || 1);
+    $("#stat-level").textContent = "Lv." + (save.level || 1);
+    $("#stat-streak").textContent = save.streak || 0;
+    $("#stat-pro-badge").textContent = isPaid ? "PRO" : "免费版";
   }
 
   // ---------------- Pro 激活 / 模式状态 ----------------
   function updateProUI() {
     const st = $("#pro-status");
     const btn = $("#btn-activate");
-    const badge = $("#stat-pro");
     const cmp = $("#pro-compare");
+    const badge = $("#stat-pro-badge");
     if (isPaid) {
       if (st) { st.textContent = "PRO 已激活 · AI 实时出题"; st.classList.add("pro-on"); }
       if (btn) btn.classList.add("hidden");
-      if (badge) badge.classList.remove("hidden");
+      if (badge) badge.textContent = "PRO";
       if (cmp) cmp.classList.add("hidden");
     } else {
       if (st) { st.textContent = "免费版 · 已校验题库"; st.classList.remove("pro-on"); }
       if (btn) btn.classList.remove("hidden");
-      if (badge) badge.classList.add("hidden");
-      if (cmp) cmp.classList.remove("hidden");
+      if (badge) badge.textContent = "免费版";
+      // 付费对比卡默认折叠，避免首屏信息过载；用户点「激活 Pro」后展开
+      if (cmp) cmp.classList.add("hidden");
     }
   }
 
@@ -1760,41 +1897,167 @@
     const st = petStage();
     const need = 100 - (pet.intimacy % 100);
     const pct = pet.intimacy % 100;
+    // 进化预告：找到当前形态之后的下一个阶段
+    let nextIdx = PET_STAGES.findIndex((s) => s.max >= pet.level) + 1;
+    const nx = PET_STAGES[nextIdx];
+    const nextHint = nx
+      ? `<div class="pet-next">下一形态 <span class="pet-next-emoji">${nx.emoji}</span> ${nx.name}（Lv.${nx.max + 1} 解锁）</div>`
+      : `<div class="pet-next pet-next-max">🌟 已达最终形态，守护神龙与你并肩作战！</div>`;
     b.innerHTML =
       `<h2>🐾 我的神兽</h2>` +
       `<p class="hint">用试炼赚来的金币喂养神兽，亲密度越高，它进化得越强大！</p>` +
       `<div class="pet-stage">` +
-        `<div class="pet-emoji" id="pet-emoji">${st.emoji}</div>` +
+        `<div class="pet-emoji" id="pet-emoji" role="button" tabindex="0" title="戳一戳它">${st.emoji}</div>` +
         `<div class="pet-name">${escapeHtml(save.petName || "小神兽")}</div>` +
         `<div class="pet-stage-name">${st.name} · Lv.${pet.level}</div>` +
         `<div class="pet-bar"><i style="width:${pct}%"></i></div>` +
         `<div class="pet-bar-lab">亲密度 ${pet.intimacy}（距下一级 +${need}）</div>` +
+        nextHint +
       `</div>` +
       `<div class="pet-actions">` +
-        `<button class="btn-primary" id="pet-feed">🍖 喂养（-${PET_FEED_COST} 🪙，+${PET_FEED_GAIN} 亲密度）</button>` +
-        `<button class="btn-ghost" id="pet-pet">🤚 抚摸（免费，+${PET_PET_GAIN} 亲密度）</button>` +
-        `<button class="btn-ghost" id="pet-rename">📝 改名</button>` +
-      `</div>` +
-      `<div class="pet-coins">当前金币：🪙 ${save.coins}</div>` +
-      `<button class="btn-ghost" id="pet-back">← 返回地图</button>`;
+        `<button class="btn-primary" id="pet-feed">🍖 喂养（-${PET_FEED_COST} 🪙）</button>` +
+        `<div class="pet-secondary">` +
+          `<button class="btn-ghost" id="pet-pet">🤚 抚摸（+${PET_PET_GAIN}）</button>` +
+          `<button class="btn-ghost" id="pet-rename">📝 改名</button>` +
+        `</div>` +
+      `</div>`;
+    const emoji = $("#pet-emoji");
+    const bounce = () => { emoji.classList.remove("pet-bounce"); void emoji.offsetWidth; emoji.classList.add("pet-bounce"); };
+    emoji.addEventListener("click", bounce);
+    emoji.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); bounce(); } });
     $("#pet-feed").addEventListener("click", feedPet);
-    $("#pet-pet").addEventListener("click", petPet);
+    $("#pet-pet").addEventListener("click", () => { bounce(); petPet(); });
     $("#pet-rename").addEventListener("click", () => {
       const n = prompt("给神兽起个名字：", save.petName || "小神兽");
       if (n && n.trim()) { save.petName = n.trim().slice(0, 12); persist(); renderPet(b); toast("📝 神兽改名成功！"); }
     });
-    $("#pet-back").addEventListener("click", () => showScreen("map"));
   }
 
+  // ---------------- 全局骨架：顶栏位置 + 背包面板 + 熔炉叠加层 ----------------
+  // 导航中枢唯一为「地图」；关卡内 #step-bar 为唯一进度条（见 updateStepBar）
+  function setLocation(kingdom, levelLabel) {
+    $("#tb-kingdom").textContent = kingdom || "冒险岛";
+    $("#tb-level").textContent = levelLabel || "";
+  }
+  function updateSkeleton(name) {
+    const isStart = name === "start";
+    $("#topbar").classList.toggle("hidden", isStart); // 开始页不显示顶栏
+    const locFor = {
+      map: ["冒险岛", "选择王国"],
+      kingdom: ["冒险岛", "选择关卡"],
+      pet: ["冒险岛", "我的神兽"],
+      collection: ["冒险岛", "守护兽图鉴"],
+      rank: ["冒险岛", "排行榜"],
+      report: ["冒险岛", "家长报告"]
+    };
+    if (locFor[name]) setLocation(locFor[name][0], locFor[name][1]);
+  }
+  function closeDrawers() {
+    $("#bag-panel").classList.add("hidden"); // 仅背包面板保留为叠加层
+  }
+  function openDrawer(which) {
+    if (which === "bag") { closeForge(); $("#bag-panel").classList.remove("hidden"); }
+  }
+  function openForge() {
+    $("#forge-mask").classList.remove("hidden");
+    $("#forge-sheet").classList.remove("hidden");
+    document.body.classList.add("forge-open");
+    updateNavActive("forge");
+  }
+  function closeForge() {
+    $("#forge-mask").classList.add("hidden");
+    $("#forge-sheet").classList.add("hidden");
+    document.body.classList.remove("forge-open");
+    const navActiveFor = { start: "map", map: "map", kingdom: "map", level: "map" };
+    updateNavActive(navActiveFor[currentScreenName()] || currentScreenName());
+  }
+  // 熔炉索引：底部叠加层呈现待炼化题（世界语言入口，不脱离主旅程）
+  function renderForgeIndex() {
+    const body = $("#forge-body");
+    if (!save.wrong.length) {
+      body.innerHTML = '<div class="empty-tip">熔炉空空如也，没有黑化怪物～保持战绩！' +
+        (isPaid ? '' : '<br><span class="cave-pro">想要更多挑战？激活 <b>PRO</b> 解锁 AI 实时新题 🌟</span>') + '</div>';
+      return;
+    }
+    let html = '<p class="forge-hint">🔥 智慧熔炉：把做错的题炼化成「黑块」，就地巩固后再出发。点题目可重练。</p>';
+    save.wrong.forEach((w, idx) => {
+      html += '<div class="cave-item"><div class="cave-q">' + escapeHtml(w.q) + '</div>' +
+        '<div class="cave-meta">' + escapeHtml(kingdomName(w.subject)) + ' · 第' + w.level + '关</div>' +
+        '<button class="btn-fight" type="button" data-fight="' + idx + '">⚔️ 炼化</button></div>';
+    });
+    body.innerHTML = html;
+    body.querySelectorAll("[data-fight]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = parseInt(btn.getAttribute("data-fight"), 10);
+        forgeFight(save.wrong[idx], idx);
+      });
+    });
+  }
+  // 熔炉内单题重练（复用错题战斗，但渲染在底部叠加层）
+  function forgeFight(w, idx) {
+    const body = $("#forge-body");
+    body.innerHTML = "";
+    const back = document.createElement("button");
+    back.className = "btn-ghost"; back.textContent = "← 返回熔炉";
+    back.addEventListener("click", renderForgeIndex);
+    body.appendChild(back);
+    const card = renderQuestionCard(w, (correct) => {
+      if (correct) {
+        save.wrong.splice(idx, 1); persist();
+        playSfx("right"); playPraise();
+        toast("🧹 怪物净化成功！");
+        setTimeout(renderForgeIndex, 500);
+      }
+    });
+    body.appendChild(card);
+    if (!isPaid) {
+      const note = document.createElement("div");
+      note.className = "cave-pro-practice";
+      note.innerHTML = '<span class="cpp-emoji">🌟</span><div class="cpp-body">' +
+        '<div class="cpp-title">想彻底掌握这个知识点？</div>' +
+        '<div class="cpp-sub">激活 <b>PRO</b>，AI 会生成 <b>更多同类题</b> 帮你反复巩固。</div></div>' +
+        '<button type="button" class="btn-primary btn-activate-pro">🔓 激活 PRO</button>';
+      body.appendChild(note);
+    }
+  }
+  // 答错（二次）后就地滑入熔炉，不切断主旅程
+  function openForgeForWrong(q) {
+    const body = $("#forge-body");
+    body.innerHTML =
+      '<p class="forge-hint">这道题暂时没完全炼化，黑块记下了～回地图后可在「熔炉」巩固。先继续当前冒险吧！</p>' +
+      '<div class="cave-item"><div class="cave-q">' + escapeHtml(q.q) + '</div>' +
+      '<div class="cave-meta">' + escapeHtml(kingdomName(current.subject)) + ' · 第' + current.level + '关</div></div>' +
+      '<button class="btn-primary" id="forge-continue" type="button">知道了，继续 →</button>';
+    const cont = $("#forge-continue");
+    if (cont) cont.addEventListener("click", closeForge);
+    openForge();
+  }
+
+  function updateNavActive(go) {
+    document.querySelectorAll("#global-nav .gn-btn").forEach((btn) =>
+      btn.classList.toggle("active", btn.dataset.go === go));
+  }
+  function currentScreenName() {
+    for (const s of ["start", "map", "level", "rank", "report", "pet", "collection", "kingdom"]) {
+      if (!$("#screen-" + s).classList.contains("hidden")) return s;
+    }
+    return "map";
+  }
   function showScreen(name) {
-    ["start", "map", "level", "cave", "rank", "report", "pet", "collection"].forEach((s) =>
+    closeDrawers(); closeForge();
+    ["start", "map", "level", "rank", "report", "pet", "collection", "kingdom"].forEach((s) =>
       $("#screen-" + s).classList.toggle("hidden", s !== name));
+    document.body.classList.toggle("has-global-nav", name !== "start");
+    $("#global-nav").classList.toggle("hidden", name === "start");
+    const navActiveFor = { start: "map", map: "map", kingdom: "map", level: "map" };
+    updateNavActive(navActiveFor[name] || name);
     if (name === "map") renderMap();
-    if (name === "cave") renderCave();
+    if (name === "kingdom") renderKingdom(pendingKingdom);
     if (name === "rank") renderRank();
     if (name === "report") renderReport();
     if (name === "pet") renderPet($("#screen-pet"));
     if (name === "collection") renderCollection($("#screen-collection"));
+    updateSkeleton(name);
   }
 
   async function init() {
@@ -1809,19 +2072,48 @@
     dailyBonus();
     document.querySelectorAll("[data-go]").forEach((b) => {
       b.addEventListener("click", () => {
+        closeDrawers();
         const t = b.dataset.go;
-        showScreen(t === "home" ? "start" : t);
+        if (t === "forge") { renderForgeIndex(); openForge(); }
+        else if (t === "map") { showScreen("map"); }
+        else { showScreen(t === "home" ? "start" : t); }
       });
     });
-    $("#btn-back-map").addEventListener("click", () => showScreen("map"));
+    $("#btn-map").addEventListener("click", () => showScreen("map")); // 地图即家，直接返回
+    $("#btn-bag").addEventListener("click", () => openDrawer("bag"));
+    $("#btn-streak").addEventListener("click", () => showScreen("rank"));
+    $("#bag-close").addEventListener("click", closeDrawers);
+    $("#forge-close").addEventListener("click", closeForge);
+    $("#forge-mask").addEventListener("click", closeForge);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        const s = $("#forge-sheet");
+        if (s && !s.classList.contains("hidden")) closeForge();
+      }
+    });
     $("#link-guide").addEventListener("click", (e) => { e.preventDefault(); openGuide(); });
     $("#guide-start").addEventListener("click", () => {
       save.seenGuide = true; persist(); $("#guide-modal").classList.add("hidden"); playSfx("click");
     });
+    const skip = $("#guide-skip");
+    if (skip) skip.addEventListener("click", () => { save.seenGuide = true; persist(); $("#guide-modal").classList.add("hidden"); });
+    // 首页「激活 Pro」按钮：第一次点展开对比卡，之后走激活流程
+    const homeActivate = $("#btn-activate");
+    if (homeActivate) {
+      homeActivate.addEventListener("click", () => {
+        const cmp = $("#pro-compare");
+        if (cmp && cmp.classList.contains("hidden")) { cmp.classList.remove("hidden"); }
+        else { tryActivate(); }
+      });
+    }
     bindActivate();
     if (save.character) updateTopbar();
-    showScreen("start");
-    if (!save.seenGuide) openGuide();
+    const params = new URLSearchParams(location.search);
+    const startFrom = params.get("screen") || (location.hash === "#map" ? "map" : "start");
+    showScreen(startFrom);
+    if (params.get("kingdom")) { pendingKingdom = params.get("kingdom"); showScreen("kingdom"); }
+    // 引导不再首屏自动弹出，避免遮挡「选角色→开始」主路径；用户可点 footer「怎么玩」主动查看
+    // if (!save.seenGuide) openGuide();
   }
 
   init();

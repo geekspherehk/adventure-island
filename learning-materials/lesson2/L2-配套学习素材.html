@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 2 After-school activities 配套学习素材</title>
+  <style>
+    :root {
+      --paper: #fffdf7;
+      --ink: #2c2c2c;
+      --orange: #f4a261;
+      --green: #2a9d8f;
+      --blue: #457b9d;
+      --pink: #e76f51;
+      --yellow: #e9c46a;
+      --line: #e0dcd3;
+      --card: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 0;
+      font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .page {
+      max-width: 210mm;
+      margin: 0 auto;
+      padding: 18mm 16mm;
+    }
+    header {
+      text-align: center;
+      padding-bottom: 12px;
+      border-bottom: 3px dashed var(--orange);
+      margin-bottom: 24px;
+    }
+    h1 { margin: 0; font-size: 28px; color: var(--pink); }
+    h2 {
+      margin: 28px 0 12px;
+      padding: 6px 12px;
+      background: var(--yellow);
+      color: #5c4010;
+      border-radius: 8px;
+      font-size: 20px;
+      page-break-after: avoid;
+    }
+    h3 { margin: 18px 0 8px; color: var(--blue); font-size: 16px; }
+    .subtitle { color: #666; font-size: 14px; margin-top: 4px; }
+
+    .flash-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 16px 0;
+    }
+    .flash-card {
+      background: var(--card);
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 10px;
+      text-align: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+      page-break-inside: avoid;
+    }
+    .flash-icon { font-size: 34px; margin-bottom: 6px; }
+    .flash-en { font-size: 17px; font-weight: 700; color: var(--ink); }
+    .flash-cn { font-size: 13px; color: #555; margin-top: 2px; }
+    .flash-act { font-size: 12px; color: var(--green); margin-top: 6px; font-style: italic; }
+
+    .pattern-box {
+      background: #fff;
+      border-left: 5px solid var(--green);
+      padding: 12px 16px;
+      margin: 10px 0;
+      border-radius: 0 10px 10px 0;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .pattern-q { color: var(--blue); font-weight: 700; font-size: 16px; }
+    .pattern-a { color: var(--ink); font-size: 15px; margin-top: 4px; }
+    .example { color: #666; font-size: 13px; margin-top: 4px; }
+
+    .worksheet {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+      margin: 14px 0;
+    }
+    .q { margin: 10px 0; padding-left: 6px; }
+    .q-num {
+      display: inline-block;
+      width: 22px; height: 22px;
+      line-height: 22px;
+      text-align: center;
+      background: var(--orange);
+      color: #fff;
+      border-radius: 50%;
+      font-size: 12px;
+      margin-right: 8px;
+    }
+    .blank {
+      display: inline-block;
+      min-width: 80px;
+      border-bottom: 2px solid var(--ink);
+      margin: 0 4px;
+      text-align: center;
+    }
+    .options { margin: 6px 0 6px 34px; }
+    .options label { display: block; margin: 4px 0; font-size: 14px; }
+
+    .poster {
+      background: linear-gradient(135deg, #e0f7fa 0%, #fff 100%);
+      border: 2px dashed var(--blue);
+      border-radius: 12px;
+      padding: 14px;
+      margin: 10px 0;
+      page-break-inside: avoid;
+    }
+    .poster-title { font-size: 18px; font-weight: 700; color: var(--blue); text-align: center; margin-bottom: 10px; }
+    .class-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .class-item { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 8px; text-align: center; }
+    .class-name { font-weight: 700; color: var(--ink); }
+    .class-time { font-size: 12px; color: var(--muted); }
+
+    .bar-chart {
+      background: #f8fff8;
+      border: 2px solid var(--green);
+      border-radius: 12px;
+      padding: 14px;
+      margin: 10px 0;
+    }
+    .bar-row { display: flex; align-items: center; margin: 6px 0; }
+    .bar-label { width: 90px; font-size: 13px; }
+    .bar { height: 18px; background: var(--green); border-radius: 4px; margin-right: 8px; }
+
+    .role-card {
+      background: linear-gradient(135deg, #fff 0%, #fff8e7 100%);
+      border: 2px solid var(--yellow);
+      border-radius: 12px;
+      padding: 14px;
+      margin: 10px 0;
+      page-break-inside: avoid;
+    }
+    .role-title { font-weight: 700; color: var(--pink); margin-bottom: 6px; }
+    .bubble {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin: 6px 0;
+      display: inline-block;
+      max-width: 90%;
+    }
+
+    .writing-box {
+      border: 2px solid var(--blue);
+      border-radius: 12px;
+      padding: 16px;
+      background: #f8fbff;
+    }
+    .writing-line {
+      border-bottom: 1px dashed var(--line);
+      height: 28px;
+      margin: 4px 0;
+    }
+
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 640px) {
+      .flash-grid { grid-template-columns: repeat(2, 1fr); }
+      .class-grid { grid-template-columns: 1fr; }
+      .quiz-grid { grid-template-columns: 1fr; }
+    }
+
+    .answer-key {
+      background: #f4f4f4;
+      border: 2px dotted #999;
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 20px;
+    }
+    .answer-key h2 { background: #999; color: #fff; }
+    .answer-list { column-count: 2; column-gap: 24px; font-size: 13px; }
+    @media (max-width: 640px) { .answer-list { column-count: 1; } }
+
+    @media print {
+      body { background: #fff; }
+      .page { padding: 10mm; max-width: 100%; }
+      h2 { page-break-after: avoid; }
+      .flash-card, .role-card, .worksheet, .poster, .bar-chart { page-break-inside: avoid; }
+      .no-print { display: none; }
+    }
+
+    .tip {
+      background: #e8f6f3;
+      border-left: 4px solid var(--green);
+      padding: 8px 12px;
+      font-size: 13px;
+      margin: 10px 0;
+      border-radius: 0 8px 8px 0;
+    }
+    .emoji-title { font-size: 22px; margin-right: 6px; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1><span class="emoji-title">🎒</span>Lesson 2 After-school activities</h1>
+      <div class="subtitle">配套学习素材 · 词汇 · 句型 · 阅读 · 写作 · 小测</div>
+    </header>
+
+    <section>
+      <h2>1. 词汇闪卡 Vocabulary Flashcards</h2>
+      <p class="tip">💡 球类运动不用 the，乐器和棋类要加 the。</p>
+      <div class="flash-grid">
+        <div class="flash-card"><div class="flash-icon">🏸</div><div class="flash-en">play badminton</div><div class="flash-cn">打羽毛球</div></div>
+        <div class="flash-card"><div class="flash-icon">🏀</div><div class="flash-en">play basketball</div><div class="flash-cn">打篮球</div></div>
+        <div class="flash-card"><div class="flash-icon">⚽</div><div class="flash-en">play football</div><div class="flash-cn">踢足球</div></div>
+        <div class="flash-card"><div class="flash-icon">🏓</div><div class="flash-en">play table tennis</div><div class="flash-cn">打乒乓球</div></div>
+        <div class="flash-card"><div class="flash-icon">🎸</div><div class="flash-en">play the guitar</div><div class="flash-cn">弹吉他</div></div>
+        <div class="flash-card"><div class="flash-icon">🎹</div><div class="flash-en">play the piano</div><div class="flash-cn">弹钢琴</div></div>
+        <div class="flash-card"><div class="flash-icon">🎵</div><div class="flash-en">play the recorder</div><div class="flash-cn">吹竖笛</div></div>
+        <div class="flash-card"><div class="flash-icon">🎻</div><div class="flash-en">play the violin</div><div class="flash-cn">拉小提琴</div></div>
+        <div class="flash-card"><div class="flash-icon">🧮</div><div class="flash-en">play Chinese chess</div><div class="flash-cn">下中国象棋</div></div>
+      </div>
+      <div class="flash-grid" style="grid-template-columns: repeat(3, 1fr); margin-top: 8px;">
+        <div class="flash-card"><div class="flash-icon">🏊</div><div class="flash-en">swimming</div><div class="flash-cn">游泳</div><div class="flash-act">go swimming</div></div>
+        <div class="flash-card"><div class="flash-icon">✂️</div><div class="flash-en">craft</div><div class="flash-cn">手工</div><div class="flash-act">do craft</div></div>
+        <div class="flash-card"><div class="flash-icon">📅</div><div class="flash-en">after-school class</div><div class="flash-cn">课后班</div><div class="flash-act">join a class</div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. 重点句型 Key Sentence Patterns</h2>
+      <div class="pattern-box">
+        <div class="pattern-q">I like sports and music.</div>
+        <div class="pattern-a">（肯定句中并列用 and）</div>
+        <div class="example">例：I like basketball and table tennis.</div>
+      </div>
+      <div class="pattern-box">
+        <div class="pattern-q">I like sports but I don't like music.</div>
+        <div class="pattern-a">（but 表示转折）</div>
+        <div class="example">例：I like football but I can't play rugby.</div>
+      </div>
+      <div class="pattern-box">
+        <div class="pattern-q">I don't like sports or music.</div>
+        <div class="pattern-a">（否定句中并列用 or）</div>
+        <div class="example">例：I don't like the violin or the recorder.</div>
+      </div>
+      <div class="pattern-box">
+        <div class="pattern-q">I want to join the Chinese chess class.</div>
+        <div class="pattern-a">我想参加中国象棋班。</div>
+        <div class="example">例：I'm free on Fridays. I want to join the craft class.</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. 阅读一：课后班海报 Reading: After-school classes</h2>
+      <div class="poster">
+        <div class="poster-title">🌞 Sunshine Primary School After-school Classes</div>
+        <div class="class-grid">
+          <div class="class-item"><div class="class-name">🎻 Violin</div><div class="class-time">Mon 3:30–4:15</div></div>
+          <div class="class-item"><div class="class-name">🎸 Guitar</div><div class="class-time">Wed 3:30–4:15</div></div>
+          <div class="class-item"><div class="class-name">🏊 Swimming</div><div class="class-time">Tue 3:30–4:30</div></div>
+          <div class="class-item"><div class="class-name">🏓 Table tennis</div><div class="class-time">Wed 3:30–4:30</div></div>
+          <div class="class-item"><div class="class-name">🧮 Chinese chess</div><div class="class-time">Fri 3:30–4:30</div></div>
+          <div class="class-item"><div class="class-name">✂️ Craft</div><div class="class-time">Thu 3:30–4:30</div></div>
+        </div>
+      </div>
+      <div class="worksheet">
+        <div class="q"><span class="q-num">1</span>Which class is on Monday?</div>
+        <div class="q"><span class="q-num">2</span>When is the guitar class?</div>
+        <div class="q"><span class="q-num">3</span>Kelvin doesn't like sports or music and is free on Fridays. Which class can he join?</div>
+        <div class="q"><span class="q-num">4</span>Sara likes music and is free on Tuesdays. Which class can she join?</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>4. 阅读二：世界运动图表 Reading: Sports around the world</h2>
+      <div class="bar-chart">
+        <div style="text-align:center; font-weight:700; margin-bottom:8px;">Top five sports in the world (in billions)</div>
+        <div class="bar-row"><div class="bar-label">football</div><div class="bar" style="width:80%;"></div><span>4</span></div>
+        <div class="bar-row"><div class="bar-label">basketball</div><div class="bar" style="width:65%;"></div><span>3</span></div>
+        <div class="bar-row"><div class="bar-label">cricket</div><div class="bar" style="width:50%;"></div><span>2.5</span></div>
+        <div class="bar-row"><div class="bar-label">tennis</div><div class="bar" style="width:35%;"></div><span>1.5</span></div>
+        <div class="bar-row"><div class="bar-label">running</div><div class="bar" style="width:25%;"></div><span>1</span></div>
+      </div>
+      <div class="worksheet">
+        <div class="q"><span class="q-num">1</span>People like <span class="blank"></span> best.</div>
+        <div class="q"><span class="q-num">2</span><span class="blank"></span> is more popular than tennis.</div>
+        <div class="q"><span class="q-num">3</span>People in the US like American football. People in Japan like <span class="blank"></span>.</div>
+        <div class="q"><span class="q-num">4</span>Many people in Canada play <span class="blank"></span>.</div>
+        <div class="q"><span class="q-num">5</span>Rugby is a major sport in the UK, Australia, New Zealand and <span class="blank"></span>.</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>5. 情景对话 Role Play Cards</h2>
+      <p class="tip">🎭 两人一组，根据课后班海报选择合适的班级。</p>
+      <div class="role-card">
+        <div class="role-title">Card A：一起报名课后班</div>
+        <div class="bubble">A: I like <span class="blank">sports and music</span>. What about you?</div>
+        <div class="bubble">B: I like <span class="blank">sports but I don't like music</span>.</div>
+        <div class="bubble">A: I'm free on <span class="blank">Wednesday</span>. I want to join the <span class="blank">guitar</span> class.</div>
+        <div class="bubble">B: I want to join the <span class="blank">table tennis</span> class. It's also on Wednesday.</div>
+        <div class="bubble">A: Great! Let's go together.</div>
+      </div>
+      <div class="role-card">
+        <div class="role-title">Card B：根据喜好推荐班级</div>
+        <div class="bubble">A: I don't like sports <span class="blank">or</span> music. I'm free on Fridays.</div>
+        <div class="bubble">B: You can join the <span class="blank">Chinese chess</span> class.</div>
+        <div class="bubble">A: Good idea! I like board games.</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>6. 写作任务 Writing: My favourite after-school activity</h2>
+      <p class="tip">✏️ 写一写你最喜欢参加的课后活动或校园活动。</p>
+      <div class="writing-box">
+        <p><strong>句型脚手架：</strong></p>
+        <p>My favourite after-school activity is <span class="blank">table tennis</span>.</p>
+        <p>I can <span class="blank">play table tennis very well</span>.</p>
+        <p>I like <span class="blank">sports but I don't like swimming</span>.</p>
+        <p>I want to join the <span class="blank">table tennis</span> class on <span class="blank">Wednesday</span>.</p>
+        <div style="margin-top: 12px;">
+          <div class="writing-line"></div>
+          <div class="writing-line"></div>
+          <div class="writing-line"></div>
+          <div class="writing-line"></div>
+          <div class="writing-line"></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>7. 综合小测 Mini Quiz</h2>
+      <div class="worksheet">
+        <div class="q"><span class="q-num">1</span>I like sports <span class="blank"></span> music. (and / but)</div>
+        <div class="q"><span class="q-num">2</span>I like football <span class="blank"></span> I don't like basketball. (and / but)</div>
+        <div class="q"><span class="q-num">3</span>I don't like the violin <span class="blank"></span> the recorder. (and / or)</div>
+        <div class="q"><span class="q-num">4</span>— When is the swimming class? — It's on <span class="blank"></span>.</div>
+        <div class="q"><span class="q-num">5</span>— What class do you want to join? — I want to join the <span class="blank"></span> class.</div>
+        <div class="q"><span class="q-num">6</span>写出运动前不加 the 的一项：play <span class="blank"></span>（如 basketball）</div>
+        <div class="q"><span class="q-num">7</span>写出乐器前加 the 的一项：play <span class="blank"></span>（如 the violin）</div>
+        <div class="q"><span class="q-num">8</span>According to the bar chart, people like <span class="blank"></span> best.</div>
+        <div class="q"><span class="q-num">9</span>People in Japan like <span class="blank"></span>.</div>
+        <div class="q"><span class="q-num">10</span>写一句介绍你的课后班计划：I'm free on <span class="blank"></span>. I want to join <span class="blank"></span>.</div>
+      </div>
+    </section>
+
+    <section class="answer-key">
+      <h2>8. 答案 Answer Key</h2>
+      <div class="answer-list">
+        <p><strong>阅读一 课后班海报：</strong></p>
+        <p>1. Violin class.　2. On Wednesday 3:30–4:15.</p>
+        <p>3. Chinese chess class.　4. Violin class.</p>
+        <p><strong>阅读二 世界运动图表：</strong></p>
+        <p>1. football　2. cricket / basketball（合理即可）　3. baseball</p>
+        <p>4. ice hockey　5. South Africa</p>
+        <p><strong>综合小测：</strong></p>
+        <p>1. and　2. but　3. or　4. Tuesday　5. （合理即可，如 guitar）</p>
+        <p>6. basketball / football / table tennis / badminton</p>
+        <p>7. the piano / the violin / the guitar / the recorder</p>
+        <p>8. football　9. baseball　10. （开放）</p>
+      </div>
+    </section>
+
+    <footer class="no-print" style="text-align:center; margin-top:30px; color:#999; font-size:12px;">
+      配套学习素材 · 建议打印使用 · 适配 Lesson 2 After-school activities
+    </footer>
+  </div>
+</body>
+</html>
